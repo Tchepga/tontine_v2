@@ -1,3 +1,4 @@
+import '../localization/l10n.dart';
 /// Utilitaires montants : validation stricte et arrondi entier (FCFA / centimes).
 class MoneyUtils {
   MoneyUtils._();
@@ -32,13 +33,13 @@ class MoneyUtils {
     bool allowDecimals = false,
   }) {
     if (value == null || value.trim().isEmpty) {
-      return 'Veuillez entrer un montant';
+      return l10n.pleaseEnterAnAmount;
     }
     final parsed = parseToMinorUnits(value, allowDecimals: allowDecimals);
     if (parsed == null) {
       return allowDecimals
-          ? 'Montant invalide (nombre positif requis)'
-          : 'Montant invalide (entier positif requis)';
+          ? l10n.invalidAmountPositiveNumberRequired
+          : l10n.invalidAmountPositiveWholeNumberRequired;
     }
     return null;
   }

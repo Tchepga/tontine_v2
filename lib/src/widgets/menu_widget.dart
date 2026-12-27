@@ -1,3 +1,4 @@
+import '../localization/l10n.dart';
 import 'package:flutter/material.dart';
 
 import '../config/feature_flags.dart';
@@ -56,28 +57,28 @@ class MenuWidget extends StatelessWidget {
             Icons.account_balance_wallet,
             color: AppColors.primary,
           ),
-          label: 'Banque',
+          label: l10n.bank,
         ),
         NavigationDestination(
           icon: const Icon(Icons.people_outline),
           selectedIcon: Icon(Icons.people, color: AppColors.primary),
-          label: 'Membres',
+          label: l10n.members,
         ),
         NavigationDestination(
           icon: const Icon(Icons.dashboard_outlined),
           selectedIcon: Icon(Icons.dashboard, color: AppColors.primary),
-          label: 'Dashboard',
+          label: l10n.dashboard,
         ),
         if (kLoansEnabled)
           NavigationDestination(
             icon: const Icon(Icons.trending_up_outlined),
             selectedIcon: Icon(Icons.trending_up, color: AppColors.primary),
-            label: 'Emprunts',
+            label: l10n.loans,
           ),
         NavigationDestination(
           icon: const Icon(Icons.person_outline),
           selectedIcon: Icon(Icons.person, color: AppColors.primary),
-          label: 'Compte',
+          label: l10n.account,
         ),
       ],
     );
@@ -112,8 +113,8 @@ class AppDrawer extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 12),
-                const Text(
-                  'Tontine',
+                Text(
+                  l10n.tontine2,
                   style: TextStyle(
                     color: Colors.white,
                     fontSize: 22,
@@ -129,13 +130,13 @@ class AppDrawer extends StatelessWidget {
               children: [
                 _DrawerItem(
                   icon: Icons.event_outlined,
-                  label: 'Événements',
+                  label: l10n.events,
                   route: EventView.routeName,
                   currentRoute: currentRoute,
                 ),
                 _DrawerItem(
                   icon: Icons.description_outlined,
-                  label: 'Rapports & Sanctions',
+                  label: l10n.reportsPenalties,
                   route: RapportView.routeName,
                   currentRoute: currentRoute,
                 ),

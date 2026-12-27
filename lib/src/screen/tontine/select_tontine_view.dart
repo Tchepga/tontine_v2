@@ -1,3 +1,4 @@
+import '../../localization/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:logging/logging.dart';
 import 'package:provider/provider.dart';
@@ -75,8 +76,8 @@ class _SelectTontineViewState extends State<SelectTontineView> {
       _logger.severe('Error loading tontines: $e');
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Erreur lors du chargement des tontines'),
+          SnackBar(
+            content: Text(l10n.unableToLoadTheTontines),
             backgroundColor: AppColors.error,
           ),
         );
@@ -118,7 +119,7 @@ class _SelectTontineViewState extends State<SelectTontineView> {
           return Scaffold(
             resizeToAvoidBottomInset: true,
             appBar: AppBar(
-              title: const Text('Nouvelle tontine'),
+              title: Text(l10n.newTontine),
               leading: IconButton(
                 icon: const Icon(Icons.close),
                 onPressed: () => Navigator.pop(dialogContext),
@@ -126,12 +127,12 @@ class _SelectTontineViewState extends State<SelectTontineView> {
               actions: [
                 IconButton(
                   icon: const Icon(Icons.logout),
-                  tooltip: 'Se déconnecter',
+                  tooltip: l10n.signOut2,
                   onPressed: () => confirmLogout(context),
                 ),
                 TextButton(
                   onPressed: submit,
-                  child: const Text('Créer'),
+                  child: Text(l10n.create),
                 ),
               ],
             ),
@@ -152,8 +153,8 @@ class _SelectTontineViewState extends State<SelectTontineView> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            const Text(
-                              'Informations générales',
+                            Text(
+                              l10n.generalInformation,
                               style: TextStyle(
                                 fontSize: 18,
                                 fontWeight: FontWeight.bold,
@@ -162,8 +163,8 @@ class _SelectTontineViewState extends State<SelectTontineView> {
                             const SizedBox(height: 16),
                             TextFormField(
                               controller: titleController,
-                              decoration: const InputDecoration(
-                                labelText: 'Nom de la tontine*',
+                              decoration: InputDecoration(
+                                labelText: l10n.tontineName,
                                 border: OutlineInputBorder(),
                               ),
                               autovalidateMode:
@@ -171,7 +172,7 @@ class _SelectTontineViewState extends State<SelectTontineView> {
                               textCapitalization: TextCapitalization.sentences,
                               validator: (value) {
                                 if (value == null || value.trim().isEmpty) {
-                                  return 'Le nom est requis';
+                                  return l10n.lastNameIsRequired;
                                 }
                                 final tontineProvider =
                                     Provider.of<TontineProvider>(
@@ -180,7 +181,7 @@ class _SelectTontineViewState extends State<SelectTontineView> {
                                 );
                                 if (tontineProvider
                                     .hasDuplicateTitle(value)) {
-                                  return 'Une tontine avec ce nom existe déjà';
+                                  return l10n.aTontineWithThisNameAlreadyExists;
                                 }
                                 return null;
                               },
@@ -199,8 +200,8 @@ class _SelectTontineViewState extends State<SelectTontineView> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              const Text(
-                                'Configuration des prêts',
+                              Text(
+                                l10n.loanSettings,
                                 style: TextStyle(
                                   fontSize: 18,
                                   fontWeight: FontWeight.bold,
@@ -209,8 +210,8 @@ class _SelectTontineViewState extends State<SelectTontineView> {
                               const SizedBox(height: 16),
                               TextFormField(
                                 controller: loanRateController,
-                                decoration: const InputDecoration(
-                                  labelText: 'Taux de prêt (%)*',
+                                decoration: InputDecoration(
+                                  labelText: l10n.loanRate,
                                   border: OutlineInputBorder(),
                                 ),
                                 keyboardType: TextInputType.number,
@@ -219,8 +220,8 @@ class _SelectTontineViewState extends State<SelectTontineView> {
                               const SizedBox(height: 16),
                               TextFormField(
                                 controller: loanDurationController,
-                                decoration: const InputDecoration(
-                                  labelText: 'Durée de prêt (jours)*',
+                                decoration: InputDecoration(
+                                  labelText: l10n.loanDurationDays,
                                   border: OutlineInputBorder(),
                                 ),
                                 keyboardType: TextInputType.number,
@@ -229,8 +230,8 @@ class _SelectTontineViewState extends State<SelectTontineView> {
                               const SizedBox(height: 16),
                               TextFormField(
                                 controller: minLoanAmountController,
-                                decoration: const InputDecoration(
-                                  labelText: 'Montant minimum de prêt*',
+                                decoration: InputDecoration(
+                                  labelText: l10n.minimumLoanAmount,
                                   border: OutlineInputBorder(),
                                 ),
                                 keyboardType: TextInputType.number,
@@ -248,8 +249,8 @@ class _SelectTontineViewState extends State<SelectTontineView> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            const Text(
-                              'Configuration générale',
+                            Text(
+                              l10n.generalSettings,
                               style: TextStyle(
                                 fontSize: 18,
                                 fontWeight: FontWeight.bold,
@@ -258,8 +259,8 @@ class _SelectTontineViewState extends State<SelectTontineView> {
                             const SizedBox(height: 16),
                             TextFormField(
                               controller: maxMembersController,
-                              decoration: const InputDecoration(
-                                labelText: 'Nombre maximum de membres*',
+                              decoration: InputDecoration(
+                                labelText: l10n.maximumNumberOfMembers,
                                 border: OutlineInputBorder(),
                               ),
                               keyboardType: TextInputType.number,
@@ -268,8 +269,8 @@ class _SelectTontineViewState extends State<SelectTontineView> {
                             const SizedBox(height: 16),
                             TextFormField(
                               controller: countPersonPerMovementController,
-                              decoration: const InputDecoration(
-                                labelText: 'Nombre de personnes par mouvement*',
+                              decoration: InputDecoration(
+                                labelText: l10n.numberOfPeoplePerPayout,
                                 border: OutlineInputBorder(),
                               ),
                               keyboardType: TextInputType.number,
@@ -278,8 +279,8 @@ class _SelectTontineViewState extends State<SelectTontineView> {
                             const SizedBox(height: 16),
                             DropdownButtonFormField<LoopPeriod>(
                               initialValue: selectedPeriod,
-                              decoration: const InputDecoration(
-                                labelText: 'Période*',
+                              decoration: InputDecoration(
+                                labelText: l10n.period,
                                 border: OutlineInputBorder(),
                               ),
                               items: LoopPeriod.values.map((period) {
@@ -295,8 +296,8 @@ class _SelectTontineViewState extends State<SelectTontineView> {
                             const SizedBox(height: 16),
                             DropdownButtonFormField<MovementType>(
                               initialValue: selectedMovementType,
-                              decoration: const InputDecoration(
-                                labelText: 'Type de mouvement*',
+                              decoration: InputDecoration(
+                                labelText: l10n.tontineType,
                                 border: OutlineInputBorder(),
                               ),
                               items: MovementType.values.map((type) {
@@ -312,8 +313,8 @@ class _SelectTontineViewState extends State<SelectTontineView> {
                             const SizedBox(height: 16),
                             DropdownButtonFormField<Currency>(
                               initialValue: selectedCurrency,
-                              decoration: const InputDecoration(
-                                labelText: 'Devise*',
+                              decoration: InputDecoration(
+                                labelText: l10n.currency2,
                                 border: OutlineInputBorder(),
                               ),
                               items: Currency.values.map((currency) {
@@ -356,7 +357,7 @@ class _SelectTontineViewState extends State<SelectTontineView> {
                           minimumSize: const Size.fromHeight(48),
                         ),
                         onPressed: submit,
-                        child: const Text('Créer la tontine'),
+                        child: Text(l10n.createTheTontine),
                       ),
                     ),
                   ),
@@ -371,20 +372,20 @@ class _SelectTontineViewState extends State<SelectTontineView> {
 
   String? _validateNumber(String? value) {
     if (value == null || value.isEmpty) {
-      return 'Ce champ est requis';
+      return l10n.thisFieldIsRequired;
     }
     if (double.tryParse(value) == null) {
-      return 'Veuillez entrer un nombre valide';
+      return l10n.pleaseEnterAValidNumber;
     }
     return null;
   }
 
   String? _validateInteger(String? value) {
     if (value == null || value.isEmpty) {
-      return 'Ce champ est requis';
+      return l10n.thisFieldIsRequired;
     }
     if (int.tryParse(value) == null) {
-      return 'Veuillez entrer un nombre entier';
+      return l10n.pleaseEnterAWholeNumber;
     }
     return null;
   }
@@ -410,9 +411,9 @@ class _SelectTontineViewState extends State<SelectTontineView> {
 
     if (currentUser?.user?.username == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
+        SnackBar(
           content: Text(
-            'Profil utilisateur indisponible. Reconnectez-vous puis réessayez.',
+            l10n.userProfileUnavailableSignInAgainThen,
           ),
           backgroundColor: AppColors.error,
         ),
@@ -424,8 +425,8 @@ class _SelectTontineViewState extends State<SelectTontineView> {
         Provider.of<TontineProvider>(context, listen: false);
     if (tontineProvider.hasDuplicateTitle(titleController.text)) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Une tontine avec ce nom existe déjà'),
+        SnackBar(
+          content: Text(l10n.aTontineWithThisNameAlreadyExists),
           backgroundColor: AppColors.error,
         ),
       );
@@ -463,8 +464,8 @@ class _SelectTontineViewState extends State<SelectTontineView> {
     } catch (e) {
       if (!context.mounted) return;
       final message = e == ErrorCatchable.TONTINE_TITLE_ALREADY_EXISTS
-          ? 'Une tontine avec ce nom existe déjà'
-          : 'Erreur lors de la création';
+          ? l10n.aTontineWithThisNameAlreadyExists
+          : l10n.creationFailed;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(message),
@@ -478,13 +479,13 @@ class _SelectTontineViewState extends State<SelectTontineView> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Sélectionner une tontine'),
+        title: Text(l10n.selectATontine),
         backgroundColor: Colors.transparent,
         elevation: 0,
         actions: [
           IconButton(
             icon: const Icon(Icons.logout),
-            tooltip: 'Se déconnecter',
+            tooltip: l10n.signOut2,
             onPressed: () => confirmLogout(context),
           ),
         ],
@@ -528,8 +529,8 @@ class _SelectTontineViewState extends State<SelectTontineView> {
                             color: Colors.white,
                           ),
                           const SizedBox(height: 16),
-                          const Text(
-                            'Bienvenue !',
+                          Text(
+                            l10n.welcome,
                             style: TextStyle(
                               fontSize: 24,
                               fontWeight: FontWeight.bold,
@@ -537,8 +538,8 @@ class _SelectTontineViewState extends State<SelectTontineView> {
                             ),
                           ),
                           const SizedBox(height: 8),
-                          const Text(
-                            'Vous n\'avez pas encore de tontine. Créez votre première tontine en cliquant sur le bouton + ci-dessous.',
+                          Text(
+                            l10n.youDoNotHaveATontineYet,
                             textAlign: TextAlign.center,
                             style: TextStyle(
                               fontSize: 16,
@@ -552,14 +553,14 @@ class _SelectTontineViewState extends State<SelectTontineView> {
                               backgroundColor: Colors.white,
                               foregroundColor: AppColors.warning,
                             ),
-                            child: const Text('Créer une tontine'),
+                            child: Text(l10n.createATontine),
                           ),
                           const SizedBox(height: 12),
                           TextButton.icon(
                             onPressed: () => confirmLogout(context),
                             icon: const Icon(Icons.logout, color: Colors.white),
-                            label: const Text(
-                              'Se déconnecter',
+                            label: Text(
+                              l10n.signOut2,
                               style: TextStyle(color: Colors.white),
                             ),
                           ),
@@ -593,8 +594,8 @@ class _SelectTontineViewState extends State<SelectTontineView> {
                         ),
                       ),
                       if (tontine.status == TontineStatus.CLOSED)
-                        const StatusBadge(
-                          text: 'Clôturée',
+                        StatusBadge(
+                          text: l10n.closed,
                           color: AppColors.textSecondary,
                           icon: Icons.archive_outlined,
                           showIcon: true,
@@ -604,12 +605,12 @@ class _SelectTontineViewState extends State<SelectTontineView> {
                   subtitle: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('${tontine.members.length} membres'),
+                      Text(l10n.members2(tontine.members.length)),
                       Text(
-                          'Solde: ${CurrencyUtils.formatAmountForCard(tontine.cashFlow.amount, tontine.cashFlow.currency)}'),
+                          l10n.balance(CurrencyUtils.formatAmountForCard(tontine.cashFlow.amount, tontine.cashFlow.currency))),
                       if (tontine.isClosed)
                         Text(
-                          'Consultation seule',
+                          l10n.readOnly,
                           style: TextStyle(
                             fontSize: 12,
                             color: AppColors.textSecondary,

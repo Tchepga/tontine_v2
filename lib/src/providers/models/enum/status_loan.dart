@@ -1,3 +1,4 @@
+import '../../../localization/l10n.dart';
 enum StatusLoan {
   PENDING,
   PAID,
@@ -14,15 +15,15 @@ extension StatusLoanExtension on StatusLoan {
   String get displayName {
     switch (this) {
       case StatusLoan.PENDING:
-        return 'En attente';
+        return l10n.pending;
       case StatusLoan.PAID:
-        return 'Payé';
+        return l10n.paid;
       case StatusLoan.CANCELLED:
-        return 'Annulé';
+        return l10n.cancelled;
       case StatusLoan.REJECTED:
-        return 'Rejeté';
+        return l10n.rejected;
       case StatusLoan.APPROVED:
-        return 'Approuvé';
+        return l10n.approved2;
     }
   }
 }

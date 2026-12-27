@@ -1,3 +1,4 @@
+import '../../localization/l10n.dart';
 import 'dart:convert';
 import '../../services/token_storage.dart';
 import 'dart:io';
@@ -192,7 +193,7 @@ class TontineService {
     _logger.severe('Failed to create tontine: ${response.body}');
     throw Exception(_extractApiErrorMessage(
       response.body,
-      fallback: 'Erreur lors de la création de la tontine.',
+      fallback: l10n.unableToCreateTheTontine,
     ));
   }
 
@@ -220,7 +221,7 @@ class TontineService {
         _logger.severe('Failed to create member: ${response.body}');
         throw Exception(_extractApiErrorMessage(
           response.body,
-          fallback: 'Erreur lors de l\'ajout du membre',
+          fallback: l10n.unableToAddTheMember,
         ));
       }
       final memberData = jsonDecode(response.body);
@@ -236,7 +237,7 @@ class TontineService {
     if (attachResponse.statusCode != 200) {
       throw Exception(_extractApiErrorMessage(
         attachResponse.body,
-        fallback: 'Erreur lors de l\'ajout du membre',
+        fallback: l10n.unableToAddTheMember,
       ));
     }
 
@@ -284,7 +285,7 @@ class TontineService {
     }
     throw Exception(_extractApiErrorMessage(
       response.body,
-      fallback: 'Erreur lors de la mise à jour de la tontine.',
+      fallback: l10n.unableToUpdateTheTontine,
     ));
   }
 
@@ -361,7 +362,7 @@ class TontineService {
       body: jsonEncode(rapportDto.toJson()),
     );
     if (response.statusCode != 200) {
-      throw Exception('Failed to update rapport');
+      throw Exception(l10n.somethingWentWrongPleaseTryAgain);
     }
   }
 
@@ -394,7 +395,7 @@ class TontineService {
 
       return sanction;
     }
-    throw Exception('Failed to create sanction');
+    throw Exception(l10n.somethingWentWrongPleaseTryAgain);
   }
 
   Future<List<Sanction>> getSanctions(int tontineId) async {
@@ -414,7 +415,7 @@ class TontineService {
       body: jsonEncode(sanctionDto.toJson()),
     );
     if (response.statusCode != 200) {
-      throw Exception('Failed to update sanction');
+      throw Exception(l10n.somethingWentWrongPleaseTryAgain);
     }
   }
 
@@ -429,16 +430,16 @@ class TontineService {
 
     if (response.statusCode == 403) {
       throw Exception(
-          'Seuls les membres du bureau peuvent supprimer une sanction');
+          l10n.onlyCommitteeMembersCanDeleteAPenalty);
     }
     if (response.statusCode != 200) {
       throw Exception(
-          'Failed to delete sanction: ${response.statusCode} - ${response.body}');
+          l10n.somethingWentWrongPleaseTryAgain);
     }
   }
 
   String formatDate(DateTime date) {
-    return DateFormat('dd/MM/yyyy').format(date);
+    return formatDate(date);
   }
 
   // Events
@@ -467,7 +468,7 @@ class TontineService {
 
       return event;
     }
-    throw Exception('Failed to create event');
+    throw Exception(l10n.somethingWentWrongPleaseTryAgain);
   }
 
   Future<List<Event>> getEvents(int tontineId) async {
@@ -505,7 +506,7 @@ class TontineService {
       return PaginatedDeposits.fromResponse(jsonDecode(response.body));
     }
     throw Exception(
-      'Chargement des versements impossible (${response.statusCode})',
+      l10n.unableToLoadThePayments(response.statusCode),
     );
   }
 
@@ -540,7 +541,7 @@ class TontineService {
         _logger.warning('Error emitting WebSocket event: $e');
       }
     } else {
-      throw Exception('Failed to create deposit');
+      throw Exception(l10n.somethingWentWrongPleaseTryAgain);
     }
   }
 
@@ -557,7 +558,7 @@ class TontineService {
     );
     if (response.statusCode == 200) {
     } else {
-      throw Exception('Failed to update deposit');
+      throw Exception(l10n.somethingWentWrongPleaseTryAgain);
     }
   }
 
@@ -570,7 +571,7 @@ class TontineService {
       },
     );
     if (response.statusCode != 200) {
-      throw Exception('Failed to delete deposit');
+      throw Exception(l10n.somethingWentWrongPleaseTryAgain);
     }
   }
 
@@ -602,7 +603,7 @@ class TontineService {
         _logger.warning('Error emitting WebSocket event: $e');
       }
     } else {
-      throw Exception('Failed to validate deposit');
+      throw Exception(l10n.somethingWentWrongPleaseTryAgain);
     }
   }
 
@@ -619,7 +620,7 @@ class TontineService {
     );
     if (response.statusCode != 200) {
       _logger.severe('Failed to update tontine config: ${response.body}');
-      throw Exception('Failed to update tontine config');
+      throw Exception(l10n.somethingWentWrongPleaseTryAgain);
     }
   }
 
@@ -630,7 +631,7 @@ class TontineService {
       headers: {'Authorization': 'Bearer $token'},
     );
     if (response.statusCode != 200) {
-      throw Exception('Failed to delete rapport');
+      throw Exception(l10n.somethingWentWrongPleaseTryAgain);
     }
   }
 
@@ -642,7 +643,7 @@ class TontineService {
     );
 
     if (response.statusCode != 200) {
-      throw Exception('Failed to download attachment');
+      throw Exception(l10n.somethingWentWrongPleaseTryAgain);
     }
 
     try {
@@ -678,7 +679,7 @@ class TontineService {
       },
     );
     if (response.statusCode != 200) {
-      throw Exception('Failed to remove member from tontine');
+      throw Exception(l10n.somethingWentWrongPleaseTryAgain);
     }
   }
 
@@ -688,7 +689,7 @@ class TontineService {
       body: jsonEncode(partDto.toJson()),
     );
     if (response.statusCode != 201 && response.statusCode != 200) {
-      throw Exception('Failed to add part');
+      throw Exception(l10n.somethingWentWrongPleaseTryAgain);
     }
   }
 
@@ -701,7 +702,7 @@ class TontineService {
       }),
     );
     if (response.statusCode != 200) {
-      throw Exception('Failed to update member roles');
+      throw Exception(l10n.somethingWentWrongPleaseTryAgain);
     }
   }
 
@@ -727,8 +728,8 @@ class TontineService {
       throw Exception(_extractApiErrorMessage(
         response.body,
         fallback: response.statusCode == 403
-            ? 'Seul le président peut modifier les rôles des membres.'
-            : 'Erreur lors de la mise à jour des rôles.',
+            ? l10n.onlyThePresidentCanChangeMembersRoles
+            : l10n.unableToUpdateTheRoles2,
       ));
     }
   }
@@ -770,7 +771,7 @@ class TontineService {
       return PotDistribution.fromJson(jsonDecode(response.body));
     }
     final body = jsonDecode(response.body);
-    throw Exception(body['message'] ?? 'Failed to create distribution');
+    throw Exception(body['message'] ?? l10n.somethingWentWrongPleaseTryAgain);
   }
 
   Future<List<PotDistribution>> getDistributions(int tontineId) async {
@@ -828,7 +829,7 @@ class TontineService {
       headers: {'Authorization': 'Bearer $token'},
     );
     if (response.statusCode != 200) {
-      throw Exception('Failed to export financial CSV');
+      throw Exception(l10n.somethingWentWrongPleaseTryAgain);
     }
     final dir = await getApplicationDocumentsDirectory();
     final fileName =
@@ -847,10 +848,10 @@ class TontineService {
       },
     );
     if (response.statusCode == 403) {
-      throw Exception('Seul le président peut supprimer la tontine');
+      throw Exception(l10n.onlyThePresidentCanDeleteTheTontine);
     }
     if (response.statusCode != 200) {
-      throw Exception('Failed to delete tontine');
+      throw Exception(l10n.somethingWentWrongPleaseTryAgain);
     }
   }
 
@@ -870,8 +871,8 @@ class TontineService {
     throw Exception(_extractApiErrorMessage(
       response.body,
       fallback: response.statusCode == 403
-          ? 'Seul le président peut clôturer la tontine.'
-          : 'Erreur lors de la clôture de la tontine.',
+          ? l10n.onlyThePresidentCanCloseTheTontine
+          : l10n.unableToCloseTheTontine,
     ));
   }
 
@@ -886,11 +887,11 @@ class TontineService {
       if (decoded is Map<String, dynamic>) {
         return ClosureSummary.fromJson(decoded);
       }
-      throw Exception('Format de réponse inattendu pour le récapitulatif');
+      throw Exception(l10n.unexpectedResponseFormatForTheSummary);
     }
     throw Exception(_extractApiErrorMessage(
       response.body,
-      fallback: 'Impossible de charger le récapitulatif de clôture.',
+      fallback: l10n.unableToLoadTheClosingSummary,
     ));
   }
 
@@ -914,8 +915,8 @@ class TontineService {
     throw Exception(_extractApiErrorMessage(
       response.body,
       fallback: response.statusCode == 403
-          ? 'Seul le président peut redémarrer la tontine.'
-          : 'Erreur lors du redémarrage de la tontine.',
+          ? l10n.onlyThePresidentCanRestartTheTontine
+          : l10n.unableToRestartTheTontine,
     ));
   }
 }

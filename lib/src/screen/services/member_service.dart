@@ -1,3 +1,4 @@
+import '../../localization/l10n.dart';
 import 'package:get_storage/get_storage.dart';
 import 'dart:convert';
 import '../../providers/models/member.dart';
@@ -111,7 +112,7 @@ class MemberService {
   Future<Member?> getProfile() async {
     try {
       if (!(await hasValidToken())) {
-        throw Exception('Token invalide');
+        throw Exception(l10n.invalidToken);
       }
 
       final response = await client.get(
@@ -147,7 +148,7 @@ class MemberService {
     );
     if (response.statusCode != 200) {
       throw Exception(
-          'Erreur lors de la mise à jour du profil (${response.statusCode})');
+          l10n.unableToUpdateTheProfile(response.statusCode));
     }
   }
 
@@ -164,7 +165,7 @@ class MemberService {
     }
     if (response.statusCode != 200) {
       throw Exception(
-          'Erreur lors de la suppression du compte (${response.statusCode})');
+          l10n.unableToDeleteTheAccount(response.statusCode));
     }
   }
 
@@ -313,7 +314,7 @@ class MemberService {
   Future<void> updateMemberRoles(int memberId, List<Role> roles) async {
     try {
       if (!(await hasValidToken())) {
-        throw Exception('Token invalide');
+        throw Exception(l10n.invalidToken);
       }
 
       final response = await client.put(
@@ -329,7 +330,7 @@ class MemberService {
       );
 
       if (response.statusCode != 200) {
-        throw Exception('Erreur lors de la mise à jour des rôles');
+        throw Exception(l10n.unableToUpdateTheRoles);
       }
     } catch (e) {
       _logger.severe('Error updating member roles: $e');
@@ -341,7 +342,7 @@ class MemberService {
   Future<void> changePassword(ChangePasswordDto passwordDto) async {
     try {
       if (!(await hasValidToken())) {
-        throw Exception('Token invalide');
+        throw Exception(l10n.invalidToken);
       }
 
       final response = await client.post(
@@ -354,7 +355,7 @@ class MemberService {
       );
 
       if (response.statusCode != 200 && response.statusCode != 201) {
-        throw Exception('Erreur lors du changement de mot de passe');
+        throw Exception(l10n.unableToChangeThePassword);
       }
       await TokenStorage.instance.setMustChangePassword(false);
     } catch (e) {
@@ -363,8 +364,8 @@ class MemberService {
     }
   }
 
-  static const String _forgotPasswordGenericMessage =
-      'Si un compte existe pour cet identifiant, un email de réinitialisation a été envoyé.';
+  static String get _forgotPasswordGenericMessage =>
+      l10n.ifAnAccountExistsForThisUsername;
 
   Future<String> forgotPassword(ForgotPasswordDto forgotPasswordDto) async {
     try {
@@ -390,7 +391,7 @@ class MemberService {
 
       final errorBody = response.body;
       throw Exception(
-          'Erreur lors de la demande de réinitialisation: $errorBody');
+          l10n.resetRequestFailed(errorBody));
     } catch (e) {
       _logger.severe('Error requesting password reset: $e');
       rethrow;
@@ -407,7 +408,7 @@ class MemberService {
 
       if (response.statusCode != 200 && response.statusCode != 201) {
         final errorBody = response.body;
-        throw Exception('Erreur lors de la réinitialisation: $errorBody');
+        throw Exception(l10n.resetFailed(errorBody));
       }
     } catch (e) {
       _logger.severe('Error resetting password: $e');

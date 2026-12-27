@@ -1,5 +1,5 @@
+import '../../../localization/l10n.dart';
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 import 'package:tontine_v2/src/providers/models/enum/status_deposit.dart';
 import 'package:tontine_v2/src/providers/models/enum/deposit_type.dart';
@@ -197,7 +197,7 @@ class DepositDetailsDialog extends StatelessWidget {
     final authorName = deposit.author != null
         ? '${deposit.author!.firstname ?? ''} ${deposit.author!.lastname ?? ''}'
             .trim()
-        : 'Inconnu';
+        : l10n.unknown;
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 20, 20, 4),
@@ -205,27 +205,26 @@ class DepositDetailsDialog extends StatelessWidget {
         children: [
           _buildInfoRow(
             icon: Icons.person_outline,
-            label: 'Membre',
-            value: authorName.isEmpty ? 'Inconnu' : authorName,
+            label: l10n.member2,
+            value: authorName.isEmpty ? l10n.unknown : authorName,
           ),
           _buildDivider(),
           _buildInfoRow(
             icon: Icons.calendar_today_outlined,
-            label: 'Date',
-            value: DateFormat('dd/MM/yyyy à HH:mm')
-                .format(deposit.creationDate),
+            label: l10n.date,
+            value: formatDateTime(deposit.creationDate),
           ),
           _buildDivider(),
           _buildInfoRow(
             icon: Icons.account_balance_wallet_outlined,
-            label: 'Devise',
+            label: l10n.currency,
             value: deposit.currency.displayName,
           ),
           if (deposit.comment != null && deposit.comment!.isNotEmpty) ...[
             _buildDivider(),
             _buildInfoRow(
               icon: Icons.notes_outlined,
-              label: 'Commentaire',
+              label: l10n.comment,
               value: deposit.comment!,
               valueMaxLines: 3,
             ),
@@ -234,7 +233,7 @@ class DepositDetailsDialog extends StatelessWidget {
             _buildDivider(),
             _buildInfoRow(
               icon: Icons.label_outline,
-              label: 'Catégorie',
+              label: l10n.category,
               value: deposit.reasons!,
             ),
           ],
@@ -300,8 +299,8 @@ class DepositDetailsDialog extends StatelessWidget {
         child: ElevatedButton.icon(
           onPressed: () => _validateDeposit(context),
           icon: const Icon(Icons.check_circle_outline, color: Colors.white),
-          label: const Text(
-            'Valider le versement',
+          label: Text(
+            l10n.approveThePayment,
             style: TextStyle(color: Colors.white, fontWeight: FontWeight.w600),
           ),
           style: ElevatedButton.styleFrom(
@@ -348,7 +347,7 @@ class DepositDetailsDialog extends StatelessWidget {
         });
       },
       icon: const Icon(Icons.edit_outlined, size: 16),
-      label: const Text('Modifier'),
+      label: Text(l10n.edit),
       style: OutlinedButton.styleFrom(
         padding: const EdgeInsets.symmetric(vertical: 12),
         shape: RoundedRectangleBorder(
@@ -362,7 +361,7 @@ class DepositDetailsDialog extends StatelessWidget {
     return FilledButton.icon(
       onPressed: () => _showDeleteConfirmation(context),
       icon: const Icon(Icons.delete_outline, size: 16),
-      label: const Text('Supprimer'),
+      label: Text(l10n.deleteLabel),
       style: FilledButton.styleFrom(
         backgroundColor: AppColors.error,
         padding: const EdgeInsets.symmetric(vertical: 12),
@@ -393,8 +392,8 @@ class DepositDetailsDialog extends StatelessWidget {
       if (!context.mounted) return;
       Navigator.of(context).pop();
       hostMessenger.showSnackBar(
-        const SnackBar(
-          content: Text('Versement validé avec succès'),
+        SnackBar(
+          content: Text(l10n.paymentApproved),
           backgroundColor: AppColors.success,
         ),
       );
@@ -402,7 +401,7 @@ class DepositDetailsDialog extends StatelessWidget {
       if (!context.mounted) return;
       showAppSnackBar(
         context,
-        message: 'Erreur: ${e.toString()}',
+        message: l10n.error(errorText(e)),
         backgroundColor: AppColors.error,
       );
     }
@@ -414,18 +413,18 @@ class DepositDetailsDialog extends StatelessWidget {
       context: hostContext,
       builder: (BuildContext context) => AlertDialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        title: const Text('Supprimer ce mouvement ?'),
-        content: const Text(
-            'Cette action est irréversible. Le mouvement sera définitivement supprimé.'),
+        title: Text(l10n.deleteThisTransaction),
+        content: Text(
+            l10n.thisActionCannotBeUndoneTheTransaction),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(),
-            child: const Text('Annuler'),
+            child: Text(l10n.cancel),
           ),
           FilledButton(
             onPressed: () => _handleDelete(context),
             style: FilledButton.styleFrom(backgroundColor: AppColors.error),
-            child: const Text('Supprimer'),
+            child: Text(l10n.deleteLabel),
           ),
         ],
       ),
@@ -438,8 +437,8 @@ class DepositDetailsDialog extends StatelessWidget {
       if (!context.mounted) return;
       Navigator.of(context).pop();
       hostMessenger.showSnackBar(
-        const SnackBar(
-          content: Text('Mouvement supprimé avec succès'),
+        SnackBar(
+          content: Text(l10n.transactionDeleted),
           backgroundColor: AppColors.success,
         ),
       );
@@ -447,8 +446,8 @@ class DepositDetailsDialog extends StatelessWidget {
       if (!context.mounted) return;
       Navigator.of(context).pop();
       hostMessenger.showSnackBar(
-        const SnackBar(
-          content: Text('Erreur lors de la suppression'),
+        SnackBar(
+          content: Text(l10n.deletionFailed),
           backgroundColor: AppColors.error,
         ),
       );

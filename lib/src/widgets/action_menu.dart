@@ -1,3 +1,4 @@
+import '../localization/l10n.dart';
 import '../theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -73,7 +74,7 @@ class ActionMenu extends StatelessWidget implements PreferredSizeWidget {
                             IconButton(
                               iconSize: 30.0,
                               color: Colors.white,
-                              tooltip: 'Notifications',
+                              tooltip: l10n.notifications,
                               icon: const Icon(Icons.notifications),
                               onPressed: () {
                                 Navigator.pushNamed(
@@ -113,7 +114,7 @@ class ActionMenu extends StatelessWidget implements PreferredSizeWidget {
                         ),
                         IconButton(
                           iconSize: 30.0,
-                          tooltip: 'Paramètres de la tontine',
+                          tooltip: l10n.tontineSettings,
                           icon: const Icon(Icons.settings),
                           color: Colors.white,
                           onPressed: () {

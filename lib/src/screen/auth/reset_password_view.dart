@@ -1,3 +1,4 @@
+import '../../localization/l10n.dart';
 import 'package:flutter/material.dart';
 import '../../services/token_storage.dart';
 import 'package:provider/provider.dart';
@@ -94,8 +95,8 @@ class _ResetPasswordViewState extends State<ResetPasswordView> {
                       ),
                     ),
                     const SizedBox(height: 24),
-                    const Text(
-                      'Nouveau mot de passe',
+                    Text(
+                      l10n.newPassword,
                       style: TextStyle(
                         fontSize: 28,
                         fontWeight: FontWeight.bold,
@@ -104,7 +105,7 @@ class _ResetPasswordViewState extends State<ResetPasswordView> {
                     ),
                     const SizedBox(height: 8),
                     Text(
-                      'Entrez votre nouveau mot de passe',
+                      l10n.enterYourNewPassword,
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontSize: 16,
@@ -144,7 +145,7 @@ class _ResetPasswordViewState extends State<ResetPasswordView> {
                         children: [
                           // Nouveau mot de passe
                           Text(
-                            'Nouveau mot de passe',
+                            l10n.newPassword,
                             style: const TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.w600,
@@ -158,15 +159,15 @@ class _ResetPasswordViewState extends State<ResetPasswordView> {
                             enabled: !_isLoading,
                             validator: (value) {
                               if (value == null || value.isEmpty) {
-                                return 'Le nouveau mot de passe est requis';
+                                return l10n.theNewPasswordIsRequired;
                               }
                               if (value.length < 6) {
-                                return 'Le mot de passe doit contenir au moins 6 caractères';
+                                return l10n.thePasswordMustContainAtLeast6;
                               }
                               return null;
                             },
                             decoration: InputDecoration(
-                              hintText: 'Entrez votre nouveau mot de passe',
+                              hintText: l10n.enterYourNewPassword,
                               prefixIcon: Container(
                                 margin: const EdgeInsets.all(8),
                                 padding: const EdgeInsets.all(8),
@@ -220,7 +221,7 @@ class _ResetPasswordViewState extends State<ResetPasswordView> {
 
                           // Confirmation du mot de passe
                           Text(
-                            'Confirmer le mot de passe',
+                            l10n.confirmThePassword,
                             style: const TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.w600,
@@ -234,15 +235,15 @@ class _ResetPasswordViewState extends State<ResetPasswordView> {
                             enabled: !_isLoading,
                             validator: (value) {
                               if (value == null || value.isEmpty) {
-                                return 'La confirmation du mot de passe est requise';
+                                return l10n.passwordConfirmationIsRequired;
                               }
                               if (value != _newPasswordController.text) {
-                                return 'Les mots de passe ne correspondent pas';
+                                return l10n.thePasswordsDoNotMatch;
                               }
                               return null;
                             },
                             decoration: InputDecoration(
-                              hintText: 'Confirmez votre nouveau mot de passe',
+                              hintText: l10n.confirmYourNewPassword,
                               prefixIcon: Container(
                                 margin: const EdgeInsets.all(8),
                                 padding: const EdgeInsets.all(8),
@@ -311,7 +312,7 @@ class _ResetPasswordViewState extends State<ResetPasswordView> {
                                 ),
                               ),
                               child: _isLoading
-                                  ? const Row(
+                                  ? Row(
                                       mainAxisAlignment:
                                           MainAxisAlignment.center,
                                       children: [
@@ -324,11 +325,11 @@ class _ResetPasswordViewState extends State<ResetPasswordView> {
                                           ),
                                         ),
                                         SizedBox(width: 12),
-                                        Text('Réinitialisation...'),
+                                        Text(l10n.resetting),
                                       ],
                                     )
-                                  : const Text(
-                                      'Réinitialiser le mot de passe',
+                                  : Text(
+                                      l10n.resetThePassword,
                                       style: TextStyle(
                                         fontSize: 16,
                                         fontWeight: FontWeight.w600,
@@ -365,7 +366,7 @@ class _ResetPasswordViewState extends State<ResetPasswordView> {
                       ),
                       const SizedBox(width: 8),
                       Text(
-                        'Retour à la connexion',
+                        l10n.backToSignIn,
                         style: TextStyle(
                           color: AppColors.primary,
                           fontSize: 16,
@@ -397,7 +398,7 @@ class _ResetPasswordViewState extends State<ResetPasswordView> {
         final token = TokenStorage.instance.token;
 
         if (token == null) {
-          throw Exception('Token de réinitialisation non trouvé');
+          throw Exception(l10n.resetTokenNotFound);
         }
 
         final resetPasswordDto = ResetPasswordDto(
@@ -413,9 +414,9 @@ class _ResetPasswordViewState extends State<ResetPasswordView> {
 
         // Afficher un message de succès
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
+          SnackBar(
             content: Text(
-              'Votre mot de passe a été réinitialisé avec succès',
+              l10n.yourPasswordHasBeenReset,
             ),
             backgroundColor: AppColors.success,
             duration: Duration(seconds: 3),
@@ -432,7 +433,7 @@ class _ResetPasswordViewState extends State<ResetPasswordView> {
         if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('Erreur: ${e.toString()}'),
+            content: Text(l10n.error(errorText(e))),
             backgroundColor: AppColors.error,
           ),
         );

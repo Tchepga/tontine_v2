@@ -1,3 +1,4 @@
+import '../../../localization/l10n.dart';
 enum DepositReason {
   VERSEMENT,
   REMBOURSEMENT,
@@ -24,13 +25,13 @@ extension DepositReasonExtension on DepositReason {
   String get displayName {
     switch (this) {
       case DepositReason.VERSEMENT:
-        return 'Cotisation';
+        return l10n.contribution;
       case DepositReason.REMBOURSEMENT:
-        return 'Remboursement';
+        return l10n.repayment;
       case DepositReason.SANCTION:
-        return 'Sanction';
+        return l10n.penalty;
       case DepositReason.AUTRE:
-        return 'Autre';
+        return l10n.other;
     }
   }
 } 

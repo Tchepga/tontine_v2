@@ -1,3 +1,4 @@
+import '../../localization/l10n.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -119,7 +120,7 @@ class _CashflowViewState extends State<CashflowView> {
         final rows = withMonthHeaders(deposits);
 
         return Scaffold(
-          appBar: ActionMenu(title: 'Trésorerie', showBackButton: true),
+          appBar: ActionMenu(title: l10n.treasury, showBackButton: true),
           drawer: const AppDrawer(),
           body: Column(
             children: [
@@ -159,7 +160,7 @@ class _CashflowViewState extends State<CashflowView> {
                             ],
                             _buildSectionTitle(
                               context,
-                              'Mouvements',
+                              l10n.transactions,
                               Icons.list_alt,
                               total: tontineProvider.totalDeposits,
                             ),
@@ -262,7 +263,7 @@ class _CashflowViewState extends State<CashflowView> {
       child: TextButton.icon(
         onPressed: () => provider.loadMoreDeposits(tontineId),
         icon: const Icon(Icons.expand_more),
-        label: const Text('Voir plus'),
+        label: Text(l10n.seeMore),
       ),
     );
   }
@@ -272,15 +273,15 @@ class _CashflowViewState extends State<CashflowView> {
       type: ModernCardType.warning,
       child: Column(
         children: [
-          const Text(
-            'Impossible de charger les versements. Vérifiez votre connexion.',
+          Text(
+            l10n.unableToLoadThePaymentsCheckYour,
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 12),
           FilledButton.icon(
             onPressed: () => _refresh(provider),
             icon: const Icon(Icons.refresh),
-            label: const Text('Réessayer'),
+            label: Text(l10n.tryAgain),
           ),
         ],
       ),
@@ -327,7 +328,7 @@ class _CashflowViewState extends State<CashflowView> {
     return ModernCard(
       type: ModernCardType.primary,
       icon: Icons.account_balance_wallet,
-      title: 'Solde actuel',
+      title: l10n.currentBalance,
       padding: cardPadding,
       child: Column(
         children: [
@@ -363,7 +364,7 @@ class _CashflowViewState extends State<CashflowView> {
                     ),
                     SizedBox(height: spacing * 0.25),
                     Text(
-                      'Trésorerie disponible',
+                      l10n.availableFunds,
                       style: TextStyle(
                         fontSize: ResponsiveHelper.getAdaptiveValue(
                           context,
@@ -389,7 +390,7 @@ class _CashflowViewState extends State<CashflowView> {
                   currentTontine.cashFlow.currency,
                 ),
                 icon: const Icon(Icons.people_outline),
-                label: const Text('Voir les parts par membre'),
+                label: Text(l10n.seeSharesByMember),
               ),
             ),
           ],
@@ -414,7 +415,7 @@ class _CashflowViewState extends State<CashflowView> {
         Expanded(
           flex: 3,
           child: TextField(
-            decoration: decoration('Nom', Icons.search),
+            decoration: decoration(l10n.searchByName, Icons.search),
             onChanged: _onSearchChanged,
           ),
         ),
@@ -425,11 +426,11 @@ class _CashflowViewState extends State<CashflowView> {
             initialValue: tontineProvider.depositsType,
             isExpanded: true,
             isDense: true,
-            decoration: decoration('Type', null),
+            decoration: decoration(l10n.type, null),
             items: [
-              const DropdownMenuItem<DepositType>(
+              DropdownMenuItem<DepositType>(
                 value: null,
-                child: Text('Tous', overflow: TextOverflow.ellipsis),
+                child: Text(l10n.all, overflow: TextOverflow.ellipsis),
               ),
               ...DepositType.values.map(
                 (type) => DropdownMenuItem(
@@ -502,7 +503,7 @@ class _CashflowViewState extends State<CashflowView> {
     return ModernCard(
       type: ModernCardType.warning,
       icon: Icons.pending_actions,
-      title: 'Versements en attente (${pendingDeposits.length})',
+      title: l10n.pendingPayments(pendingDeposits.length),
       child: Column(
         children: [
           ...pendingDeposits
@@ -521,8 +522,8 @@ class _CashflowViewState extends State<CashflowView> {
                   setState(() => _showAllPending = !_showAllPending),
               child: Text(
                 _showAllPending
-                    ? 'Réduire'
-                    : 'Voir les ${pendingDeposits.length - 3} autres en attente',
+                    ? l10n.showLess
+                    : l10n.seeOtherPendingPayments(pendingDeposits.length - 3),
               ),
             ),
         ],
@@ -605,7 +606,7 @@ class _CashflowViewState extends State<CashflowView> {
                     base: 24.0,
                   ),
                 ),
-                tooltip: 'Valider',
+                tooltip: l10n.approve,
               ),
               IconButton(
                 onPressed: () =>
@@ -618,7 +619,7 @@ class _CashflowViewState extends State<CashflowView> {
                     base: 24.0,
                   ),
                 ),
-                tooltip: 'Rejeter',
+                tooltip: l10n.reject,
               ),
             ],
           ),
@@ -651,7 +652,7 @@ class _CashflowViewState extends State<CashflowView> {
           ),
           ResponsiveSpacing(height: 16),
           Text(
-            'Aucun mouvement trouvé',
+            l10n.noTransactionFound,
             style: TextStyle(
               fontSize: ResponsiveHelper.getAdaptiveValue(
                 context,
@@ -665,7 +666,7 @@ class _CashflowViewState extends State<CashflowView> {
           ),
           ResponsiveSpacing(height: 8),
           Text(
-            'Ajustez vos filtres ou ajoutez un nouveau mouvement',
+            l10n.changeYourFiltersOrAddANew,
             textAlign: TextAlign.center,
             style: TextStyle(
               color: AppColors.textSecondary,
@@ -695,8 +696,8 @@ class _CashflowViewState extends State<CashflowView> {
       );
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Versement validé avec succès'),
+        SnackBar(
+          content: Text(l10n.paymentApproved),
           backgroundColor: AppColors.success,
         ),
       );
@@ -704,7 +705,7 @@ class _CashflowViewState extends State<CashflowView> {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('Erreur lors de la validation: ${e.toString()}'),
+          content: Text(l10n.unableToApproveThePayment(errorText(e))),
           backgroundColor: AppColors.error,
         ),
       );
@@ -724,8 +725,8 @@ class _CashflowViewState extends State<CashflowView> {
       );
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Versement rejeté avec succès'),
+        SnackBar(
+          content: Text(l10n.paymentRejected),
           backgroundColor: AppColors.error,
         ),
       );
@@ -733,7 +734,7 @@ class _CashflowViewState extends State<CashflowView> {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('Erreur lors du rejet: ${e.toString()}'),
+          content: Text(l10n.unableToRejectThePayment(errorText(e))),
           backgroundColor: AppColors.error,
         ),
       );
@@ -762,10 +763,8 @@ class _CashflowViewState extends State<CashflowView> {
         SnackBar(
           content: Text(
             count != max
-                ? 'Les versements s\'ouvrent quand la tontine est complète '
-                      '($count membres sur $max). Ajoutez des membres ou modifiez '
-                      'le maximum dans les réglages.'
-                : 'Définissez d\'abord l\'ordre de passage dans les réglages.',
+                ? l10n.paymentsOpenOnceTheTontineIsFull(count, max)
+                : l10n.firstSetThePayoutOrderInThe,
           ),
           backgroundColor: AppColors.warning,
         ),

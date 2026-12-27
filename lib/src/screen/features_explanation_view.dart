@@ -1,3 +1,4 @@
+import '../localization/l10n.dart';
 import 'package:flutter/material.dart';
 import '../config/feature_flags.dart';
 import '../theme/app_theme.dart';
@@ -19,66 +20,66 @@ class _FeaturesExplanationViewState extends State<FeaturesExplanationView>
   late PageController _pageController;
   int _currentIndex = 0;
 
-  final List<FeatureItem> features = [
+  List<FeatureItem> get features => [
     FeatureItem(
-      title: '🎉 Bienvenue dans Tontine',
+      title: l10n.welcomeToTontine,
       description:
-          'Une application complète pour gérer vos tontines (épargne solidaire) de manière simple et transparente.',
+          l10n.aCompleteAppToManageYourTontines,
       icon: Icons.emoji_events,
       color: AppColors.info,
       details: [
-        'Gestion facile des contributions',
-        'Suivi transparent des transactions',
-        'Distribution équitable des parts',
+        l10n.easyManagementOfContributions,
+        l10n.transparentTrackingOfTransactions,
+        l10n.fairDistributionOfShares,
       ],
     ),
     FeatureItem(
-      title: '💰 Gérer les Tontines',
+      title: l10n.manageTontines,
       description:
-          'Créez une tontine, invitez vos amis et gérez collectivement les cotisations.',
+          l10n.createATontineInviteYourFriendsAnd,
       icon: Icons.group_add,
       color: AppColors.success,
       details: [
-        'Créer une nouvelle tontine',
-        'Inviter des membres',
-        'Définir les contributions',
+        l10n.createANewTontine,
+        l10n.inviteMembers,
+        l10n.setTheContributions,
       ],
     ),
     FeatureItem(
-      title: '💳 Gestion Financière',
+      title: l10n.moneyManagement,
       description:
-          'Enregistrez vos contributions et suivez toutes les transactions en temps réel.',
+          l10n.recordYourContributionsAndFollowEveryTransaction,
       icon: Icons.payment,
       color: AppColors.warning,
       details: [
-        'Enregistrer les contributions',
-        'Consulter l\'historique',
-        'Voir votre solde actuel',
+        l10n.recordContributions,
+        l10n.viewTheHistory,
+        l10n.seeYourCurrentBalance,
       ],
     ),
     if (kLoansEnabled)
       FeatureItem(
-        title: '🏦 Demander un Prêt',
+        title: l10n.requestALoan,
         description:
-            'Besoin d\'un prêt ? Demandez à votre tontine avec des conditions convenues.',
+            l10n.needALoanAskYourTontineOn,
         icon: Icons.account_balance,
         color: Colors.purple,
         details: [
-          'Demander un prêt',
-          'Fixer les conditions',
-          'Gérer le remboursement',
+          l10n.requestALoan2,
+          l10n.setTheTerms,
+          l10n.manageRepayment,
         ],
       ),
     FeatureItem(
-      title: '📊 Rapports et Statistiques',
+      title: l10n.reportsAndStatistics,
       description:
-          'Consultez des rapports détaillés et des statistiques pour mieux comprendre votre tontine.',
+          l10n.viewDetailedReportsAndStatisticsToBetter,
       icon: Icons.bar_chart,
       color: AppColors.error,
       details: [
-        'Graphiques et statistiques',
-        'Historique complet',
-        'Rapports téléchargeables',
+        l10n.chartsAndStatistics,
+        l10n.fullHistory,
+        l10n.downloadableReports,
       ],
     ),
   ];
@@ -141,8 +142,8 @@ class _FeaturesExplanationViewState extends State<FeaturesExplanationView>
                   color: Colors.black.withValues(alpha: 0.5),
                   borderRadius: BorderRadius.circular(20),
                 ),
-                child: const Text(
-                  'Passer',
+                child: Text(
+                  l10n.skip,
                   style: TextStyle(
                     color: Colors.white,
                     fontSize: 14,
@@ -333,7 +334,7 @@ class _FeaturesExplanationViewState extends State<FeaturesExplanationView>
                       );
                     },
                     child: Text(
-                      'Précédent',
+                      l10n.previous,
                       style: TextStyle(
                         color: AppTheme.lightTheme.primaryColor,
                         fontWeight: FontWeight.w600,
@@ -364,8 +365,8 @@ class _FeaturesExplanationViewState extends State<FeaturesExplanationView>
                   },
                   child: Text(
                     _currentIndex == features.length - 1
-                        ? 'Commencer'
-                        : 'Suivant',
+                        ? l10n.getStarted
+                        : l10n.next,
                     style: const TextStyle(
                       color: Colors.white,
                       fontWeight: FontWeight.w600,
@@ -378,7 +379,7 @@ class _FeaturesExplanationViewState extends State<FeaturesExplanationView>
           const SizedBox(height: 12),
           // Progress indicator
           Text(
-            'Étape ${_currentIndex + 1} / ${features.length}',
+            l10n.step(_currentIndex + 1, features.length),
             style: Theme.of(context).textTheme.labelSmall?.copyWith(
                   color: Colors.black45,
                 ),

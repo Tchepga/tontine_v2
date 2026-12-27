@@ -1,3 +1,4 @@
+import '../localization/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import '../providers/models/tontine.dart';
@@ -88,7 +89,7 @@ class BalanceCard extends StatelessWidget {
               ),
               const SizedBox(height: 8),
               Text(
-                'Objectif mensuel: ${CurrencyUtils.formatAmountForCard(monthlyTarget, tontine.cashFlow.currency)}',
+                l10n.monthlyTarget(CurrencyUtils.formatAmountForCard(monthlyTarget, tontine.cashFlow.currency)),
                 style: TextStyle(
                   color: Colors.white70,
                   fontSize: 14,

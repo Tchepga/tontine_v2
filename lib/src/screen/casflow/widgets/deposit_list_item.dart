@@ -1,5 +1,5 @@
+import '../../../localization/l10n.dart';
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 import '../../../providers/models/deposit.dart';
 import '../../../providers/models/enum/deposit_reason.dart';
 import '../../../providers/models/enum/deposit_type.dart';
@@ -108,7 +108,7 @@ class DepositListItem extends StatelessWidget {
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        DateFormat('dd/MM/yy').format(deposit.creationDate),
+                        formatShortDate(deposit.creationDate),
                         style: const TextStyle(
                           fontSize: 12,
                           color: AppColors.textSecondary,

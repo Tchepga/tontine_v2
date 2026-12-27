@@ -1,3 +1,4 @@
+import '../../../localization/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -28,7 +29,7 @@ class MemberContributionsSection extends StatelessWidget {
     return ModernCard(
       type: ModernCardType.info,
       icon: Icons.people_outline,
-      title: 'Parts par membre',
+      title: l10n.sharesByMember,
       padding: ResponsiveHelper.getAdaptivePadding(context, all: 16.0),
       child: sorted.isEmpty
           ? _buildEmptyState(context)
@@ -56,7 +57,7 @@ class MemberContributionsSection extends StatelessWidget {
         vertical: 12.0,
       ),
       child: Text(
-        'Aucune cotisation enregistrée',
+        l10n.noContributionRecorded,
         style: TextStyle(
           color: AppColors.textSecondary,
           fontSize: ResponsiveHelper.getAdaptiveValue(
@@ -120,7 +121,7 @@ class MemberContributionsSection extends StatelessWidget {
               if (member.totalPending > 0)
                 PendingBadge(
                   text:
-                      'En attente ${CurrencyUtils.formatAmountForCard(member.totalPending, currency)}',
+                      l10n.pending2(CurrencyUtils.formatAmountForCard(member.totalPending, currency)),
                 ),
             ],
           ),
@@ -131,7 +132,7 @@ class MemberContributionsSection extends StatelessWidget {
             children: [
               Expanded(
                 child: _buildMetric(
-                  label: 'Cotisé',
+                  label: l10n.contributed,
                   value: CurrencyUtils.formatAmountForCard(
                     member.totalApproved,
                     currency,
@@ -142,7 +143,7 @@ class MemberContributionsSection extends StatelessWidget {
               ),
               Expanded(
                 child: _buildMetric(
-                  label: 'Part du pot',
+                  label: l10n.shareOfThePot,
                   value: CurrencyUtils.formatAmountForCard(
                     member.shareAmount,
                     currency,
@@ -154,7 +155,7 @@ class MemberContributionsSection extends StatelessWidget {
               ),
               Expanded(
                 child: _buildMetric(
-                  label: 'Part (%)',
+                  label: l10n.share,
                   value: _formatSharePercent(member.sharePercent),
                   labelSize: labelSize,
                   valueSize: valueSize,

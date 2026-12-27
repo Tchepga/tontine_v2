@@ -1,3 +1,4 @@
+import '../../localization/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -14,19 +15,18 @@ Future<void> showMemberCredentialsDialog(
     barrierDismissible: false,
     builder: (ctx) {
       return AlertDialog(
-        title: const Text('Identifiants temporaires'),
+        title: Text(l10n.temporarySignInDetails),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(
-              'Communiquez ces identifiants au membre de façon sécurisée. '
-              'Ils ne seront plus réaffichés.',
+            Text(
+              l10n.giveTheseDetailsToTheMemberIn,
             ),
             const SizedBox(height: 16),
-            SelectableText('Utilisateur : $username'),
+            SelectableText(l10n.user(username)),
             const SizedBox(height: 8),
-            SelectableText('Mot de passe : $password'),
+            SelectableText(l10n.password3(password)),
           ],
         ),
         actions: [
@@ -34,15 +34,15 @@ Future<void> showMemberCredentialsDialog(
             onPressed: () {
               Clipboard.setData(
                 ClipboardData(
-                  text: 'Utilisateur : $username\nMot de passe : $password',
+                  text: l10n.userPassword(username, password),
                 ),
               );
               showAppSnackBar(
                 ctx,
-                message: 'Identifiants copiés',
+                message: l10n.signInDetailsCopied,
               );
             },
-            child: const Text('Copier'),
+            child: Text(l10n.copy),
           ),
           FilledButton(
             onPressed: () => Navigator.of(ctx).pop(),

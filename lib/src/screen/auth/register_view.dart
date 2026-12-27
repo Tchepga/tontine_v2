@@ -1,3 +1,4 @@
+import '../../localization/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:logging/logging.dart';
 import 'package:provider/provider.dart';
@@ -31,7 +32,7 @@ class _RegisterViewState extends State<RegisterView> {
   bool _isLoading = false;
   bool _obscurePassword = true;
   bool _obscureConfirmPassword = true;
-  String _usernamePreview = 'prenom.nom';
+  String _usernamePreview = '';
   Logger logger = Logger('RegisterView');
 
   @override
@@ -51,50 +52,50 @@ class _RegisterViewState extends State<RegisterView> {
   }
 
   // Liste des pays avec leurs codes ISO
-  final Map<String, String> _countries = {
-    'FR': 'France',
-    'BE': 'Belgique',
-    'CH': 'Suisse',
-    'CA': 'Canada',
-    'US': 'États-Unis',
-    'GB': 'Royaume-Uni',
-    'DE': 'Allemagne',
-    'ES': 'Espagne',
-    'IT': 'Italie',
-    'PT': 'Portugal',
-    'NL': 'Pays-Bas',
-    'SN': 'Sénégal',
-    'CI': 'Côte d\'Ivoire',
-    'CM': 'Cameroun',
-    'MG': 'Madagascar',
-    'ML': 'Mali',
-    'BF': 'Burkina Faso',
-    'BJ': 'Bénin',
-    'TG': 'Togo',
-    'GN': 'Guinée',
-    'NE': 'Niger',
-    'TD': 'Tchad',
-    'CF': 'République centrafricaine',
-    'CG': 'Congo',
-    'CD': 'RD Congo',
-    'GA': 'Gabon',
-    'MR': 'Mauritanie',
-    'DZ': 'Algérie',
-    'MA': 'Maroc',
-    'TN': 'Tunisie',
-    'EG': 'Égypte',
-    'ET': 'Éthiopie',
-    'KE': 'Kenya',
-    'NG': 'Nigeria',
-    'ZA': 'Afrique du Sud',
-    'GH': 'Ghana',
-    'AO': 'Angola',
-    'MZ': 'Mozambique',
-    'ZW': 'Zimbabwe',
-    'TZ': 'Tanzanie',
-    'UG': 'Ouganda',
-    'RW': 'Rwanda',
-    'BI': 'Burundi',
+  Map<String, String> get _countries => {
+    'FR': l10n.france,
+    'BE': l10n.belgium,
+    'CH': l10n.switzerland,
+    'CA': l10n.canada,
+    'US': l10n.unitedStates,
+    'GB': l10n.unitedKingdom,
+    'DE': l10n.germany,
+    'ES': l10n.spain,
+    'IT': l10n.italy,
+    'PT': l10n.portugal,
+    'NL': l10n.netherlands,
+    'SN': l10n.senegal,
+    'CI': l10n.ivoryCoast,
+    'CM': l10n.cameroon,
+    'MG': l10n.madagascar,
+    'ML': l10n.mali,
+    'BF': l10n.burkinaFaso,
+    'BJ': l10n.benin,
+    'TG': l10n.togo,
+    'GN': l10n.guinea,
+    'NE': l10n.niger,
+    'TD': l10n.chad,
+    'CF': l10n.centralAfricanRepublic,
+    'CG': l10n.congo,
+    'CD': l10n.drCongo,
+    'GA': l10n.gabon,
+    'MR': l10n.mauritania,
+    'DZ': l10n.algeria,
+    'MA': l10n.morocco,
+    'TN': l10n.tunisia,
+    'EG': l10n.egypt,
+    'ET': l10n.ethiopia,
+    'KE': l10n.kenya,
+    'NG': l10n.nigeria,
+    'ZA': l10n.southAfrica,
+    'GH': l10n.ghana,
+    'AO': l10n.angola,
+    'MZ': l10n.mozambique,
+    'ZW': l10n.zimbabwe,
+    'TZ': l10n.tanzania,
+    'UG': l10n.uganda,
+    'RW': l10n.rwanda,
+    'BI': l10n.burundi,
   };
 
   @override
@@ -153,7 +154,7 @@ class _RegisterViewState extends State<RegisterView> {
                   ),
                   const SizedBox(height: 32),
                   Text(
-                    'Créer un compte',
+                    l10n.createAnAccount,
                     style: theme.textTheme.headlineMedium?.copyWith(
                       fontWeight: FontWeight.bold,
                       color: colorScheme.primary,
@@ -162,21 +163,21 @@ class _RegisterViewState extends State<RegisterView> {
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    'Rejoignez notre communauté de tontines',
+                    l10n.joinOurCommunityOfTontines,
                     style: theme.textTheme.bodyLarge?.copyWith(
-                      color: colorScheme.onSurface.withAlpha(160),
+                      color: AppColors.textSecondary,
                     ),
                     textAlign: TextAlign.center,
                   ),
                   const SizedBox(height: 32),
                   _buildTextField(
                     controller: _firstnameController,
-                    label: 'Prénom',
+                    label: l10n.firstName,
                     icon: Icons.badge_outlined,
                     colorScheme: colorScheme,
                     validator: (value) {
                       if (value == null || value.trim().isEmpty) {
-                        return 'Ce champ est requis';
+                        return l10n.thisFieldIsRequired;
                       }
                       return null;
                     },
@@ -184,12 +185,12 @@ class _RegisterViewState extends State<RegisterView> {
                   const SizedBox(height: 20),
                   _buildTextField(
                     controller: _lastnameController,
-                    label: 'Nom',
+                    label: l10n.lastName,
                     icon: Icons.badge_outlined,
                     colorScheme: colorScheme,
                     validator: (value) {
                       if (value == null || value.trim().isEmpty) {
-                        return 'Ce champ est requis';
+                        return l10n.thisFieldIsRequired;
                       }
                       return null;
                     },
@@ -199,7 +200,7 @@ class _RegisterViewState extends State<RegisterView> {
                   const SizedBox(height: 20),
                   _buildTextField(
                     controller: _emailController,
-                    label: 'Email (recommandé)',
+                    label: l10n.emailRecommended,
                     icon: Icons.email_outlined,
                     keyboardType: TextInputType.emailAddress,
                     colorScheme: colorScheme,
@@ -210,7 +211,7 @@ class _RegisterViewState extends State<RegisterView> {
                       if (value != null &&
                           value.trim().isNotEmpty &&
                           !emailRegExp.hasMatch(value.trim())) {
-                        return 'Email invalide';
+                        return l10n.invalidEmail;
                       }
                       return null;
                     },
@@ -218,9 +219,9 @@ class _RegisterViewState extends State<RegisterView> {
                   Padding(
                     padding: const EdgeInsets.only(top: 8),
                     child: Text(
-                      'Si votre email est valide, vous recevrez un message de confirmation avec vos identifiants de connexion.',
+                      l10n.ifYourEmailIsValidYouWill,
                       style: theme.textTheme.bodySmall?.copyWith(
-                        color: colorScheme.onSurface.withAlpha(140),
+                        color: AppColors.textSecondary,
                       ),
                     ),
                   ),
@@ -236,14 +237,14 @@ class _RegisterViewState extends State<RegisterView> {
                     child: IntlPhoneField(
                       controller: _phoneController,
                       decoration: InputDecoration(
-                        labelText: 'Téléphone',
+                        labelText: l10n.phone,
                         prefixIcon: Icon(Icons.phone_outlined,
                             color: colorScheme.primary),
                         border: InputBorder.none,
                         contentPadding: const EdgeInsets.symmetric(
                             horizontal: 16, vertical: 16),
                         labelStyle: TextStyle(
-                            color: colorScheme.onSurface.withAlpha(160)),
+                            color: AppColors.textSecondary),
                       ),
                       initialCountryCode: 'FR',
                       onChanged: (phone) {
@@ -251,7 +252,7 @@ class _RegisterViewState extends State<RegisterView> {
                       },
                       validator: (value) {
                         if (value == null || value.number.isEmpty) {
-                          return 'Ce champ est requis';
+                          return l10n.thisFieldIsRequired;
                         }
                         return null;
                       },
@@ -284,7 +285,7 @@ class _RegisterViewState extends State<RegisterView> {
                             Icon(Icons.security, color: colorScheme.primary),
                             const SizedBox(width: 8),
                             Text(
-                              'Sécurité',
+                              l10n.security,
                               style: theme.textTheme.titleLarge?.copyWith(
                                 fontWeight: FontWeight.bold,
                                 color: colorScheme.primary,
@@ -295,7 +296,7 @@ class _RegisterViewState extends State<RegisterView> {
                         const SizedBox(height: 20),
                         _buildTextField(
                           controller: _passwordController,
-                          label: 'Mot de passe',
+                          label: l10n.password,
                           icon: Icons.lock_outline,
                           obscureText: _obscurePassword,
                           colorScheme: colorScheme,
@@ -304,7 +305,7 @@ class _RegisterViewState extends State<RegisterView> {
                               _obscurePassword
                                   ? Icons.visibility_outlined
                                   : Icons.visibility_off_outlined,
-                              color: colorScheme.onSurface.withAlpha(120),
+                              color: AppColors.textSecondary,
                             ),
                             onPressed: () {
                               if (!mounted) return;
@@ -315,10 +316,10 @@ class _RegisterViewState extends State<RegisterView> {
                           ),
                           validator: (value) {
                             if (value == null || value.isEmpty) {
-                              return 'Ce champ est requis';
+                              return l10n.thisFieldIsRequired;
                             }
                             if (value.length < 8) {
-                              return 'Au moins 8 caractères requis';
+                              return l10n.atLeast8CharactersRequired;
                             }
                             return null;
                           },
@@ -326,18 +327,18 @@ class _RegisterViewState extends State<RegisterView> {
                         Padding(
                           padding: const EdgeInsets.only(left: 4, top: 6),
                           child: Text(
-                            'Le mot de passe doit contenir\nau moins 8 caractères',
+                            l10n.thePasswordMustContainAtLeast8,
                             style: TextStyle(
                               fontSize: 12,
                               height: 1.4,
-                              color: colorScheme.onSurface.withAlpha(120),
+                              color: AppColors.textSecondary,
                             ),
                           ),
                         ),
                         const SizedBox(height: 20),
                         _buildTextField(
                           controller: _confirmPasswordController,
-                          label: 'Confirmer le mot de passe',
+                          label: l10n.confirmThePassword,
                           icon: Icons.lock_outline,
                           obscureText: _obscureConfirmPassword,
                           colorScheme: colorScheme,
@@ -346,7 +347,7 @@ class _RegisterViewState extends State<RegisterView> {
                               _obscureConfirmPassword
                                   ? Icons.visibility_outlined
                                   : Icons.visibility_off_outlined,
-                              color: colorScheme.onSurface.withAlpha(120),
+                              color: AppColors.textSecondary,
                             ),
                             onPressed: () {
                               if (!mounted) return;
@@ -358,10 +359,10 @@ class _RegisterViewState extends State<RegisterView> {
                           ),
                           validator: (value) {
                             if (value == null || value.isEmpty) {
-                              return 'Ce champ est requis';
+                              return l10n.thisFieldIsRequired;
                             }
                             if (value != _passwordController.text) {
-                              return 'Les mots de passe ne correspondent pas';
+                              return l10n.thePasswordsDoNotMatch;
                             }
                             return null;
                           },
@@ -406,7 +407,7 @@ class _RegisterViewState extends State<RegisterView> {
                               ),
                             ),
                             child: Text(
-                              'S\'inscrire',
+                              l10n.signUp,
                               style: theme.textTheme.titleMedium?.copyWith(
                                 color: colorScheme.onPrimary,
                                 fontWeight: FontWeight.w600,
@@ -417,7 +418,7 @@ class _RegisterViewState extends State<RegisterView> {
                   const SizedBox(height: 16),
                   TextButton(
                     onPressed: () => LegalLinks.openPrivacyPolicy(context),
-                    child: const Text('Politique de confidentialité'),
+                    child: Text(l10n.privacyPolicy),
                   ),
                   const SizedBox(height: 8),
                   TextButton(
@@ -430,13 +431,13 @@ class _RegisterViewState extends State<RegisterView> {
                     ),
                     child: RichText(
                       text: TextSpan(
-                        text: 'Déjà un compte ? ',
+                        text: l10n.alreadyHaveAnAccount,
                         style: theme.textTheme.bodyLarge?.copyWith(
-                          color: colorScheme.onSurface.withAlpha(160),
+                          color: AppColors.textSecondary,
                         ),
                         children: [
                           TextSpan(
-                            text: 'Se connecter',
+                            text: l10n.signIn,
                             style: TextStyle(
                               color: colorScheme.primary,
                               fontWeight: FontWeight.w600,
@@ -474,7 +475,7 @@ class _RegisterViewState extends State<RegisterView> {
               Icon(Icons.info_outline, color: colorScheme.primary, size: 20),
               const SizedBox(width: 8),
               Text(
-                'Comment vous connecter',
+                l10n.howToSignIn,
                 style: theme.textTheme.titleSmall?.copyWith(
                   fontWeight: FontWeight.w600,
                   color: colorScheme.primary,
@@ -484,12 +485,14 @@ class _RegisterViewState extends State<RegisterView> {
           ),
           const SizedBox(height: 12),
           Text(
-            'Votre nom d’utilisateur sera généré automatiquement :',
+            l10n.yourUsernameWillBeGeneratedAutomatically,
             style: theme.textTheme.bodyMedium,
           ),
           const SizedBox(height: 8),
           SelectableText(
-            _usernamePreview,
+            _usernamePreview.isEmpty
+                ? l10n.usernameExample
+                : _usernamePreview,
             style: theme.textTheme.titleMedium?.copyWith(
               fontWeight: FontWeight.bold,
               color: colorScheme.primary,
@@ -497,17 +500,16 @@ class _RegisterViewState extends State<RegisterView> {
           ),
           const SizedBox(height: 8),
           Text(
-            'Format : prénom.nom en minuscules, sans accents ni espaces '
-            '(ex. Jean Dupont → jean.dupont).',
+            l10n.formatFirstnameLastnameInLowerCaseWithout,
             style: theme.textTheme.bodySmall?.copyWith(
-              color: colorScheme.onSurface.withAlpha(160),
+              color: AppColors.textSecondary,
             ),
           ),
           const SizedBox(height: 8),
           Text(
-            'À la connexion, utilisez ce nom d’utilisateur et le mot de passe choisi ci-dessous.',
+            l10n.toSignInUseThisUsernameAnd,
             style: theme.textTheme.bodySmall?.copyWith(
-              color: colorScheme.onSurface.withAlpha(160),
+              color: AppColors.textSecondary,
             ),
           ),
         ],
@@ -538,12 +540,12 @@ class _RegisterViewState extends State<RegisterView> {
       child: DropdownButtonFormField<String>(
         initialValue: _selectedCountry,
         decoration: InputDecoration(
-          labelText: 'Pays',
+          labelText: l10n.country,
           prefixIcon: Icon(Icons.flag_outlined, color: colorScheme.primary),
           border: InputBorder.none,
           contentPadding:
               const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-          labelStyle: TextStyle(color: colorScheme.onSurface.withAlpha(160)),
+          labelStyle: TextStyle(color: AppColors.textSecondary),
         ),
         items: sortedCountries.map((entry) {
           return DropdownMenuItem<String>(
@@ -569,7 +571,7 @@ class _RegisterViewState extends State<RegisterView> {
         },
         validator: (value) {
           if (value == null || value.isEmpty) {
-            return 'Veuillez sélectionner un pays';
+            return l10n.pleaseSelectACountry;
           }
           return null;
         },
@@ -628,19 +630,19 @@ class _RegisterViewState extends State<RegisterView> {
           border: InputBorder.none,
           contentPadding:
               const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-          labelStyle: TextStyle(color: colorScheme.onSurface.withAlpha(160)),
+          labelStyle: TextStyle(color: AppColors.textSecondary),
         ),
         validator: validator ??
             (value) {
               if (value == null || value.isEmpty) {
-                return 'Ce champ est requis';
+                return l10n.thisFieldIsRequired;
               }
               if (controller == _emailController) {
                 final RegExp emailRegExp = RegExp(
                   r'^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$',
                 );
                 if (value.isNotEmpty && !emailRegExp.hasMatch(value)) {
-                  return 'Email invalide';
+                  return l10n.invalidEmail;
                 }
               }
               return null;
@@ -682,12 +684,12 @@ class _RegisterViewState extends State<RegisterView> {
           } else if (result.isUserAlreadyExists) {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
-                content: const Text(
-                  'Un compte existe déjà avec ces informations. Connectez-vous.',
+                content: Text(
+                  l10n.anAccountAlreadyExistsWithTheseDetails,
                 ),
                 backgroundColor: AppColors.error,
                 action: SnackBarAction(
-                  label: 'Connexion',
+                  label: l10n.login,
                   textColor: Colors.white,
                   onPressed: () {
                     ScaffoldMessenger.of(context).hideCurrentSnackBar();
@@ -700,17 +702,17 @@ class _RegisterViewState extends State<RegisterView> {
             );
           } else if (result.statusCode == 400) {
             ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(
+              SnackBar(
                 content: Text(
-                  'Informations invalides. Vérifiez les champs du formulaire.',
+                  l10n.invalidInformationCheckTheFormFields,
                 ),
                 backgroundColor: AppColors.error,
               ),
             );
           } else {
             ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(
-                content: Text('Erreur lors de l\'inscription'),
+              SnackBar(
+                content: Text(l10n.signUpFailed),
                 backgroundColor: AppColors.error,
               ),
             );
@@ -720,8 +722,8 @@ class _RegisterViewState extends State<RegisterView> {
         logger.severe('Error registering: $e');
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('Erreur lors de l\'inscription'),
+            SnackBar(
+              content: Text(l10n.signUpFailed),
               backgroundColor: AppColors.error,
             ),
           );
@@ -743,23 +745,23 @@ class _RegisterViewState extends State<RegisterView> {
   }) async {
     final emailMessage = emailProvided
         ? emailSent
-            ? 'Un email de confirmation a été envoyé à votre adresse avec vos identifiants.'
-            : 'Votre email a été enregistré. Si vous ne recevez pas de message, utilisez les identifiants ci-dessous pour vous connecter.'
-        : 'Notez bien votre nom d’utilisateur : sans email, nous ne pourrons pas vous le renvoyer.';
+            ? l10n.aConfirmationEmailWithYourSignIn
+            : l10n.yourEmailHasBeenSavedIfYou
+        : l10n.writeDownYourUsernameWithoutAnEmail;
 
     await showDialog<void>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Inscription réussie'),
+        title: Text(l10n.signUpComplete),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text('Vous pouvez maintenant vous connecter avec :'),
+            Text(l10n.youCanNowSignInWith),
             const SizedBox(height: 12),
-            Text('Nom d’utilisateur : $username',
+            Text(l10n.username(username),
                 style: const TextStyle(fontWeight: FontWeight.bold)),
-            const Text('Mot de passe : celui que vous venez de choisir'),
+            Text(l10n.passwordTheOneYouHaveJustChosen),
             const SizedBox(height: 12),
             Text(emailMessage),
           ],
@@ -767,7 +769,7 @@ class _RegisterViewState extends State<RegisterView> {
         actions: [
           FilledButton(
             onPressed: () => Navigator.of(context).pop(),
-            child: const Text('Se connecter'),
+            child: Text(l10n.signIn),
           ),
         ],
       ),

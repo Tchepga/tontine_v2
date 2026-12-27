@@ -1,3 +1,4 @@
+import '../localization/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:tontine_v2/src/screen/casflow/cashflow_view.dart';
@@ -59,9 +60,9 @@ class _DashboardViewState extends State<DashboardView> {
 
         final currentTontine = tontineProvider.currentTontine;
         if (currentTontine == null) {
-          return const Scaffold(
+          return Scaffold(
             body: Center(
-              child: Text('Aucune tontine sélectionnée'),
+              child: Text(l10n.noTontineSelected),
             ),
           );
         }
@@ -74,7 +75,7 @@ class _DashboardViewState extends State<DashboardView> {
         );
 
         return Scaffold(
-          appBar: ActionMenu(title: 'Dashboard'),
+          appBar: ActionMenu(title: l10n.dashboard),
           drawer: const AppDrawer(),
           backgroundColor: AppColors.background,
           body: Column(
@@ -150,7 +151,7 @@ class _DashboardViewState extends State<DashboardView> {
                 ),
                 SizedBox(width: spacing * 0.5),
                 Text(
-                  'Ordre de passage',
+                  l10n.payoutOrder,
                   style: TextStyle(
                     fontSize: ResponsiveHelper.getAdaptiveValue(
                       context,
@@ -193,34 +194,34 @@ class _DashboardViewState extends State<DashboardView> {
 
   /// Raccourcis compacts (2 colonnes) visibles sans scroller.
   Widget _buildQuickAccessSection(BuildContext context) {
-    const items = [
+    final items = [
       _QuickAccessItem(
-        title: 'Trésorerie',
+        title: l10n.treasury,
         icon: Icons.account_balance_wallet_outlined,
         route: CashflowView.routeName,
         color: AppColors.primary,
       ),
       _QuickAccessItem(
-        title: 'Membres',
+        title: l10n.members,
         icon: Icons.groups_outlined,
         route: MemberView.routeName,
         color: AppColors.info,
       ),
       if (kLoansEnabled)
         _QuickAccessItem(
-          title: 'Emprunts',
+          title: l10n.loans,
           icon: Icons.handshake_outlined,
           route: LoanView.routeName,
           color: AppColors.secondaryDark,
         ),
       _QuickAccessItem(
-        title: 'Événements',
+        title: l10n.events,
         icon: Icons.event_outlined,
         route: EventView.routeName,
         color: AppColors.success,
       ),
       _QuickAccessItem(
-        title: 'Rapports',
+        title: l10n.reports,
         icon: Icons.bar_chart_outlined,
         route: RapportView.routeName,
         color: AppColors.warning,
@@ -230,8 +231,8 @@ class _DashboardViewState extends State<DashboardView> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
-          'Accès rapide',
+        Text(
+          l10n.quickAccess,
           style: TextStyle(
             fontSize: 15,
             fontWeight: FontWeight.w700,

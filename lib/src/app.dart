@@ -1,3 +1,4 @@
+import 'localization/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_quill/flutter_quill.dart';
@@ -61,6 +62,24 @@ class _MyAppState extends State<MyApp> {
     super.initState();
     SessionManager.navigatorKey = _navigatorKey;
     _setupNotificationHandling();
+    AppLanguage.current.addListener(_rebuildEverything);
+  }
+
+  @override
+  void dispose() {
+    AppLanguage.current.removeListener(_rebuildEverything);
+    super.dispose();
+  }
+
+  /// Les textes sont lus sans contexte : au changement de langue, toutes les
+  /// pages ouvertes doivent se reconstruire.
+  void _rebuildEverything() {
+    void rebuild(Element element) {
+      element.markNeedsBuild();
+      element.visitChildren(rebuild);
+    }
+
+    (context as Element).visitChildren(rebuild);
   }
 
   void _setupNotificationHandling() {
@@ -81,7 +100,10 @@ class _MyAppState extends State<MyApp> {
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
-      listenable: widget.settingsController,
+      listenable: Listenable.merge([
+        widget.settingsController,
+        AppLanguage.current,
+      ]),
       builder: (BuildContext context, Widget? child) {
         return MaterialApp(
           navigatorKey: _navigatorKey,
@@ -93,10 +115,8 @@ class _MyAppState extends State<MyApp> {
             GlobalCupertinoLocalizations.delegate,
             FlutterQuillLocalizations.delegate,
           ],
-          supportedLocales: const [
-            Locale('fr', 'FR'),
-            Locale('en', 'US'),
-          ],
+          locale: AppLanguage.locale,
+          supportedLocales: AppLanguage.locales.values,
           onGenerateTitle: (BuildContext context) =>
               AppLocalizations.of(context)!.appTitle,
           theme: AppTheme.lightTheme,

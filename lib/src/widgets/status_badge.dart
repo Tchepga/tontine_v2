@@ -1,3 +1,4 @@
+import '../localization/l10n.dart';
 import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
 
@@ -56,17 +57,17 @@ class StatusBadge extends StatelessWidget {
 
 // Badges prédéfinis pour les statuts communs
 class PendingBadge extends StatelessWidget {
-  final String text;
+  final String? text;
 
   const PendingBadge({
     super.key,
-    this.text = 'En attente',
+    this.text,
   });
 
   @override
   Widget build(BuildContext context) {
     return StatusBadge(
-      text: text,
+      text: text ?? l10n.pending,
       color: AppColors.warning,
       icon: Icons.pending_actions,
     );
@@ -74,17 +75,17 @@ class PendingBadge extends StatelessWidget {
 }
 
 class SuccessBadge extends StatelessWidget {
-  final String text;
+  final String? text;
 
   const SuccessBadge({
     super.key,
-    this.text = 'Validé',
+    this.text,
   });
 
   @override
   Widget build(BuildContext context) {
     return StatusBadge(
-      text: text,
+      text: text ?? l10n.approved,
       color: AppColors.success,
       icon: Icons.check_circle,
     );
@@ -92,17 +93,17 @@ class SuccessBadge extends StatelessWidget {
 }
 
 class ErrorBadge extends StatelessWidget {
-  final String text;
+  final String? text;
 
   const ErrorBadge({
     super.key,
-    this.text = 'Rejeté',
+    this.text,
   });
 
   @override
   Widget build(BuildContext context) {
     return StatusBadge(
-      text: text,
+      text: text ?? l10n.rejected,
       color: AppColors.error,
       icon: Icons.cancel,
     );

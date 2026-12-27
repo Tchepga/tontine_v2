@@ -1,4 +1,5 @@
 import 'package:intl/intl.dart';
+import '../localization/l10n.dart';
 import '../providers/models/enum/currency.dart';
 
 /// Utilitaires pour l'affichage cohérent des montants avec devise
@@ -7,14 +8,14 @@ class CurrencyUtils {
   static String formatAmount(double amount, Currency currency,
       {int? decimalPlaces}) {
     final formatter = NumberFormat.currency(
-      locale: 'fr_FR',
+      locale: numberLocale,
       symbol: currency.displayName,
       decimalDigits: decimalPlaces ?? (amount % 1 == 0 ? 0 : 2),
     );
 
     // Pour les devises qui ne sont pas des symboles standards, on utilise un format personnalisé
     if (currency == Currency.FCFA) {
-      final formattedAmount = NumberFormat('#,##0.##', 'fr_FR').format(amount);
+      final formattedAmount = NumberFormat('#,##0.##', numberLocale).format(amount);
       return '$formattedAmount ${currency.displayName}';
     }
 

@@ -1,3 +1,4 @@
+import '../../localization/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:logging/logging.dart';
@@ -145,7 +146,7 @@ class _EventViewState extends State<EventView> {
         return Scaffold(
           backgroundColor: AppColors.background,
           appBar: AppBar(
-            title: const Text('Événements'),
+            title: Text(l10n.events),
             backgroundColor: AppColors.primary,
             foregroundColor: Colors.white,
             elevation: 0,
@@ -267,8 +268,8 @@ class _EventViewState extends State<EventView> {
                   ),
                 ),
                 const SizedBox(width: 12),
-                const Text(
-                  'Calendrier',
+                Text(
+                  l10n.calendar,
                   style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w700,
@@ -387,7 +388,7 @@ class _EventViewState extends State<EventView> {
         children: [
           Expanded(
             child: Text(
-              'Événements du ${DateFormat('dd/MM/yyyy').format(selectedDate)}',
+              l10n.eventsOn(formatDate(selectedDate)),
               style: const TextStyle(
                 fontSize: 15,
                 fontWeight: FontWeight.w700,
@@ -428,7 +429,7 @@ class _EventViewState extends State<EventView> {
         ),
         children: [
           _buildFilterChip(
-            label: 'Tous',
+            label: l10n.all,
             selected: _selectedTypeFilter == null,
             color: AppColors.textSecondary,
             onTap: () => setState(() => _selectedTypeFilter = null),
@@ -527,8 +528,8 @@ class _EventViewState extends State<EventView> {
                     ),
                   ),
                   const SizedBox(height: 12),
-                  const Text(
-                    'Aucun événement',
+                  Text(
+                    l10n.noEvents,
                     style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w700,
@@ -537,7 +538,7 @@ class _EventViewState extends State<EventView> {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    'le ${DateFormat('dd/MM/yyyy').format(selectedDate)}',
+                    l10n.on(formatDate(selectedDate)),
                     style: const TextStyle(
                       fontSize: 13,
                       color: AppColors.textSecondary,
@@ -560,8 +561,8 @@ class _EventViewState extends State<EventView> {
                           )
                         : const Icon(Icons.add),
                     label: Text(_isCreatingEvent
-                        ? 'Création...'
-                        : 'Ajouter un événement'),
+                        ? l10n.creating
+                        : l10n.addAnEvent),
                     style: FilledButton.styleFrom(
                       backgroundColor: AppColors.primary,
                       foregroundColor: Colors.white,
@@ -871,8 +872,8 @@ class _EventViewState extends State<EventView> {
                 Expanded(
                   child: Text(
                     date != null
-                        ? DateFormat('dd/MM/yyyy').format(date)
-                        : 'Non définie',
+                        ? formatDate(date)
+                        : l10n.notSet,
                     style: TextStyle(
                       color: date != null
                           ? AppColors.textPrimary
@@ -899,7 +900,7 @@ class _EventViewState extends State<EventView> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Participants (optionnel)',
+          l10n.participantsOptional,
           style: const TextStyle(
             fontSize: 14,
             fontWeight: FontWeight.w600,
@@ -918,7 +919,7 @@ class _EventViewState extends State<EventView> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Sélectionnez les participants:',
+                l10n.selectTheParticipants,
                 style: TextStyle(
                   color: AppColors.textSecondary,
                   fontSize: 12,
@@ -958,7 +959,7 @@ class _EventViewState extends State<EventView> {
               if (selectedParticipants.isNotEmpty) ...[
                 const SizedBox(height: 8),
                 Text(
-                  '${selectedParticipants.length} participant(s) sélectionné(s)',
+                  l10n.participantsSelected(selectedParticipants.length),
                   style: TextStyle(
                     color: AppColors.primary,
                     fontSize: 12,
@@ -1027,9 +1028,9 @@ class _EventViewState extends State<EventView> {
                             ),
                           ),
                           const SizedBox(width: 12),
-                          const Expanded(
+                          Expanded(
                             child: Text(
-                              'Nouvel événement',
+                              l10n.newEvent,
                               style: TextStyle(
                                 color: Colors.white,
                                 fontSize: 20,
@@ -1054,8 +1055,8 @@ class _EventViewState extends State<EventView> {
                             // Titre
                             _buildStyledTextField(
                               controller: titleController,
-                              label: 'Titre de l\'événement',
-                              hint: 'Ex: Réunion mensuelle',
+                              label: l10n.eventTitle,
+                              hint: l10n.eGMonthlyMeeting,
                               icon: Icons.title,
                             ),
                             ResponsiveSpacing(height: 16),
@@ -1063,8 +1064,8 @@ class _EventViewState extends State<EventView> {
                             // Description
                             _buildStyledTextField(
                               controller: descriptionController,
-                              label: 'Description',
-                              hint: 'Décrivez l\'événement...',
+                              label: l10n.description,
+                              hint: l10n.describeTheEvent,
                               icon: Icons.description,
                               maxLines: 3,
                             ),
@@ -1073,7 +1074,7 @@ class _EventViewState extends State<EventView> {
                             // Type d'événement
                             _buildStyledDropdown<EventType>(
                               value: selectedType,
-                              label: 'Type d\'événement',
+                              label: l10n.eventType,
                               icon: Icons.category,
                               items: EventType.values.map((type) {
                                 return DropdownMenuItem(
@@ -1101,7 +1102,7 @@ class _EventViewState extends State<EventView> {
 
                             // Date de début
                             _buildDateSelector(
-                              label: 'Date de début',
+                              label: l10n.startDate,
                               date: startDate,
                               icon: Icons.calendar_today,
                               onTap: () async {
@@ -1122,7 +1123,7 @@ class _EventViewState extends State<EventView> {
 
                             // Date de fin (optionnel)
                             _buildDateSelector(
-                              label: 'Date de fin (optionnel)',
+                              label: l10n.endDateOptional,
                               date: endDate,
                               icon: Icons.event_available,
                               onTap: () async {
@@ -1176,7 +1177,7 @@ class _EventViewState extends State<EventView> {
                                 padding:
                                     const EdgeInsets.symmetric(vertical: 12),
                               ),
-                              child: const Text('Annuler'),
+                              child: Text(l10n.cancel),
                             ),
                           ),
                           const SizedBox(width: 12),
@@ -1192,7 +1193,7 @@ class _EventViewState extends State<EventView> {
                                         showAppSnackBar(
                                           context,
                                           message:
-                                              'Veuillez remplir tous les champs obligatoires',
+                                              l10n.pleaseFillInAllTheRequiredFields,
                                           backgroundColor: AppColors.warning,
                                         );
                                         return;
@@ -1218,7 +1219,7 @@ class _EventViewState extends State<EventView> {
                                         showAppSnackBar(
                                           context,
                                           message:
-                                              'Un événement avec ce titre existe déjà à cette date',
+                                              l10n.anEventWithThisTitleAlreadyExists,
                                           backgroundColor: AppColors.warning,
                                         );
                                         return;
@@ -1233,9 +1234,9 @@ class _EventViewState extends State<EventView> {
                                         if (!context.mounted) return;
                                         Navigator.pop(context);
                                         messenger.showSnackBar(
-                                          const SnackBar(
+                                          SnackBar(
                                             content: Text(
-                                                'Événement créé avec succès'),
+                                                l10n.eventCreated),
                                             backgroundColor: AppColors.success,
                                           ),
                                         );
@@ -1243,7 +1244,7 @@ class _EventViewState extends State<EventView> {
                                         if (!context.mounted) return;
                                         showAppSnackBar(
                                           context,
-                                          message: 'Erreur: ${e.toString()}',
+                                          message: l10n.error(errorText(e)),
                                           backgroundColor: AppColors.error,
                                         );
                                       } finally {
@@ -1257,7 +1258,7 @@ class _EventViewState extends State<EventView> {
                                     const EdgeInsets.symmetric(vertical: 12),
                               ),
                               child: _isCreatingEvent
-                                  ? const Row(
+                                  ? Row(
                                       mainAxisAlignment:
                                           MainAxisAlignment.center,
                                       children: [
@@ -1270,10 +1271,10 @@ class _EventViewState extends State<EventView> {
                                           ),
                                         ),
                                         SizedBox(width: 8),
-                                        Text('Création...'),
+                                        Text(l10n.creating),
                                       ],
                                     )
-                                  : const Text('Créer l\'événement'),
+                                  : Text(l10n.createTheEvent),
                             ),
                           ),
                         ],
@@ -1355,28 +1356,26 @@ class _EventViewState extends State<EventView> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        _buildDetailRow('Type', event.type.displayName),
-                        _buildDetailRow('Description', event.description),
+                        _buildDetailRow(l10n.type, event.type.displayName),
+                        _buildDetailRow(l10n.description, event.description),
                         _buildDetailRow(
-                          'Date de début',
-                          DateFormat('dd/MM/yyyy à HH:mm')
-                              .format(event.startDate),
+                          l10n.startDate,
+                          formatDateTime(event.startDate),
                         ),
                         if (event.endDate != null)
                           _buildDetailRow(
-                            'Date de fin',
-                            DateFormat('dd/MM/yyyy à HH:mm')
-                                .format(event.endDate!),
+                            l10n.endDate,
+                            formatDateTime(event.endDate!),
                           ),
                         _buildDetailRow(
-                          'Auteur',
+                          l10n.author,
                           '${event.author.firstname} ${event.author.lastname}',
                         ),
                         if (event.participants != null &&
                             event.participants!.isNotEmpty) ...[
                           const SizedBox(height: 16),
                           Text(
-                            'Participants (${event.participants!.length})',
+                            l10n.participants(event.participants!.length),
                             style: const TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.bold,
@@ -1428,7 +1427,7 @@ class _EventViewState extends State<EventView> {
                                 context, event, tontineProvider, eventProvider);
                           },
                           icon: const Icon(Icons.edit),
-                          label: const Text('Modifier'),
+                          label: Text(l10n.edit),
                           style: OutlinedButton.styleFrom(
                             side: const BorderSide(color: AppColors.border),
                             padding: const EdgeInsets.symmetric(vertical: 12),
@@ -1444,7 +1443,7 @@ class _EventViewState extends State<EventView> {
                                 context, event, tontineProvider, eventProvider);
                           },
                           icon: const Icon(Icons.delete),
-                          label: const Text('Supprimer'),
+                          label: Text(l10n.deleteLabel),
                           style: FilledButton.styleFrom(
                             backgroundColor: AppColors.error,
                             foregroundColor: Colors.white,
@@ -1466,9 +1465,9 @@ class _EventViewState extends State<EventView> {
   void _showEditEventDialog(BuildContext context, Event event,
       TontineProvider tontineProvider, EventProvider eventProvider) {
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
+      SnackBar(
         content:
-            Text('Fonctionnalité de modification en cours de développement'),
+            Text(l10n.editingIsNotAvailableYet),
         backgroundColor: AppColors.warning,
       ),
     );
@@ -1508,13 +1507,13 @@ class _EventViewState extends State<EventView> {
       context: context,
       builder: (BuildContext context) {
         return AlertDialog(
-          title: const Text('Confirmer la suppression'),
+          title: Text(l10n.confirmDeletion),
           content: Text(
-              'Voulez-vous vraiment supprimer l\'événement "${event.title}" ?'),
+              l10n.doYouReallyWantToDeleteThe(event.title)),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context),
-              child: const Text('Annuler'),
+              child: Text(l10n.cancel),
             ),
             FilledButton(
               onPressed: () async {
@@ -1523,8 +1522,8 @@ class _EventViewState extends State<EventView> {
                   await eventProvider.deleteEvent(
                       tontineProvider.currentTontine!.id, event.id);
                   messenger.showSnackBar(
-                    const SnackBar(
-                      content: Text('Événement supprimé avec succès'),
+                    SnackBar(
+                      content: Text(l10n.eventDeletedSuccessfully),
                       backgroundColor: AppColors.success,
                     ),
                   );
@@ -1532,14 +1531,14 @@ class _EventViewState extends State<EventView> {
                   messenger.showSnackBar(
                     SnackBar(
                       content: Text(
-                          'Erreur lors de la suppression: ${e.toString()}'),
+                          l10n.deletionFailed2(errorText(e))),
                       backgroundColor: AppColors.error,
                     ),
                   );
                 }
               },
               style: FilledButton.styleFrom(backgroundColor: AppColors.error),
-              child: const Text('Supprimer'),
+              child: Text(l10n.deleteLabel),
             ),
           ],
         );

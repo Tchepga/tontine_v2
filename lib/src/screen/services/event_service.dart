@@ -1,3 +1,4 @@
+import '../../localization/l10n.dart';
 import 'dart:convert';
 import '../../services/token_storage.dart';
 import 'package:get_storage/get_storage.dart';
@@ -89,7 +90,7 @@ class EventService {
         if (e is Exception) rethrow;
       }
       throw Exception(
-        'Échec de la création de l\'événement (HTTP ${response.statusCode})',
+        l10n.unableToCreateTheEventHttp(response.statusCode),
       );
     }
   }
@@ -105,7 +106,7 @@ class EventService {
       body: jsonEncode(eventDto.toJson()),
     );
     if (response.statusCode != 200) {
-      throw Exception('Failed to update event');
+      throw Exception(l10n.somethingWentWrongPleaseTryAgain);
     }
   }
 
@@ -118,7 +119,7 @@ class EventService {
       },
     );
     if (response.statusCode != 200) {
-      throw Exception('Failed to delete event');
+      throw Exception(l10n.somethingWentWrongPleaseTryAgain);
     }
   }
 }

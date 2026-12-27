@@ -1,3 +1,4 @@
+import '../../../localization/l10n.dart';
 import '../../../theme/app_theme.dart';
 import 'package:flutter/material.dart';
 
@@ -14,21 +15,21 @@ enum TypeNotification {
   String get displayName {
     switch (this) {
       case TypeNotification.DEPOSIT:
-        return 'Dépôt';
+        return l10n.deposit;
       case TypeNotification.MEMBER:
-        return 'Membre';
+        return l10n.member2;
       case TypeNotification.SANCTION:
-        return 'Sanction';
+        return l10n.penalty;
       case TypeNotification.RAPPORT:
-        return 'Rapport';
+        return l10n.report;
       case TypeNotification.LOAN:
-        return 'Prêt';
+        return l10n.loan;
       case TypeNotification.EVENT:
-        return 'Événement';
+        return l10n.event;
       case TypeNotification.REMINDER:
-        return 'Rappel';
+        return l10n.reminder;
       case TypeNotification.OTHER:
-        return 'Autre';
+        return l10n.other;
     }
   }
 

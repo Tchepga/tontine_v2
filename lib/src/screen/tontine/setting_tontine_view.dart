@@ -1,3 +1,4 @@
+import '../../localization/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../providers/auth_provider.dart';
@@ -21,7 +22,6 @@ import '../services/dto/closure_dto.dart';
 import '../services/dto/tontine_dto.dart';
 import 'closure_summary_section.dart';
 import 'select_tontine_view.dart';
-import 'package:intl/intl.dart';
 
 class SettingTontineView extends StatefulWidget {
   static const routeName = '/setting-tontine';
@@ -104,9 +104,9 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                     ),
                   ),
                   const SizedBox(width: 12),
-                  const Expanded(
+                  Expanded(
                     child: Text(
-                      'Rappel des versements manquants',
+                      l10n.missingPaymentReminder,
                       style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
@@ -128,12 +128,12 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                 ),
                 child: SwitchListTile.adaptive(
                   contentPadding: EdgeInsets.zero,
-                  title: const Text(
-                    'Activer le rappel fin de mois',
+                  title: Text(
+                    l10n.enableTheEndOfMonthReminder,
                     style: TextStyle(fontWeight: FontWeight.w600),
                   ),
-                  subtitle: const Text(
-                    'Le dernier jour du mois à 18:00, les membres en retard recevront un rappel.',
+                  subtitle: Text(
+                    l10n.onTheLastDayOfTheMonth,
                   ),
                   value: _reminderMissingDepositsEnabled,
                   onChanged: (v) {
@@ -145,7 +145,7 @@ class _SettingTontineViewState extends State<SettingTontineView> {
               ),
               const SizedBox(height: 8),
               Text(
-                'Règle: on exclut le bénéficiaire du mois. Un membre est considéré OK s’il a au moins un versement validé sur la période.',
+                l10n.ruleTheBeneficiaryOfTheMonthIs,
                 style: TextStyle(
                   fontSize: 12,
                   color: AppColors.textSecondary,
@@ -315,8 +315,8 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                         ),
                       ),
                       const SizedBox(width: 12),
-                      const Text(
-                        'Plages de taux',
+                      Text(
+                        l10n.rateRanges,
                         style: TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.bold,
@@ -345,9 +345,9 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                     color: Colors.grey.shade100,
                     borderRadius: BorderRadius.circular(12),
                   ),
-                  child: const Center(
+                  child: Center(
                     child: Text(
-                      'Aucune plage de taux configurée',
+                      l10n.noRateRangeSet,
                       style: TextStyle(
                         color: AppColors.textSecondary,
                         fontSize: 14,
@@ -395,7 +395,7 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                           ),
                         ),
                         subtitle: Text(
-                          'Taux: ${rateMap.rate}%',
+                          l10n.rate(rateMap.rate),
                           style: TextStyle(
                             color: AppColors.textSecondary,
                             fontSize: 14,
@@ -436,28 +436,28 @@ class _SettingTontineViewState extends State<SettingTontineView> {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Nouvelle plage de taux'),
+        title: Text(l10n.newRateRange),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             TextFormField(
               controller: minController,
-              decoration: const InputDecoration(
-                labelText: 'Montant minimum',
+              decoration: InputDecoration(
+                labelText: l10n.minimumAmount,
               ),
               keyboardType: TextInputType.number,
             ),
             TextFormField(
               controller: maxController,
-              decoration: const InputDecoration(
-                labelText: 'Montant maximum',
+              decoration: InputDecoration(
+                labelText: l10n.maximumAmount,
               ),
               keyboardType: TextInputType.number,
             ),
             TextFormField(
               controller: rateController,
-              decoration: const InputDecoration(
-                labelText: 'Taux (%)',
+              decoration: InputDecoration(
+                labelText: l10n.rate2,
               ),
               keyboardType: TextInputType.number,
             ),
@@ -466,7 +466,7 @@ class _SettingTontineViewState extends State<SettingTontineView> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('Annuler'),
+            child: Text(l10n.cancel),
           ),
           FilledButton(
             onPressed: () {
@@ -486,7 +486,7 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                 Navigator.pop(context);
               }
             },
-            child: const Text('Ajouter'),
+            child: Text(l10n.add),
           ),
         ],
       ),
@@ -532,9 +532,9 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                         ),
                       ),
                       const SizedBox(width: 12),
-                      const Expanded(
+                      Expanded(
                         child: Text(
-                          'Ordre des parts',
+                          l10n.shareOrder,
                           style: TextStyle(
                             fontSize: 18,
                             fontWeight: FontWeight.bold,
@@ -561,8 +561,8 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                       ),
                     ),
                     icon: const Icon(Icons.add, color: Colors.white, size: 18),
-                    label: const Text(
-                      'Ajouter une part',
+                    label: Text(
+                      l10n.addAShare,
                       style: TextStyle(
                         color: Colors.white,
                         fontWeight: FontWeight.w600,
@@ -630,7 +630,7 @@ class _SettingTontineViewState extends State<SettingTontineView> {
       context: context,
       builder: (BuildContext context) {
         return AlertDialog(
-          title: const Text('Ajouter une part'),
+          title: Text(l10n.addAShare),
           content: Form(
             key: formKey,
             child: Column(
@@ -643,8 +643,8 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                     return DropdownButtonFormField<int>(
                       initialValue: value,
                       decoration: InputDecoration(
-                        labelText: 'Ordre de passage',
-                        hintText: 'Sélectionnez l\'ordre',
+                        labelText: l10n.payoutOrder,
+                        hintText: l10n.selectTheOrder,
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(8),
                           borderSide: const BorderSide(color: AppColors.warning),
@@ -662,12 +662,12 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                       items: availableOrders.map((order) {
                         return DropdownMenuItem<int>(
                           value: order,
-                          child: Text('Ordre $order'),
+                          child: Text(l10n.order(order)),
                         );
                       }).toList(),
                       validator: (value) {
                         if (value == null) {
-                          return 'Veuillez sélectionner un ordre';
+                          return l10n.pleaseSelectAnOrder;
                         }
                         return null;
                       },
@@ -684,9 +684,9 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                   builder: (context, value, child) {
                     return DropdownButtonFormField<int>(
                       initialValue: value,
-                      decoration: const InputDecoration(
-                        labelText: 'Membre',
-                        hintText: 'Sélectionnez un membre',
+                      decoration: InputDecoration(
+                        labelText: l10n.member2,
+                        hintText: l10n.selectAMember,
                       ),
                       items: availableMembers.map((member) {
                         return DropdownMenuItem<int>(
@@ -697,7 +697,7 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                       }).toList(),
                       validator: (value) {
                         if (value == null) {
-                          return 'Veuillez sélectionner un membre';
+                          return l10n.pleaseSelectAMember;
                         }
                         return null;
                       },
@@ -726,17 +726,17 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                       },
                       child: InputDecorator(
                         decoration: InputDecoration(
-                          labelText: 'Date de passage',
-                          hintText: 'Sélectionner une date',
+                          labelText: l10n.payoutDate,
+                          hintText: l10n.selectADate,
                           suffixIcon: const Icon(Icons.calendar_today),
                           errorText: value == null
-                              ? 'Veuillez sélectionner une date'
+                              ? l10n.pleaseSelectADate
                               : null,
                         ),
                         child: Text(
                           value != null
-                              ? DateFormat('dd/MM/yyyy').format(value)
-                              : 'Sélectionner une date',
+                              ? formatDate(value)
+                              : l10n.selectADate,
                           style: TextStyle(
                             color: value == null ? AppColors.textSecondary : null,
                           ),
@@ -751,7 +751,7 @@ class _SettingTontineViewState extends State<SettingTontineView> {
           actions: [
             TextButton(
               onPressed: () => Navigator.of(context).pop(),
-              child: const Text('Annuler'),
+              child: Text(l10n.cancel),
             ),
             FilledButton(
               onPressed: () async {
@@ -778,8 +778,8 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                     if (!context.mounted) return;
                     Navigator.of(context).pop();
                     messenger.showSnackBar(
-                      const SnackBar(
-                        content: Text('Part ajoutée avec succès'),
+                      SnackBar(
+                        content: Text(l10n.shareAddedSuccessfully),
                         backgroundColor: AppColors.success,
                       ),
                     );
@@ -787,7 +787,7 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                     if (!context.mounted) return;
                     showAppSnackBar(
                       context,
-                      message: 'Erreur lors de l\'ajout de la part',
+                      message: l10n.unableToAddTheShare,
                       backgroundColor: AppColors.error,
                     );
                   }
@@ -797,7 +797,7 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                 backgroundColor: AppColors.warning,
                 foregroundColor: Colors.white,
               ),
-              child: const Text('Ajouter'),
+              child: Text(l10n.add),
             ),
           ],
         );
@@ -842,8 +842,8 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                     ),
                   ),
                   const SizedBox(width: 12),
-                  const Text(
-                    'Changer de tontine',
+                  Text(
+                    l10n.switchTontine,
                     style: TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
@@ -854,7 +854,7 @@ class _SettingTontineViewState extends State<SettingTontineView> {
               ),
               const SizedBox(height: 12),
               Text(
-                'Retournez à la liste de vos tontines pour en ouvrir une autre. Vos données ne sont pas supprimées.',
+                l10n.goBackToYourListOfTontines,
                 style: TextStyle(
                   fontSize: 14,
                   color: AppColors.textSecondary,
@@ -870,7 +870,7 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                     currentTontine,
                   ),
                   icon: Icon(Icons.list_alt, color: AppColors.primary),
-                  label: const Text('Choisir une autre tontine'),
+                  label: Text(l10n.chooseAnotherTontine),
                   style: OutlinedButton.styleFrom(
                     foregroundColor: AppColors.primary,
                     side: BorderSide(color: AppColors.primary.withAlpha(180)),
@@ -903,14 +903,13 @@ class _SettingTontineViewState extends State<SettingTontineView> {
           children: [
             Icon(Icons.help_outline, color: AppColors.primary, size: 26),
             const SizedBox(width: 8),
-            const Expanded(
-              child: Text('Changer de tontine ?'),
+            Expanded(
+              child: Text(l10n.switchTontine2),
             ),
           ],
         ),
         content: Text(
-          'Vous allez quitter « ${currentTontine.title} » et choisir une autre tontine. '
-          'Confirmez-vous ?',
+          l10n.youAreAboutToLeaveAndChoose(currentTontine.title),
           style: const TextStyle(
             fontSize: 16,
             fontWeight: FontWeight.w500,
@@ -919,8 +918,8 @@ class _SettingTontineViewState extends State<SettingTontineView> {
         actions: [
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(),
-            child: const Text(
-              'Annuler',
+            child: Text(
+              l10n.cancel,
               style: TextStyle(color: AppColors.textSecondary),
             ),
           ),
@@ -929,7 +928,7 @@ class _SettingTontineViewState extends State<SettingTontineView> {
               Navigator.of(dialogContext).pop();
               _handleChangeTontine(context, tontineProvider);
             },
-            child: const Text('Confirmer'),
+            child: Text(l10n.confirm),
           ),
         ],
       ),
@@ -983,8 +982,8 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                     ),
                   ),
                   const SizedBox(width: 12),
-                  const Text(
-                    'Clôturer la tontine',
+                  Text(
+                    l10n.closeTheTontine,
                     style: TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
@@ -994,10 +993,8 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                 ],
               ),
               const SizedBox(height: 12),
-              const Text(
-                'La clôture fige la tontine en lecture seule : plus de versements, '
-                'événements ou modifications. Vous pourrez consulter l’historique '
-                'et redémarrer une nouvelle tontine avec les mêmes membres.',
+              Text(
+                l10n.closingMakesTheTontineReadOnlyNo,
                 style: TextStyle(fontSize: 14, color: AppColors.textSecondary),
               ),
               const SizedBox(height: 16),
@@ -1007,7 +1004,7 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                   onPressed: () => _showCloseConfirmation(
                       context, tontineProvider, currentTontine),
                   icon: Icon(Icons.lock_clock, color: AppColors.warning),
-                  label: const Text('Clôturer la tontine'),
+                  label: Text(l10n.closeTheTontine),
                   style: OutlinedButton.styleFrom(
                     foregroundColor: AppColors.warning,
                     side: BorderSide(color: Colors.orange.shade400),
@@ -1038,7 +1035,7 @@ class _SettingTontineViewState extends State<SettingTontineView> {
           children: [
             Icon(Icons.archive_outlined, color: AppColors.warning),
             const SizedBox(width: 8),
-            const Expanded(child: Text('Clôturer la tontine ?')),
+            Expanded(child: Text(l10n.closeTheTontine2)),
           ],
         ),
         content: Column(
@@ -1046,27 +1043,25 @@ class _SettingTontineViewState extends State<SettingTontineView> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              '« ${currentTontine.title} » passera en consultation seule.',
+              l10n.willBecomeReadOnly(currentTontine.title),
               style: const TextStyle(fontWeight: FontWeight.w600),
             ),
             const SizedBox(height: 12),
-            const Text(
-              '• Aucune modification ne sera possible\n'
-              '• L’historique reste accessible\n'
-              '• Vous pourrez redémarrer une nouvelle tontine depuis les paramètres',
+            Text(
+              l10n.noChangesWillBePossibleTheHistory,
             ),
           ],
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(),
-            child: const Text('Annuler'),
+            child: Text(l10n.cancel),
           ),
           FilledButton(
             onPressed: () =>
                 _handleCloseTontine(dialogContext, tontineProvider, currentTontine),
             style: FilledButton.styleFrom(backgroundColor: AppColors.warning),
-            child: const Text('Clôturer'),
+            child: Text(l10n.close),
           ),
         ],
       ),
@@ -1084,12 +1079,12 @@ class _SettingTontineViewState extends State<SettingTontineView> {
       showAppDialog(
         context: context,
         barrierDismissible: false,
-        builder: (_) => const AlertDialog(
+        builder: (_) => AlertDialog(
           content: Row(
             children: [
               CircularProgressIndicator(),
               SizedBox(width: 16),
-              Text('Clôture en cours...'),
+              Text(l10n.closing),
             ],
           ),
         ),
@@ -1107,7 +1102,7 @@ class _SettingTontineViewState extends State<SettingTontineView> {
 
       messenger.showSnackBar(
         SnackBar(
-          content: const Text('Tontine clôturée — consultation seule'),
+          content: Text(l10n.tontineClosedReadOnly),
           backgroundColor: AppColors.success,
         ),
       );
@@ -1146,8 +1141,8 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                   child: Icon(Icons.restart_alt, color: AppColors.primary, size: 20),
                 ),
                 const SizedBox(width: 12),
-                const Text(
-                  'Redémarrer la tontine',
+                Text(
+                  l10n.restartTheTontine,
                   style: TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
@@ -1157,9 +1152,8 @@ class _SettingTontineViewState extends State<SettingTontineView> {
               ],
             ),
             const SizedBox(height: 12),
-            const Text(
-              'Créez une nouvelle tontine à partir de celle-ci, avec les mêmes membres. '
-              'Optionnellement, reportez le reliquat en caisse.',
+            Text(
+              l10n.createANewTontineFromThisOne,
               style: TextStyle(fontSize: 14, color: AppColors.textSecondary),
             ),
             const SizedBox(height: 16),
@@ -1169,7 +1163,7 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                 onPressed: () =>
                     _showRestartDialog(context, tontineProvider, currentTontine),
                 icon: const Icon(Icons.restart_alt),
-                label: const Text('Redémarrer'),
+                label: Text(l10n.restart),
               ),
             ),
           ],
@@ -1185,7 +1179,7 @@ class _SettingTontineViewState extends State<SettingTontineView> {
   ) {
     final nameController = TextEditingController(
       text: tontineProvider.suggestUniqueTitle(
-        '${closedTontine.title} (suite)',
+        l10n.continued(closedTontine.title),
       ),
     );
     var carryOverCash = false;
@@ -1194,14 +1188,14 @@ class _SettingTontineViewState extends State<SettingTontineView> {
       context: context,
       builder: (dialogContext) => StatefulBuilder(
         builder: (context, setDialogState) => AlertDialog(
-          title: const Text('Redémarrer la tontine'),
+          title: Text(l10n.restartTheTontine),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               TextField(
                 controller: nameController,
-                decoration: const InputDecoration(
-                  labelText: 'Nom de la nouvelle tontine',
+                decoration: InputDecoration(
+                  labelText: l10n.nameOfTheNewTontine,
                   border: OutlineInputBorder(),
                 ),
                 textCapitalization: TextCapitalization.sentences,
@@ -1209,9 +1203,9 @@ class _SettingTontineViewState extends State<SettingTontineView> {
               const SizedBox(height: 12),
               SwitchListTile.adaptive(
                 contentPadding: EdgeInsets.zero,
-                title: const Text('Reporter le reliquat en caisse'),
-                subtitle: const Text(
-                  'Le solde restant sera transféré vers la nouvelle tontine',
+                title: Text(l10n.carryOverTheRemainingBalance),
+                subtitle: Text(
+                  l10n.theRemainingBalanceWillBeMovedTo,
                 ),
                 value: carryOverCash,
                 onChanged: (v) => setDialogState(() => carryOverCash = v),
@@ -1221,7 +1215,7 @@ class _SettingTontineViewState extends State<SettingTontineView> {
           actions: [
             TextButton(
               onPressed: () => Navigator.of(dialogContext).pop(),
-              child: const Text('Annuler'),
+              child: Text(l10n.cancel),
             ),
             FilledButton(
               onPressed: () => _handleRestart(
@@ -1231,7 +1225,7 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                 nameController.text.trim(),
                 carryOverCash,
               ),
-              child: const Text('Créer'),
+              child: Text(l10n.create),
             ),
           ],
         ),
@@ -1249,11 +1243,11 @@ class _SettingTontineViewState extends State<SettingTontineView> {
     final messenger = ScaffoldMessenger.of(context);
     final resolvedName = name.isNotEmpty
         ? name
-        : tontineProvider.suggestUniqueTitle('${closedTontine.title} (suite)');
+        : tontineProvider.suggestUniqueTitle(l10n.continued(closedTontine.title));
     if (tontineProvider.hasDuplicateTitle(resolvedName)) {
       messenger.showSnackBar(
-        const SnackBar(
-          content: Text('Une tontine avec ce nom existe déjà'),
+        SnackBar(
+          content: Text(l10n.aTontineWithThisNameAlreadyExists),
           backgroundColor: AppColors.error,
         ),
       );
@@ -1268,12 +1262,12 @@ class _SettingTontineViewState extends State<SettingTontineView> {
       showAppDialog(
         context: context,
         barrierDismissible: false,
-        builder: (_) => const AlertDialog(
+        builder: (_) => AlertDialog(
           content: Row(
             children: [
               CircularProgressIndicator(),
               SizedBox(width: 16),
-              Text('Création en cours...'),
+              Text(l10n.creationInProgress),
             ],
           ),
         ),
@@ -1304,7 +1298,7 @@ class _SettingTontineViewState extends State<SettingTontineView> {
 
       messenger.showSnackBar(
         SnackBar(
-          content: Text('Nouvelle tontine « ${newTontine.title} » créée'),
+          content: Text(l10n.newTontineCreated(newTontine.title)),
           backgroundColor: AppColors.success,
         ),
       );
@@ -1314,7 +1308,7 @@ class _SettingTontineViewState extends State<SettingTontineView> {
         Navigator.of(context).pop();
       }
       final message = e == ErrorCatchable.TONTINE_TITLE_ALREADY_EXISTS
-          ? 'Une tontine avec ce nom existe déjà'
+          ? l10n.aTontineWithThisNameAlreadyExists
           : e.toString().replaceFirst('Exception: ', '');
       messenger.showSnackBar(
         SnackBar(
@@ -1366,8 +1360,8 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                     ),
                   ),
                   const SizedBox(width: 12),
-                  const Text(
-                    'Actions dangereuses',
+                  Text(
+                    l10n.dangerousActions,
                     style: TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
@@ -1387,8 +1381,8 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text(
-                      'Supprimer la tontine',
+                    Text(
+                      l10n.deleteTheTontine,
                       style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w600,
@@ -1396,8 +1390,8 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                       ),
                     ),
                     const SizedBox(height: 8),
-                    const Text(
-                      'Cette action est irréversible. Toutes les données de la tontine seront définitivement supprimées.',
+                    Text(
+                      l10n.thisActionCannotBeUndoneAllThe,
                       style: TextStyle(
                         fontSize: 14,
                         color: AppColors.error,
@@ -1422,7 +1416,7 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                             const SizedBox(width: 8),
                             Expanded(
                               child: Text(
-                                'Seul le président peut supprimer la tontine',
+                                l10n.onlyThePresidentCanDeleteTheTontine,
                                 style: TextStyle(
                                   fontSize: 14,
                                   color: AppColors.warning,
@@ -1453,7 +1447,7 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                           ),
                         ),
                         icon: const Icon(Icons.delete_forever, size: 18),
-                        label: const Text('Supprimer la tontine'),
+                        label: Text(l10n.deleteTheTontine),
                       ),
                     ),
                   ],
@@ -1482,7 +1476,7 @@ class _SettingTontineViewState extends State<SettingTontineView> {
               size: 24,
             ),
             const SizedBox(width: 8),
-            const Text('Confirmation de suppression'),
+            Text(l10n.deletionConfirmation),
           ],
         ),
         content: Column(
@@ -1490,7 +1484,7 @@ class _SettingTontineViewState extends State<SettingTontineView> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Êtes-vous sûr de vouloir supprimer la tontine "${currentTontine.title}" ?',
+              l10n.areYouSureYouWantToDelete2(currentTontine.title),
               style: const TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.w500,
@@ -1504,23 +1498,23 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                 borderRadius: BorderRadius.circular(8),
                 border: Border.all(color: Colors.red.shade200),
               ),
-              child: const Column(
+              child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    '⚠️ Cette action supprimera définitivement :',
+                    l10n.thisActionWillPermanentlyDelete,
                     style: TextStyle(
                       fontWeight: FontWeight.w600,
                       color: AppColors.error,
                     ),
                   ),
                   SizedBox(height: 8),
-                  Text('• Tous les membres et leurs données'),
+                  Text(l10n.allMembersAndTheirData),
                   Text(kLoansEnabled
-                      ? '• Tous les prêts et transactions'
-                      : '• Toutes les transactions'),
-                  Text('• Tous les rapports et sanctions'),
-                  Text('• Toutes les configurations'),
+                      ? l10n.allLoansAndTransactions
+                      : l10n.allTransactions),
+                  Text(l10n.allReportsAndPenalties),
+                  Text(l10n.allSettings),
                 ],
               ),
             ),
@@ -1529,8 +1523,8 @@ class _SettingTontineViewState extends State<SettingTontineView> {
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(),
-            child: const Text(
-              'Annuler',
+            child: Text(
+              l10n.cancel,
               style: TextStyle(color: AppColors.textSecondary),
             ),
           ),
@@ -1541,7 +1535,7 @@ class _SettingTontineViewState extends State<SettingTontineView> {
               backgroundColor: AppColors.error,
               foregroundColor: Colors.white,
             ),
-            child: const Text('Supprimer définitivement'),
+            child: Text(l10n.deletePermanently),
           ),
         ],
       ),
@@ -1558,12 +1552,12 @@ class _SettingTontineViewState extends State<SettingTontineView> {
       showAppDialog(
         context: context,
         barrierDismissible: false,
-        builder: (BuildContext context) => const AlertDialog(
+        builder: (BuildContext context) => AlertDialog(
           content: Row(
             children: [
               CircularProgressIndicator(),
               SizedBox(width: 16),
-              Text('Suppression en cours...'),
+              Text(l10n.deleting2),
             ],
           ),
         ),
@@ -1583,7 +1577,7 @@ class _SettingTontineViewState extends State<SettingTontineView> {
 
       messenger.showSnackBar(
         SnackBar(
-          content: const Text('Tontine supprimée avec succès'),
+          content: Text(l10n.tontineDeleted),
           backgroundColor: AppColors.success,
           behavior: SnackBarBehavior.fixed,
           shape: RoundedRectangleBorder(
@@ -1597,7 +1591,7 @@ class _SettingTontineViewState extends State<SettingTontineView> {
 
       messenger.showSnackBar(
         SnackBar(
-          content: const Text('Erreur lors de la suppression de la tontine'),
+          content: Text(l10n.unableToDeleteTheTontine),
           backgroundColor: AppColors.error,
           behavior: SnackBarBehavior.fixed,
           shape: RoundedRectangleBorder(
@@ -1624,7 +1618,7 @@ class _SettingTontineViewState extends State<SettingTontineView> {
         return Scaffold(
           backgroundColor: AppColors.background,
           appBar: AppBar(
-            title: const Text('Paramètres de la tontine'),
+            title: Text(l10n.tontineSettings),
             backgroundColor: AppColors.primary,
             elevation: 0,
             iconTheme: const IconThemeData(color: Colors.white),
@@ -1697,10 +1691,10 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                                   ),
                                 ),
                                 const SizedBox(width: 12),
-                                const Text(
+                                Text(
                                   kLoansEnabled
-                                      ? 'Paramètres des prêts'
-                                      : 'Monnaie',
+                                      ? l10n.lendingSettings
+                                      : l10n.money,
                                   style: TextStyle(
                                     fontSize: 18,
                                     fontWeight: FontWeight.bold,
@@ -1736,8 +1730,8 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                                     ),
                                   ),
                                   const SizedBox(width: 12),
-                                  const Text(
-                                    'Monnaie de la tontine: ',
+                                  Text(
+                                    l10n.tontineCurrency,
                                     style: TextStyle(
                                       fontSize: 16,
                                       fontWeight: FontWeight.w500,
@@ -1760,16 +1754,16 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                               const SizedBox(height: 20),
                               _buildStyledTextField(
                                 initialValue: _defaultLoanRate.toString(),
-                                labelText: 'Taux d\'intérêt par défaut (%)',
+                                labelText: l10n.defaultInterestRate,
                                 icon: Icons.percent,
                                 keyboardType: TextInputType.number,
                                 validator: (value) {
                                   if (value == null || value.isEmpty) {
-                                    return 'Ce champ est requis';
+                                    return l10n.thisFieldIsRequired;
                                   }
                                   final rate = double.tryParse(value);
                                   if (rate == null || rate < 0) {
-                                    return 'Veuillez entrer un taux valide';
+                                    return l10n.pleaseEnterAValidRate;
                                   }
                                   return null;
                                 },
@@ -1782,16 +1776,16 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                               const SizedBox(height: 16),
                               _buildStyledTextField(
                                 initialValue: _defaultLoanDuration.toString(),
-                                labelText: 'Durée par défaut (jours)',
+                                labelText: l10n.defaultDurationDays,
                                 icon: Icons.schedule,
                                 keyboardType: TextInputType.number,
                                 validator: (value) {
                                   if (value == null || value.isEmpty) {
-                                    return 'Ce champ est requis';
+                                    return l10n.thisFieldIsRequired;
                                   }
                                   final duration = int.tryParse(value);
                                   if (duration == null || duration < 1) {
-                                    return 'Veuillez entrer une durée valide';
+                                    return l10n.pleaseEnterAValidDuration;
                                   }
                                   return null;
                                 },
@@ -1804,16 +1798,16 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                               const SizedBox(height: 16),
                               _buildStyledTextField(
                                 initialValue: _minLoanAmount.toString(),
-                                labelText: 'Montant minimum de prêt',
+                                labelText: l10n.minimumLoanAmount2,
                                 icon: Icons.attach_money,
                                 keyboardType: TextInputType.number,
                                 validator: (value) {
                                   if (value == null || value.isEmpty) {
-                                    return 'Ce champ est requis';
+                                    return l10n.thisFieldIsRequired;
                                   }
                                   final amount = double.tryParse(value);
                                   if (amount == null || amount < 0) {
-                                    return 'Veuillez entrer un montant valide';
+                                    return l10n.pleaseEnterAValidAmount;
                                   }
                                   return null;
                                 },
@@ -1866,8 +1860,8 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                                   ),
                                 ),
                                 const SizedBox(width: 12),
-                                const Text(
-                                  'Mouvements',
+                                Text(
+                                  l10n.transactions,
                                   style: TextStyle(
                                     fontSize: 18,
                                     fontWeight: FontWeight.bold,
@@ -1879,7 +1873,7 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                             const SizedBox(height: 20),
                             _buildStyledDropdown<LoopPeriod>(
                               value: _loopPeriod,
-                              labelText: 'Périodicité',
+                              labelText: l10n.frequency,
                               icon: Icons.calendar_today,
                               items: LoopPeriod.values.map((period) {
                                 return DropdownMenuItem(
@@ -1898,7 +1892,7 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                             const SizedBox(height: 16),
                             _buildStyledDropdown<MovementType>(
                               value: _movementType,
-                              labelText: 'Type de mouvement',
+                              labelText: l10n.transactionType,
                               icon: Icons.swap_horiz,
                               items: MovementType.values.map((type) {
                                 return DropdownMenuItem(
@@ -1917,16 +1911,16 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                             const SizedBox(height: 16),
                             _buildStyledTextField(
                               initialValue: _countPersonPerMovement.toString(),
-                              labelText: 'Nombre de personnes par mouvement',
+                              labelText: l10n.numberOfPeoplePerPayout2,
                               icon: Icons.people,
                               keyboardType: TextInputType.number,
                               validator: (value) {
                                 if (value == null || value.isEmpty) {
-                                  return 'Ce champ est requis';
+                                  return l10n.thisFieldIsRequired;
                                 }
                                 final count = int.tryParse(value);
                                 if (count == null || count < 1) {
-                                  return 'Veuillez entrer un nombre valide';
+                                  return l10n.pleaseEnterAValidNumber;
                                 }
                                 return null;
                               },
@@ -1939,16 +1933,16 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                             const SizedBox(height: 16),
                             _buildStyledTextField(
                               initialValue: _countMaxMember.toString(),
-                              labelText: 'Nombre maximum de membres',
+                              labelText: l10n.maximumNumberOfMembers2,
                               icon: Icons.group,
                               keyboardType: TextInputType.number,
                               validator: (value) {
                                 if (value == null || value.isEmpty) {
-                                  return 'Ce champ est requis';
+                                  return l10n.thisFieldIsRequired;
                                 }
                                 final count = int.tryParse(value);
                                 if (count == null || count < 1) {
-                                  return 'Veuillez entrer un nombre valide';
+                                  return l10n.pleaseEnterAValidNumber;
                                 }
 
                                 // Vérifier que le nombre max n'est pas inférieur au nombre de membres actuels
@@ -1960,7 +1954,7 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                                   final currentMemberCount =
                                       currentTontine.members.length;
                                   if (count < currentMemberCount) {
-                                    return 'Le nombre maximum ne peut pas être inférieur au nombre de membres actuels ($currentMemberCount)';
+                                    return l10n.theMaximumCannotBeLowerThanThe(currentMemberCount);
                                   }
                                 }
 
@@ -2049,8 +2043,8 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                         await tontineProvider.loadTontines();
                         if (!context.mounted) return;
                         ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(
-                            content: Text('Paramètres mis à jour avec succès'),
+                          SnackBar(
+                            content: Text(l10n.settingsUpdated),
                             backgroundColor: AppColors.success,
                           ),
                         );
@@ -2059,8 +2053,8 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                       } catch (e) {
                         if (!mounted) return;
                         ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(
-                            content: Text('Erreur lors de la mise à jour'),
+                          SnackBar(
+                            content: Text(l10n.updateFailed),
                             backgroundColor: AppColors.error,
                           ),
                         );
@@ -2075,7 +2069,7 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                       borderRadius: BorderRadius.circular(16),
                     ),
                   ),
-                  child: const Row(
+                  child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Icon(
@@ -2085,7 +2079,7 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                       ),
                       SizedBox(width: 8),
                       Text(
-                        'Enregistrer les paramètres',
+                        l10n.saveTheSettings,
                         style: TextStyle(
                           color: Colors.white,
                           fontSize: 16,

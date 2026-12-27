@@ -1,3 +1,4 @@
+import '../../localization/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -29,7 +30,7 @@ class PrivacySection extends StatelessWidget {
               Icons.privacy_tip_outlined,
               color: AppColors.primary,
             ),
-            title: const Text('Politique de confidentialité'),
+            title: Text(l10n.privacyPolicy),
             trailing: const Icon(Icons.open_in_new, size: 18),
             onTap: () => LegalLinks.openPrivacyPolicy(context),
           ),
@@ -39,8 +40,8 @@ class PrivacySection extends StatelessWidget {
               Icons.delete_forever_outlined,
               color: AppColors.error,
             ),
-            title: const Text(
-              'Supprimer mon compte',
+            title: Text(
+              l10n.deleteMyAccount,
               style: TextStyle(color: AppColors.error),
             ),
             onTap: () => _confirmDeletion(context),
@@ -72,7 +73,7 @@ class PrivacySection extends StatelessWidget {
     );
     navigator.pushNamedAndRemoveUntil(LoginView.routeName, (_) => false);
     messenger.showSnackBar(
-      const SnackBar(content: Text('Votre compte a été supprimé.')),
+      SnackBar(content: Text(l10n.yourAccountHasBeenDeleted)),
     );
   }
 }
@@ -97,7 +98,7 @@ class _DeleteAccountDialogState extends State<_DeleteAccountDialog> {
 
   Future<void> _delete() async {
     if (_passwordController.text.isEmpty) {
-      setState(() => _error = 'Saisissez votre mot de passe');
+      setState(() => _error = l10n.enterYourPassword);
       return;
     }
     setState(() {
@@ -108,9 +109,9 @@ class _DeleteAccountDialogState extends State<_DeleteAccountDialog> {
       await context.read<AuthProvider>().deleteAccount(_passwordController.text);
       if (mounted) Navigator.of(context).pop(true);
     } on WrongPasswordException {
-      _showError('Mot de passe incorrect');
+      _showError(l10n.wrongPassword);
     } catch (_) {
-      _showError('Suppression impossible. Réessayez plus tard.');
+      _showError(l10n.unableToDeleteTryAgainLater);
     }
   }
 
@@ -127,20 +128,14 @@ class _DeleteAccountDialogState extends State<_DeleteAccountDialog> {
     return PopScope(
       canPop: !_isDeleting,
       child: AlertDialog(
-        title: const Text('Supprimer mon compte ?'),
+        title: Text(l10n.deleteMyAccount2),
         content: SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
-                'Cette action est définitive. Votre nom, vos coordonnées et '
-                'votre accès seront effacés.\n\n'
-                '${kLoansEnabled ? 'Vos cotisations et vos prêts' : 'Vos cotisations et les autres montants déjà enregistrés'} '
-                'resteront dans les comptes de la tontine sous le nom '
-                '« Ancien membre ».\n\n'
-                'Si vous êtes le seul président, la présidence passera à un '
-                'autre membre du bureau, ou à défaut au plus ancien membre.',
+              Text(
+                l10n.thisActionIsPermanentYourNameContact(kLoansEnabled ? l10n.yourContributionsAndLoans : l10n.yourContributionsAndTheOtherAmountsAlready),
               ),
               const SizedBox(height: 16),
               TextField(
@@ -148,7 +143,7 @@ class _DeleteAccountDialogState extends State<_DeleteAccountDialog> {
                 obscureText: true,
                 enabled: !_isDeleting,
                 decoration: InputDecoration(
-                  labelText: 'Mot de passe',
+                  labelText: l10n.password,
                   errorText: _error,
                   border: const OutlineInputBorder(),
                 ),
@@ -160,12 +155,12 @@ class _DeleteAccountDialogState extends State<_DeleteAccountDialog> {
           TextButton(
             onPressed:
                 _isDeleting ? null : () => Navigator.of(context).pop(false),
-            child: const Text('Annuler'),
+            child: Text(l10n.cancel),
           ),
           FilledButton(
             onPressed: _isDeleting ? null : _delete,
             style: FilledButton.styleFrom(backgroundColor: AppColors.error),
-            child: Text(_isDeleting ? 'Suppression…' : 'Supprimer'),
+            child: Text(_isDeleting ? l10n.deleting : l10n.deleteLabel),
           ),
         ],
       ),

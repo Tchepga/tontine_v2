@@ -1,3 +1,4 @@
+import '../localization/l10n.dart';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -480,8 +481,8 @@ class TontineProvider extends ChangeNotifier {
       notifyListeners();
 
       await _notificationService.showNotification(
-        title: 'Rapport créé',
-        body: 'Un nouveau rapport a été créé',
+        title: l10n.reportCreated,
+        body: l10n.aNewReportHasBeenCreated,
         payload: '/rapport',
       );
     } catch (e) {
@@ -533,8 +534,8 @@ class TontineProvider extends ChangeNotifier {
     try {
       await _tontineService.createSanction(tontineId, sanctionDto);
       await _notificationService.showNotification(
-        title: 'Sanction créée',
-        body: 'Une nouvelle sanction a été créée',
+        title: l10n.penaltyCreated,
+        body: l10n.aNewPenaltyHasBeenCreated,
         payload: '/sanction',
       );
       final tontineIndex = _tontines.indexWhere((t) => t.id == tontineId);
@@ -776,8 +777,8 @@ class TontineProvider extends ChangeNotifier {
       await _tontineService.createDistribution(tontineId, dto);
       await loadDistributions(tontineId);
       await _notificationService.showNotification(
-        title: 'Distribution enregistrée',
-        body: 'La distribution du pot a été enregistrée',
+        title: l10n.payoutRecorded,
+        body: l10n.thePotPayoutHasBeenRecorded,
         payload: '/dashboard',
       );
     } catch (e) {

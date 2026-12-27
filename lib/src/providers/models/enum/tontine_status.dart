@@ -1,3 +1,4 @@
+import '../../../localization/l10n.dart';
 enum TontineStatus {
   ACTIVE,
   CLOSED,
@@ -7,9 +8,9 @@ extension TontineStatusExtension on TontineStatus {
   String get displayName {
     switch (this) {
       case TontineStatus.ACTIVE:
-        return 'Active';
+        return l10n.active;
       case TontineStatus.CLOSED:
-        return 'Clôturée';
+        return l10n.closed;
     }
   }
 

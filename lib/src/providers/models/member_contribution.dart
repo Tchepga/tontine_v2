@@ -1,3 +1,4 @@
+import '../../localization/l10n.dart';
 /// Résumé des cotisations d'un membre dans une tontine.
 class MemberContribution {
   final int memberId;
@@ -50,6 +51,6 @@ class MemberContribution {
     final name = fullName;
     if (name.isNotEmpty) return name;
     if (username.isNotEmpty) return username;
-    return 'Membre #$memberId';
+    return l10n.member(memberId);
   }
 }

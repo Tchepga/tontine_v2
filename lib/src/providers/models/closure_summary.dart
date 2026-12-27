@@ -1,3 +1,4 @@
+import '../../localization/l10n.dart';
 import 'enum/currency.dart';
 import 'member.dart';
 
@@ -57,7 +58,7 @@ class MemberShare {
     if (memberName != null && memberName!.trim().isNotEmpty) {
       return memberName!.trim();
     }
-    return _memberDisplayName(member) ?? 'Membre #$memberId';
+    return _memberDisplayName(member) ?? l10n.member(memberId);
   }
 }
 

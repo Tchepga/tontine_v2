@@ -1,3 +1,4 @@
+import '../localization/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -14,19 +15,19 @@ Future<void> confirmLogout(BuildContext context) async {
   final confirmed = await showDialog<bool>(
     context: context,
     builder: (dialogContext) => AlertDialog(
-      title: const Text('Se déconnecter ?'),
-      content: const Text(
-        'Vous devrez saisir votre mot de passe pour revenir.',
+      title: Text(l10n.signOut3),
+      content: Text(
+        l10n.youWillNeedYourPasswordToCome,
       ),
       actions: [
         TextButton(
           onPressed: () => Navigator.of(dialogContext).pop(false),
-          child: const Text('Annuler'),
+          child: Text(l10n.cancel),
         ),
         FilledButton(
           onPressed: () => Navigator.of(dialogContext).pop(true),
           style: FilledButton.styleFrom(backgroundColor: AppColors.error),
-          child: const Text('Se déconnecter'),
+          child: Text(l10n.signOut2),
         ),
       ],
     ),

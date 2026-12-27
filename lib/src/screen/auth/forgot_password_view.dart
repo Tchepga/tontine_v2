@@ -1,3 +1,4 @@
+import '../../localization/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../providers/auth_provider.dart';
@@ -68,8 +69,8 @@ class _ForgotPasswordViewState extends State<ForgotPasswordView> {
                       ),
                     ),
                     const SizedBox(height: 24),
-                    const Text(
-                      'Mot de passe oublié',
+                    Text(
+                      l10n.forgottenPassword,
                       style: TextStyle(
                         fontSize: 28,
                         fontWeight: FontWeight.bold,
@@ -78,7 +79,7 @@ class _ForgotPasswordViewState extends State<ForgotPasswordView> {
                     ),
                     const SizedBox(height: 8),
                     Text(
-                      'Entrez votre adresse email pour recevoir un lien de réinitialisation',
+                      l10n.enterYourEmailAddressToReceiveA,
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontSize: 16,
@@ -117,7 +118,7 @@ class _ForgotPasswordViewState extends State<ForgotPasswordView> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Email',
+                            l10n.email,
                             style: const TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.w600,
@@ -131,16 +132,16 @@ class _ForgotPasswordViewState extends State<ForgotPasswordView> {
                             enabled: !_isLoading,
                             validator: (value) {
                               if (value == null || value.isEmpty) {
-                                return 'L\'email est requis';
+                                return l10n.emailIsRequired;
                               }
                               if (!RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$')
                                   .hasMatch(value)) {
-                                return 'Veuillez entrer un email valide';
+                                return l10n.pleaseEnterAValidEmail;
                               }
                               return null;
                             },
                             decoration: InputDecoration(
-                              hintText: 'votre.email@exemple.com',
+                              hintText: l10n.yourEmailExampleCom,
                               prefixIcon: Container(
                                 margin: const EdgeInsets.all(8),
                                 padding: const EdgeInsets.all(8),
@@ -195,7 +196,7 @@ class _ForgotPasswordViewState extends State<ForgotPasswordView> {
                                 ),
                               ),
                               child: _isLoading
-                                  ? const Row(
+                                  ? Row(
                                       mainAxisAlignment:
                                           MainAxisAlignment.center,
                                       children: [
@@ -208,11 +209,11 @@ class _ForgotPasswordViewState extends State<ForgotPasswordView> {
                                           ),
                                         ),
                                         SizedBox(width: 12),
-                                        Text('Envoi en cours...'),
+                                        Text(l10n.sending),
                                       ],
                                     )
-                                  : const Text(
-                                      'Envoyer le lien de réinitialisation',
+                                  : Text(
+                                      l10n.sendTheResetLink,
                                       style: TextStyle(
                                         fontSize: 16,
                                         fontWeight: FontWeight.w600,
@@ -243,7 +244,7 @@ class _ForgotPasswordViewState extends State<ForgotPasswordView> {
                       ),
                       const SizedBox(width: 8),
                       Text(
-                        'Retour à la connexion',
+                        l10n.backToSignIn,
                         style: TextStyle(
                           color: AppColors.primary,
                           fontSize: 16,
@@ -294,7 +295,7 @@ class _ForgotPasswordViewState extends State<ForgotPasswordView> {
 
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('Erreur: ${e.toString()}'),
+            content: Text(l10n.error(errorText(e))),
             backgroundColor: AppColors.error,
           ),
         );

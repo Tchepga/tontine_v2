@@ -1,3 +1,4 @@
+import '../localization/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../providers/auth_provider.dart';
@@ -53,7 +54,7 @@ class _LoginViewState extends State<LoginView> {
     if (_usernameController.text.trim().isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: const Text('Veuillez saisir votre nom d\'utilisateur'),
+          content: Text(l10n.pleaseEnterYourUsername),
           backgroundColor: AppColors.warning,
           behavior: SnackBarBehavior.floating,
           shape: RoundedRectangleBorder(
@@ -67,7 +68,7 @@ class _LoginViewState extends State<LoginView> {
     if (_passwordController.text.trim().isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: const Text('Veuillez saisir votre mot de passe'),
+          content: Text(l10n.pleaseEnterYourPassword),
           backgroundColor: AppColors.warning,
           behavior: SnackBarBehavior.floating,
           shape: RoundedRectangleBorder(
@@ -104,9 +105,9 @@ class _LoginViewState extends State<LoginView> {
           if (mustChange) {
             if (!mounted) return;
             ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(
+              SnackBar(
                 content: Text(
-                  'Vous devez changer votre mot de passe temporaire',
+                  l10n.youMustChangeYourTemporaryPassword,
                 ),
                 backgroundColor: AppColors.warning,
               ),
@@ -140,7 +141,7 @@ class _LoginViewState extends State<LoginView> {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content:
-                  const Text('Nom d\'utilisateur ou mot de passe incorrect'),
+                  Text(l10n.wrongUsernameOrPassword),
               backgroundColor: AppColors.warning,
               behavior: SnackBarBehavior.floating,
               shape: RoundedRectangleBorder(
@@ -154,7 +155,7 @@ class _LoginViewState extends State<LoginView> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('Erreur: $e'),
+            content: Text(l10n.error(errorText(e))),
             backgroundColor: AppColors.warning,
             behavior: SnackBarBehavior.floating,
             shape: RoundedRectangleBorder(
@@ -238,7 +239,7 @@ class _LoginViewState extends State<LoginView> {
 
                 // Titre
                 Text(
-                  'Connexion',
+                  l10n.login,
                   style: theme.textTheme.headlineMedium?.copyWith(
                     fontWeight: FontWeight.bold,
                     color: AppColors.primary,
@@ -260,7 +261,7 @@ class _LoginViewState extends State<LoginView> {
                   ),
                 ),
                 Text(
-                  'Connectez-vous à votre compte',
+                  l10n.signInToYourAccount,
                   style: theme.textTheme.bodyLarge?.copyWith(
                     color: AppColors.textSecondary,
                     fontSize: ResponsiveHelper.getAdaptiveValue(
@@ -312,7 +313,7 @@ class _LoginViewState extends State<LoginView> {
                         child: TextField(
                           controller: _usernameController,
                           decoration: InputDecoration(
-                            labelText: 'Nom d\'utilisateur',
+                            labelText: l10n.username2,
                             prefixIcon: const Icon(Icons.person_outline,
                                 color: AppColors.primary),
                             border: InputBorder.none,
@@ -352,7 +353,7 @@ class _LoginViewState extends State<LoginView> {
                           controller: _passwordController,
                           obscureText: _obscurePassword,
                           decoration: InputDecoration(
-                            labelText: 'Mot de passe',
+                            labelText: l10n.password,
                             prefixIcon: const Icon(Icons.lock_outline,
                                 color: AppColors.primary),
                             suffixIcon: IconButton(
@@ -427,7 +428,7 @@ class _LoginViewState extends State<LoginView> {
                                     ),
                                   )
                                 : Text(
-                                    'Se connecter',
+                                    l10n.signIn,
                                     style:
                                         theme.textTheme.titleMedium?.copyWith(
                                       color: Colors.white,
@@ -459,7 +460,7 @@ class _LoginViewState extends State<LoginView> {
                     padding: const EdgeInsets.symmetric(vertical: 16),
                   ),
                   child: Text(
-                    'Mot de passe oublié ?',
+                    l10n.forgottenYourPassword,
                     style: const TextStyle(
                       color: AppColors.primary,
                       fontWeight: FontWeight.w600,
@@ -486,13 +487,13 @@ class _LoginViewState extends State<LoginView> {
                   ),
                   child: RichText(
                     text: TextSpan(
-                      text: 'Pas encore de compte ? ',
+                      text: l10n.noAccountYet,
                       style: theme.textTheme.bodyLarge?.copyWith(
                         color: AppColors.textSecondary,
                       ),
                       children: [
                         TextSpan(
-                          text: 'S\'inscrire',
+                          text: l10n.signUp,
                           style: const TextStyle(
                             color: AppColors.primary,
                             fontWeight: FontWeight.w600,

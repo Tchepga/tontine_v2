@@ -1,3 +1,4 @@
+import '../../../localization/l10n.dart';
 enum TypeSanction {
   FINANCIAL,
   SUSPENSION,
@@ -9,13 +10,13 @@ extension TypeSanctionExtension on TypeSanction {
   String get displayName {
     switch (this) {
       case TypeSanction.FINANCIAL:
-        return 'Sanction financière';
+        return l10n.financialPenalty;
       case TypeSanction.SUSPENSION:
-        return 'Suspension';
+        return l10n.suspension;
       case TypeSanction.WARNING:
-        return 'Avertissement';
+        return l10n.warning;
       case TypeSanction.EXCLUSION:
-        return 'Exclusion';
+        return l10n.exclusion;
     }
   }
 }

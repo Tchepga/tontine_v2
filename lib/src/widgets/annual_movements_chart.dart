@@ -1,3 +1,4 @@
+import '../localization/l10n.dart';
 import '../theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:fl_chart/fl_chart.dart';
@@ -36,8 +37,8 @@ class AnnualMovementsChart extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(
-              'Répartition annuelle des mouvements',
+            Text(
+              l10n.transactionsOverTheYear,
               style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 16),
@@ -96,9 +97,9 @@ class AnnualMovementsChart extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                _buildLegendItem('Entrées', AppColors.success),
+                _buildLegendItem(l10n.moneyIn, AppColors.success),
                 const SizedBox(width: 24),
-                _buildLegendItem('Sorties', AppColors.error),
+                _buildLegendItem(l10n.moneyOut, AppColors.error),
               ],
             ),
           ],
