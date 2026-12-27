@@ -5,6 +5,7 @@ import 'package:logging/logging.dart';
 import 'package:tontine_v2/src/screen/services/dto/event_dto.dart';
 import '../services/local_notification_service.dart';
 import 'models/deposit.dart';
+import 'models/enum/deposit_type.dart';
 import 'models/enum/status_deposit.dart';
 import 'models/event.dart';
 import 'models/sanction.dart';
@@ -42,7 +43,10 @@ import 'notification_provider.dart';
 class TontineProvider extends ChangeNotifier {
   static const KEY_SELECTED_TONTINE_ID = 'selectedTontineId';
 
-  final _tontineService = TontineService();
+  TontineProvider({TontineService? tontineService})
+      : _tontineService = tontineService ?? TontineService();
+
+  final TontineService _tontineService;
   final _memberService = MemberService();
   final _auctionService = AuctionService();
   final _logger = Logger('TontineProvider');
@@ -57,6 +61,9 @@ class TontineProvider extends ChangeNotifier {
   bool _loadingMoreDeposits = false;
   int _totalDeposits = 0;
   String _depositsSearch = '';
+  DepositType? _depositsType;
+  bool _depositsError = false;
+  int _depositsRequest = 0;
   static const _depositsPageSize = 20;
   List<Auction> _auctions = [];
   List<PotDistribution> _distributions = [];
@@ -75,6 +82,8 @@ class TontineProvider extends ChangeNotifier {
   bool get loadingDeposits => _loadingDeposits;
   bool get loadingMoreDeposits => _loadingMoreDeposits;
   int get totalDeposits => _totalDeposits;
+  DepositType? get depositsType => _depositsType;
+  bool get depositsError => _depositsError;
   List<Auction> get auctions => _auctions;
   List<PotDistribution> get distributions => _distributions;
   List<MemberContribution> get contributions => _contributions;
@@ -125,41 +134,51 @@ class TontineProvider extends ChangeNotifier {
     }
   }
 
+  /// Charge la première page. La dernière demande l'emporte : la réponse d'une
+  /// demande plus ancienne est ignorée.
+  /// [clearFilters] oublie la recherche et le type choisis auparavant.
   Future<void> loadDeposits(
     int tontineId, {
     bool reset = true,
     String? search,
+    bool clearFilters = false,
   }) async {
-    if (_loadingDeposits) return;
-
-    if (reset) {
-      _depositsPage = 0;
-      _hasMoreDeposits = true;
-      if (search != null) {
-        _depositsSearch = search;
-      }
+    if (clearFilters) {
+      _depositsSearch = '';
+      _depositsType = null;
     }
+    if (search != null) _depositsSearch = search;
 
+    final request = ++_depositsRequest;
     _loadingDeposits = true;
+    _loadingMoreDeposits = false;
+    _depositsError = false;
     notifyListeners();
 
     try {
-      final result = await _tontineService.getDeposits(
-        tontineId,
-        page: 1,
-        limit: _depositsPageSize,
-        search: _depositsSearch.isEmpty ? null : _depositsSearch,
-      );
+      final result = await _fetchDeposits(tontineId, 1);
+      if (request != _depositsRequest) return;
       _deposits = result.items;
-      _depositsPage = result.page;
-      _hasMoreDeposits = result.hasMore;
-      _totalDeposits = result.total;
+      _applyDepositsPage(result);
     } catch (e) {
+      if (request != _depositsRequest) return;
       _logger.severe('Error loading deposits: $e');
+      _deposits = [];
+      _totalDeposits = 0;
+      _hasMoreDeposits = false;
+      _depositsError = true;
     } finally {
-      _loadingDeposits = false;
-      notifyListeners();
+      if (request == _depositsRequest) {
+        _loadingDeposits = false;
+        notifyListeners();
+      }
     }
+  }
+
+  /// Filtre côté API, pour que le total et la suite de la liste soient justes.
+  Future<void> setDepositsType(int tontineId, DepositType? type) {
+    _depositsType = type;
+    return loadDeposits(tontineId);
   }
 
   Future<void> loadMoreDeposits(int tontineId) async {
@@ -167,44 +186,70 @@ class TontineProvider extends ChangeNotifier {
       return;
     }
 
+    final request = _depositsRequest;
     _loadingMoreDeposits = true;
     notifyListeners();
 
     try {
-      final result = await _tontineService.getDeposits(
-        tontineId,
-        page: _depositsPage + 1,
-        limit: _depositsPageSize,
-        search: _depositsSearch.isEmpty ? null : _depositsSearch,
-      );
-      _deposits = [..._deposits, ...result.items];
-      _depositsPage = result.page;
-      _hasMoreDeposits = result.hasMore;
-      _totalDeposits = result.total;
+      final result = await _fetchDeposits(tontineId, _depositsPage + 1);
+      if (request != _depositsRequest) return;
+      // Un versement ajouté entre deux pages décale la liste.
+      final known = _deposits.map((d) => d.id).toSet();
+      _deposits = [
+        ..._deposits,
+        ...result.items.where((d) => known.add(d.id)),
+      ];
+      _applyDepositsPage(result);
     } catch (e) {
       _logger.severe('Error loading more deposits: $e');
     } finally {
-      _loadingMoreDeposits = false;
-      notifyListeners();
+      if (request == _depositsRequest) {
+        _loadingMoreDeposits = false;
+        notifyListeners();
+      }
     }
+  }
+
+  Future<PaginatedDeposits> _fetchDeposits(int tontineId, int page) {
+    return _tontineService.getDeposits(
+      tontineId,
+      page: page,
+      limit: _depositsPageSize,
+      search: _depositsSearch.isEmpty ? null : _depositsSearch,
+      type: _depositsType,
+    );
+  }
+
+  void _applyDepositsPage(PaginatedDeposits result) {
+    _depositsPage = result.page;
+    _hasMoreDeposits = result.hasMore;
+    _totalDeposits = result.total;
   }
 
   Future<void> loadPendingDeposits(int tontineId) async {
     try {
-      final result = await _tontineService.getDeposits(
-        tontineId,
-        page: 1,
-        limit: 50,
-        status: statusDepositToString(StatusDeposit.PENDING),
-      );
-      _pendingDeposits = result.items;
+      final pending = <Deposit>[];
+      var page = 1;
+      var hasMore = true;
+      while (hasMore && page <= 10) {
+        final result = await _tontineService.getDeposits(
+          tontineId,
+          page: page,
+          limit: 100,
+          status: statusDepositToString(StatusDeposit.PENDING),
+        );
+        pending.addAll(result.items);
+        hasMore = result.hasMore;
+        page++;
+      }
+      _pendingDeposits = pending;
       notifyListeners();
     } catch (e) {
       _logger.severe('Error loading pending deposits: $e');
     }
   }
 
-  /// Charge tous les dépôts de l'année pour le graphique dashboard.
+  /// Charge les dépôts validés de l'année pour le graphique dashboard.
   /// Parcourt les pages API (limit=100) jusqu'à épuisement ou 10 pages max.
   Future<void> loadDepositsForYear(int tontineId, int year) async {
     try {
@@ -217,6 +262,7 @@ class TontineProvider extends ChangeNotifier {
           tontineId,
           page: page,
           limit: 100,
+          status: statusDepositToString(StatusDeposit.VALIDATED),
         );
         yearDeposits.addAll(
           result.items.where((d) => d.creationDate.year == year),
@@ -257,6 +303,9 @@ class TontineProvider extends ChangeNotifier {
     _loadingMoreDeposits = false;
     _totalDeposits = 0;
     _depositsSearch = '';
+    _depositsType = null;
+    _depositsError = false;
+    _depositsRequest++;
   }
 
   Future<void> getCurrentTontine() async {

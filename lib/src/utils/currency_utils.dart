@@ -21,9 +21,10 @@ class CurrencyUtils {
     return formatter.format(amount);
   }
 
-  /// Formate un montant avec devise pour l'affichage dans les cartes
+  /// Formate un montant avec devise pour l'affichage dans les cartes.
+  /// Les centimes n'apparaissent que s'il y en a.
   static String formatAmountForCard(double amount, Currency currency) {
-    return formatAmount(amount, currency, decimalPlaces: 0);
+    return formatAmount(amount, currency);
   }
 
   /// Formate un montant avec devise pour l'affichage détaillé

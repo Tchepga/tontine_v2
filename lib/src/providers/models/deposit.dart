@@ -48,7 +48,7 @@ class Deposit {
       creationDate: DateTime.parse(json['creationDate']),
       reasons: json['reasons'],
       comment: json['comment'],
-      type: depositTypeFromString(json['type']),
+      type: depositTypeFromString(json['type'], reasons: json['reasons']),
       cashFlow:
           json['cashFlow'] != null ? CashFlow.fromJson(json['cashFlow']) : null,
     );
