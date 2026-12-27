@@ -1,3 +1,4 @@
+import '../../theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:intl_phone_field/intl_phone_field.dart';
 import '../../providers/models/member.dart';
@@ -106,7 +107,7 @@ class _AddMemberFormState extends State<AddMemberForm> {
                         showAppSnackBar(
                           context,
                           message: 'Utilisateur non trouvé',
-                          backgroundColor: Colors.orange,
+                          backgroundColor: AppColors.warning,
                         );
                       }
                     });
@@ -222,7 +223,7 @@ class _AddMemberFormState extends State<AddMemberForm> {
           const SizedBox(height: 24),
           FilledButton(
             style: FilledButton.styleFrom(
-              backgroundColor: Colors.orange,
+              backgroundColor: AppColors.warning,
             ),
             onPressed: _handleSubmit,
             child:
@@ -264,14 +265,14 @@ class _AddMemberFormState extends State<AddMemberForm> {
                       padding: const EdgeInsets.symmetric(
                           horizontal: 4, vertical: 1),
                       decoration: BoxDecoration(
-                        color: Colors.orange.withAlpha(20),
+                        color: AppColors.warning.withAlpha(20),
                         borderRadius: BorderRadius.circular(6),
                       ),
                       child: const Text(
                         'Occupé',
                         style: TextStyle(
                           fontSize: 8,
-                          color: Colors.orange,
+                          color: AppColors.warning,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
@@ -300,8 +301,8 @@ class _AddMemberFormState extends State<AddMemberForm> {
               checkmarkColor: role.color,
               labelStyle: TextStyle(
                 color: canSelect
-                    ? (isSelected ? role.color : Colors.grey[600])
-                    : Colors.grey[400],
+                    ? (isSelected ? role.color : AppColors.textSecondary)
+                    : AppColors.textSecondary,
                 fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
               ),
             );
@@ -312,7 +313,7 @@ class _AddMemberFormState extends State<AddMemberForm> {
           'Par défaut : ${Role.TONTINARD.displayName}',
           style: TextStyle(
             fontSize: 12,
-            color: Colors.grey[600],
+            color: AppColors.textSecondary,
             fontStyle: FontStyle.italic,
           ),
         ),
@@ -346,7 +347,7 @@ class _AddMemberFormState extends State<AddMemberForm> {
           showAppSnackBar(
             context,
             message: 'Recherchez d\'abord un utilisateur',
-            backgroundColor: Colors.orange,
+            backgroundColor: AppColors.warning,
           );
           return;
         }
@@ -371,7 +372,7 @@ class _AddMemberFormState extends State<AddMemberForm> {
             showAppSnackBar(
               context,
               message: 'Un utilisateur avec ce nom existe déjà',
-              backgroundColor: Colors.red,
+              backgroundColor: AppColors.error,
             );
             return;
           }
@@ -397,13 +398,13 @@ class _AddMemberFormState extends State<AddMemberForm> {
             showAppSnackBar(
               context,
               message: 'Un utilisateur avec ce nom existe déjà',
-              backgroundColor: Colors.red,
+              backgroundColor: AppColors.error,
             );
           } else {
             showAppSnackBar(
               context,
               message: 'Erreur lors de la vérification de l\'utilisateur',
-              backgroundColor: Colors.red,
+              backgroundColor: AppColors.error,
             );
           }
 

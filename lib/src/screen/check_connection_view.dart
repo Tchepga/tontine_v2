@@ -1,3 +1,4 @@
+import '../theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:logging/logging.dart';
 import 'services/app_service.dart';
@@ -74,7 +75,7 @@ class _CheckConnectionViewState extends State<CheckConnectionView> {
               ] else if (_hasError) ...[
                 const Icon(
                   Icons.error_outline,
-                  color: Colors.red,
+                  color: AppColors.error,
                   size: 60,
                 ),
                 const SizedBox(height: 20),

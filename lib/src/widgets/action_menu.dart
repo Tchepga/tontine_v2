@@ -1,3 +1,4 @@
+import '../theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../providers/event_provider.dart';
@@ -41,7 +42,7 @@ class ActionMenu extends StatelessWidget implements PreferredSizeWidget {
             bottomRight: Radius.circular(32),
           ),
           child: Container(
-            color: Colors.amber[900],
+            color: AppColors.primary,
             child: SafeArea(
               bottom: false,
               child: SizedBox(
@@ -90,10 +91,10 @@ class ActionMenu extends StatelessWidget implements PreferredSizeWidget {
                                 child: Container(
                                   padding: const EdgeInsets.all(4),
                                   decoration: BoxDecoration(
-                                    color: Colors.red,
+                                    color: AppColors.error,
                                     shape: BoxShape.circle,
                                     border: Border.all(
-                                      color: Colors.amber[900]!,
+                                      color: AppColors.primary,
                                       width: 2,
                                     ),
                                   ),

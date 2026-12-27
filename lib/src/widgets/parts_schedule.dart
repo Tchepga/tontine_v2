@@ -1,3 +1,4 @@
+import '../theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import '../providers/models/part.dart';
@@ -41,7 +42,7 @@ class PartsSchedule extends StatelessWidget {
                         : 'Date non définie',
                   ),
                   trailing: part.isPassed
-                      ? const Icon(Icons.check_circle, color: Colors.green)
+                      ? const Icon(Icons.check_circle, color: AppColors.success)
                       : null,
                 );
               },

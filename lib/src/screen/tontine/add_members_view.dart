@@ -1,3 +1,4 @@
+import '../../theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../providers/tontine_provider.dart';
@@ -61,7 +62,7 @@ class _AddMembersViewState extends State<AddMembersView> {
                               currentTontine.config.countMaxMember,
                           backgroundColor: Colors.grey[200],
                           valueColor: const AlwaysStoppedAnimation<Color>(
-                              Colors.orange),
+                              AppColors.warning),
                         ),
                       ],
                     ),
@@ -101,7 +102,7 @@ class _AddMembersViewState extends State<AddMembersView> {
                         ScaffoldMessenger.of(context).showSnackBar(
                           const SnackBar(
                             content: Text('Membre ajouté avec succès'),
-                            backgroundColor: Colors.green,
+                            backgroundColor: AppColors.success,
                           ),
                         );
                       } catch (e) {
@@ -111,7 +112,7 @@ class _AddMembersViewState extends State<AddMembersView> {
                             const SnackBar(
                               content: Text(
                                   'Un utilisateur avec ce nom existe déjà'),
-                              backgroundColor: Colors.orange,
+                              backgroundColor: AppColors.warning,
                             ),
                           );
                         } else {
@@ -119,7 +120,7 @@ class _AddMembersViewState extends State<AddMembersView> {
                             const SnackBar(
                               content:
                                   Text('Erreur lors de l\'ajout du membre'),
-                              backgroundColor: Colors.red,
+                              backgroundColor: AppColors.error,
                             ),
                           );
                         }
@@ -164,8 +165,8 @@ class _AddMembersViewState extends State<AddMembersView> {
                     }
                   : null,
               style: FilledButton.styleFrom(
-                backgroundColor: Colors.orange,
-                disabledBackgroundColor: Colors.grey,
+                backgroundColor: AppColors.warning,
+                disabledBackgroundColor: AppColors.textSecondary,
               ),
               child: const Text('Continuer vers le tableau de bord'),
             ),

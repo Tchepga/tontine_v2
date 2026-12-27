@@ -349,7 +349,7 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                     child: Text(
                       'Aucune plage de taux configurée',
                       style: TextStyle(
-                        color: Colors.grey,
+                        color: AppColors.textSecondary,
                         fontSize: 14,
                       ),
                     ),
@@ -397,7 +397,7 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                         subtitle: Text(
                           'Taux: ${rateMap.rate}%',
                           style: TextStyle(
-                            color: Colors.grey.shade600,
+                            color: AppColors.textSecondary,
                             fontSize: 14,
                           ),
                         ),
@@ -409,7 +409,7 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                           child: IconButton(
                             icon: Icon(
                               Icons.delete_outline,
-                              color: Colors.red.shade600,
+                              color: AppColors.error,
                               size: 20,
                             ),
                             onPressed: () {
@@ -647,16 +647,16 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                         hintText: 'Sélectionnez l\'ordre',
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(8),
-                          borderSide: const BorderSide(color: Colors.orange),
+                          borderSide: const BorderSide(color: AppColors.warning),
                         ),
                         enabledBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(8),
-                          borderSide: const BorderSide(color: Colors.orange),
+                          borderSide: const BorderSide(color: AppColors.warning),
                         ),
                         focusedBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(8),
                           borderSide:
-                              const BorderSide(color: Colors.orange, width: 2),
+                              const BorderSide(color: AppColors.warning, width: 2),
                         ),
                       ),
                       items: availableOrders.map((order) {
@@ -738,7 +738,7 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                               ? DateFormat('dd/MM/yyyy').format(value)
                               : 'Sélectionner une date',
                           style: TextStyle(
-                            color: value == null ? Colors.grey : null,
+                            color: value == null ? AppColors.textSecondary : null,
                           ),
                         ),
                       ),
@@ -780,7 +780,7 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                     messenger.showSnackBar(
                       const SnackBar(
                         content: Text('Part ajoutée avec succès'),
-                        backgroundColor: Colors.green,
+                        backgroundColor: AppColors.success,
                       ),
                     );
                   } catch (e) {
@@ -788,13 +788,13 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                     showAppSnackBar(
                       context,
                       message: 'Erreur lors de l\'ajout de la part',
-                      backgroundColor: Colors.red,
+                      backgroundColor: AppColors.error,
                     );
                   }
                 }
               },
               style: FilledButton.styleFrom(
-                backgroundColor: Colors.orange,
+                backgroundColor: AppColors.warning,
                 foregroundColor: Colors.white,
               ),
               child: const Text('Ajouter'),
@@ -973,12 +973,12 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                   Container(
                     padding: const EdgeInsets.all(8),
                     decoration: BoxDecoration(
-                      color: Colors.orange.withAlpha(30),
+                      color: AppColors.warning.withAlpha(30),
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: Icon(
                       Icons.archive_outlined,
-                      color: Colors.orange.shade800,
+                      color: AppColors.warning,
                       size: 20,
                     ),
                   ),
@@ -1006,10 +1006,10 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                 child: OutlinedButton.icon(
                   onPressed: () => _showCloseConfirmation(
                       context, tontineProvider, currentTontine),
-                  icon: Icon(Icons.lock_clock, color: Colors.orange.shade800),
+                  icon: Icon(Icons.lock_clock, color: AppColors.warning),
                   label: const Text('Clôturer la tontine'),
                   style: OutlinedButton.styleFrom(
-                    foregroundColor: Colors.orange.shade800,
+                    foregroundColor: AppColors.warning,
                     side: BorderSide(color: Colors.orange.shade400),
                     padding: const EdgeInsets.symmetric(vertical: 14),
                     shape: RoundedRectangleBorder(
@@ -1036,7 +1036,7 @@ class _SettingTontineViewState extends State<SettingTontineView> {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         title: Row(
           children: [
-            Icon(Icons.archive_outlined, color: Colors.orange.shade800),
+            Icon(Icons.archive_outlined, color: AppColors.warning),
             const SizedBox(width: 8),
             const Expanded(child: Text('Clôturer la tontine ?')),
           ],
@@ -1065,7 +1065,7 @@ class _SettingTontineViewState extends State<SettingTontineView> {
           FilledButton(
             onPressed: () =>
                 _handleCloseTontine(dialogContext, tontineProvider, currentTontine),
-            style: FilledButton.styleFrom(backgroundColor: Colors.orange.shade800),
+            style: FilledButton.styleFrom(backgroundColor: AppColors.warning),
             child: const Text('Clôturer'),
           ),
         ],
@@ -1254,7 +1254,7 @@ class _SettingTontineViewState extends State<SettingTontineView> {
       messenger.showSnackBar(
         const SnackBar(
           content: Text('Une tontine avec ce nom existe déjà'),
-          backgroundColor: Colors.red,
+          backgroundColor: AppColors.error,
         ),
       );
       return;
@@ -1356,12 +1356,12 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                   Container(
                     padding: const EdgeInsets.all(8),
                     decoration: BoxDecoration(
-                      color: Colors.red.withAlpha(20),
+                      color: AppColors.error.withAlpha(20),
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: Icon(
                       Icons.warning,
-                      color: Colors.red.shade600,
+                      color: AppColors.error,
                       size: 20,
                     ),
                   ),
@@ -1400,7 +1400,7 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                       'Cette action est irréversible. Toutes les données de la tontine seront définitivement supprimées.',
                       style: TextStyle(
                         fontSize: 14,
-                        color: Colors.red,
+                        color: AppColors.error,
                       ),
                     ),
                     if (!isPresident) ...[
@@ -1416,7 +1416,7 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                           children: [
                             Icon(
                               Icons.lock,
-                              color: Colors.orange.shade700,
+                              color: AppColors.warning,
                               size: 20,
                             ),
                             const SizedBox(width: 8),
@@ -1425,7 +1425,7 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                                 'Seul le président peut supprimer la tontine',
                                 style: TextStyle(
                                   fontSize: 14,
-                                  color: Colors.orange.shade700,
+                                  color: AppColors.warning,
                                   fontWeight: FontWeight.w500,
                                 ),
                               ),
@@ -1444,8 +1444,8 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                             : null,
                         style: ElevatedButton.styleFrom(
                           backgroundColor: isPresident
-                              ? Colors.red.shade600
-                              : Colors.grey.shade400,
+                              ? AppColors.error
+                              : AppColors.textSecondary,
                           foregroundColor: Colors.white,
                           padding: const EdgeInsets.symmetric(vertical: 12),
                           shape: RoundedRectangleBorder(
@@ -1478,7 +1478,7 @@ class _SettingTontineViewState extends State<SettingTontineView> {
           children: [
             Icon(
               Icons.warning,
-              color: Colors.red.shade600,
+              color: AppColors.error,
               size: 24,
             ),
             const SizedBox(width: 8),
@@ -1511,7 +1511,7 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                     '⚠️ Cette action supprimera définitivement :',
                     style: TextStyle(
                       fontWeight: FontWeight.w600,
-                      color: Colors.red,
+                      color: AppColors.error,
                     ),
                   ),
                   SizedBox(height: 8),
@@ -1538,7 +1538,7 @@ class _SettingTontineViewState extends State<SettingTontineView> {
             onPressed: () =>
                 _handleDeleteTontine(context, tontineProvider, currentTontine),
             style: ElevatedButton.styleFrom(
-              backgroundColor: Colors.red.shade600,
+              backgroundColor: AppColors.error,
               foregroundColor: Colors.white,
             ),
             child: const Text('Supprimer définitivement'),
@@ -2051,7 +2051,7 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                         ScaffoldMessenger.of(context).showSnackBar(
                           const SnackBar(
                             content: Text('Paramètres mis à jour avec succès'),
-                            backgroundColor: Colors.green,
+                            backgroundColor: AppColors.success,
                           ),
                         );
                         if (!mounted) return;
@@ -2061,7 +2061,7 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                         ScaffoldMessenger.of(context).showSnackBar(
                           const SnackBar(
                             content: Text('Erreur lors de la mise à jour'),
-                            backgroundColor: Colors.red,
+                            backgroundColor: AppColors.error,
                           ),
                         );
                       }

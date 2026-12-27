@@ -76,7 +76,7 @@ class _SelectTontineViewState extends State<SelectTontineView> {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
             content: Text('Erreur lors du chargement des tontines'),
-            backgroundColor: Colors.red,
+            backgroundColor: AppColors.error,
           ),
         );
       }
@@ -388,7 +388,7 @@ class _SelectTontineViewState extends State<SelectTontineView> {
                       ),
                       child: FilledButton(
                         style: FilledButton.styleFrom(
-                          backgroundColor: Colors.orange,
+                          backgroundColor: AppColors.warning,
                           foregroundColor: Colors.white,
                           minimumSize: const Size.fromHeight(48),
                         ),
@@ -451,7 +451,7 @@ class _SelectTontineViewState extends State<SelectTontineView> {
           content: Text(
             'Profil utilisateur indisponible. Reconnectez-vous puis réessayez.',
           ),
-          backgroundColor: Colors.red,
+          backgroundColor: AppColors.error,
         ),
       );
       return;
@@ -463,7 +463,7 @@ class _SelectTontineViewState extends State<SelectTontineView> {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text('Une tontine avec ce nom existe déjà'),
-          backgroundColor: Colors.red,
+          backgroundColor: AppColors.error,
         ),
       );
       return;
@@ -505,7 +505,7 @@ class _SelectTontineViewState extends State<SelectTontineView> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(message),
-          backgroundColor: Colors.red,
+          backgroundColor: AppColors.error,
         ),
       );
     }
@@ -548,8 +548,8 @@ class _SelectTontineViewState extends State<SelectTontineView> {
                       decoration: BoxDecoration(
                         gradient: LinearGradient(
                           colors: [
-                            Colors.orange.shade300,
-                            Colors.orange.shade500
+                            AppColors.primary,
+                            AppColors.primaryDark,
                           ],
                           begin: Alignment.topLeft,
                           end: Alignment.bottomRight,
@@ -587,7 +587,7 @@ class _SelectTontineViewState extends State<SelectTontineView> {
                             onPressed: () => _showCreateTontineDialog(context),
                             style: FilledButton.styleFrom(
                               backgroundColor: Colors.white,
-                              foregroundColor: Colors.orange,
+                              foregroundColor: AppColors.warning,
                             ),
                             child: const Text('Créer une tontine'),
                           ),
@@ -656,7 +656,7 @@ class _SelectTontineViewState extends State<SelectTontineView> {
                     ],
                   ),
                   trailing: tontine.id == tontineProvider.currentTontine?.id
-                      ? const Icon(Icons.check_circle, color: Colors.green)
+                      ? const Icon(Icons.check_circle, color: AppColors.success)
                       : null,
                   onTap: () async {
                     await tontineProvider.setCurrentTontine(

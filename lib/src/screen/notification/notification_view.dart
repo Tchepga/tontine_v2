@@ -1,3 +1,4 @@
+import '../../theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../providers/models/enum/type_notification.dart';
@@ -120,7 +121,7 @@ class _NotificationViewState extends State<NotificationView> {
         subtitle: Text(
           notification.formattedDate,
           style: TextStyle(
-            color: Colors.grey[600],
+            color: AppColors.textSecondary,
             fontSize: fontSize,
           ),
         ),

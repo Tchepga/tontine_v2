@@ -141,14 +141,14 @@ class CircularOrderCard extends StatelessWidget {
               const SizedBox(height: 10),
               Row(
                 children: [
-                  Icon(Icons.event, size: 14, color: Colors.grey.shade600),
+                  Icon(Icons.event, size: 14, color: AppColors.textSecondary),
                   const SizedBox(width: 6),
                   Expanded(
                     child: Text(
                       DateFormat('dd/MM/yyyy').format(partOrder.period!),
                       style: TextStyle(
                         fontSize: 12,
-                        color: Colors.grey.shade600,
+                        color: AppColors.textSecondary,
                       ),
                     ),
                   ),
@@ -209,7 +209,7 @@ class CircularOrderGrid extends StatelessWidget {
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 13,
-                  color: Colors.grey.shade600,
+                  color: AppColors.textSecondary,
                 ),
               ),
             ],
@@ -256,7 +256,7 @@ class CircularOrderGrid extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
-                    color: Colors.grey.shade600,
+                    color: AppColors.textSecondary,
                   ),
                 ),
               ],
@@ -266,7 +266,7 @@ class CircularOrderGrid extends StatelessWidget {
               'Chaque ligne indique qui reçoit le pot et à quelle date.',
               style: TextStyle(
                 fontSize: 12,
-                color: Colors.grey.shade600,
+                color: AppColors.textSecondary,
               ),
             ),
             const SizedBox(height: 12),
@@ -401,7 +401,7 @@ class _PartTimelineTile extends StatelessWidget {
                             Icon(
                               Icons.calendar_today_outlined,
                               size: 13,
-                              color: Colors.grey.shade600,
+                              color: AppColors.textSecondary,
                             ),
                             const SizedBox(width: 4),
                             Expanded(
@@ -412,7 +412,7 @@ class _PartTimelineTile extends StatelessWidget {
                                     : 'Date non définie',
                                 style: TextStyle(
                                   fontSize: 12,
-                                  color: Colors.grey.shade600,
+                                  color: AppColors.textSecondary,
                                 ),
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,

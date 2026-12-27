@@ -1,3 +1,4 @@
+import '../theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:tontine_v2/src/providers/models/enum/currency.dart';
@@ -101,7 +102,7 @@ class MovementsChart extends StatelessWidget {
                       barRods: [
                         BarChartRodData(
                           toY: deposit.amount.abs(),
-                          color: deposit.amount >= 0 ? Colors.green : Colors.red,
+                          color: deposit.amount >= 0 ? AppColors.success : AppColors.error,
                           width: 16,
                           borderRadius: const BorderRadius.vertical(top: Radius.circular(4)),
                         ),
@@ -115,9 +116,9 @@ class MovementsChart extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                _buildLegendItem('Entrées', Colors.green),
+                _buildLegendItem('Entrées', AppColors.success),
                 const SizedBox(width: 24),
-                _buildLegendItem('Sorties', Colors.red),
+                _buildLegendItem('Sorties', AppColors.error),
               ],
             ),
           ],

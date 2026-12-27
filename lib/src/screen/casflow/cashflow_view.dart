@@ -742,7 +742,7 @@ class _CashflowViewState extends State<CashflowView> {
                       'le maximum dans les réglages.'
                 : 'Définissez d\'abord l\'ordre de passage dans les réglages.',
           ),
-          backgroundColor: Colors.orange,
+          backgroundColor: AppColors.warning,
         ),
       );
     }

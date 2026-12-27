@@ -322,7 +322,7 @@ class _QuickAccessTile extends StatelessWidget {
               Icon(
                 Icons.chevron_right,
                 size: 18,
-                color: Colors.grey.shade400,
+                color: AppColors.textSecondary,
               ),
             ],
           ),

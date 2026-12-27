@@ -209,7 +209,7 @@ class _MemberViewState extends State<MemberView>
               indicatorColor: Colors.white,
               indicatorWeight: 3,
               labelColor: Colors.white,
-              unselectedLabelColor: Colors.white70,
+              unselectedLabelColor: Colors.white,
               labelStyle: const TextStyle(
                 fontWeight: FontWeight.bold,
                 fontSize: 14,
@@ -958,7 +958,7 @@ class _MemberViewState extends State<MemberView>
                                 padding: const EdgeInsets.symmetric(
                                     horizontal: 6, vertical: 2),
                                 decoration: BoxDecoration(
-                                  color: Colors.orange.withAlpha(20),
+                                  color: AppColors.warning.withAlpha(20),
                                   borderRadius: BorderRadius.circular(8),
                                 ),
                                 child: Text(
@@ -966,7 +966,7 @@ class _MemberViewState extends State<MemberView>
                                   overflow: TextOverflow.ellipsis,
                                   style: const TextStyle(
                                     fontSize: 10,
-                                    color: Colors.orange,
+                                    color: AppColors.warning,
                                     fontWeight: FontWeight.w600,
                                   ),
                                 ),
@@ -991,7 +991,7 @@ class _MemberViewState extends State<MemberView>
                               'Déjà attribué — le cocher le transfère à ce membre',
                               style: TextStyle(
                                 fontSize: 10,
-                                color: Colors.orange.shade700,
+                                color: AppColors.warning,
                                 fontStyle: FontStyle.italic,
                               ),
                             ),
@@ -1393,7 +1393,7 @@ Bienvenue dans notre tontine ! 🚀
                 context,
                 'WhatsApp',
                 Icons.message,
-                Colors.green,
+                AppColors.success,
                 () => _shareViaWhatsApp(message),
               ),
               const SizedBox(height: 12),

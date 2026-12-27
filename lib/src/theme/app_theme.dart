@@ -2,36 +2,37 @@ import 'package:flutter/material.dart';
 
 /// Couleurs personnalisées de l'application
 class AppColors {
-  // Couleur principale - Orange foncé (assombri pour meilleur contraste)
-  static const Color primary =
-      Color.fromARGB(255, 220, 90, 20); // Orange foncé plus sombre
+  // Toutes ces couleurs, sauf les variantes « Light », servent aussi au texte :
+  // contraste d'au moins 4,5 sur blanc, voir test/color_contrast_test.dart.
+
+  // Couleur principale - Orange foncé
+  static const Color primary = Color(0xFFC2410C);
   static const Color primaryLight =
       Color.fromARGB(255, 255, 140, 60); // Orange clair pour containers
-  static const Color primaryDark =
-      Color.fromARGB(255, 180, 70, 15); // Orange très foncé
+  static const Color primaryDark = Color(0xFF9A3412); // Orange très foncé
 
-  // Couleur secondaire - Bleu clair
-  static const Color secondary = Color(0xFF81D4FA); // Bleu clair
+  // Couleur secondaire - Bleu
+  static const Color secondary = Color(0xFF0B6E99);
   static const Color secondaryLight = Color(0xFFB6E7FF);
-  static const Color secondaryDark = Color(0xFF4BA3C7);
+  static const Color secondaryDark = Color(0xFF075877);
 
-  // Couleur tertiaire - Rose clair
-  static const Color tertiary = Color(0xFFFFB3BA); // Rose clair
+  // Couleur tertiaire - Rose
+  static const Color tertiary = Color(0xFFAD3B4C);
   static const Color tertiaryLight = Color(0xFFFFD1D4);
-  static const Color tertiaryDark = Color(0xFFCC8A8F);
+  static const Color tertiaryDark = Color(0xFF8A2C3B);
 
   // Couleurs utilitaires
   static const Color background = Color(0xFFF6F8FB);
   static const Color surface = Color(0xFFFFFFFF);
-  static const Color error = Color(0xFFD32F2F);
-  static const Color success = Color(0xFF388E3C);
-  static const Color warning = Color(0xFFF57C00);
-  static const Color info = Color(0xFF1976D2);
+  static const Color error = Color(0xFFC62828);
+  static const Color success = Color(0xFF2E7D32);
+  static const Color warning = Color(0xFFB45309);
+  static const Color info = Color(0xFF1565C0);
 
   // Couleurs de texte
   static const Color textPrimary = Color(0xFF2D3748);
-  static const Color textSecondary = Color(0xFF718096);
-  static const Color textLight = Color(0xFFA0AEC0);
+  static const Color textSecondary = Color(0xFF4F5D73);
+  static const Color textLight = Color(0xFF5F6E84);
 
   // Couleurs de bordure
   static const Color border = Color(0xFFE2E8F0);
@@ -49,11 +50,11 @@ class AppTheme {
     onPrimaryContainer:
         Color(0xFF5C1F0A), // Texte foncé sur container orange clair
     secondary: AppColors.secondary,
-    onSecondary: AppColors.textPrimary,
+    onSecondary: Colors.white,
     secondaryContainer: AppColors.secondaryLight,
     onSecondaryContainer: AppColors.textPrimary,
     tertiary: AppColors.tertiary,
-    onTertiary: AppColors.textPrimary,
+    onTertiary: Colors.white,
     tertiaryContainer: AppColors.tertiaryLight,
     onTertiaryContainer: AppColors.textPrimary,
     error: AppColors.error,

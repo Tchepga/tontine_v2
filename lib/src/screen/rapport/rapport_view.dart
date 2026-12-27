@@ -397,7 +397,7 @@ class _RapportViewState extends State<RapportView>
               controller: _tabController,
               indicatorColor: Colors.white,
               labelColor: Colors.white,
-              unselectedLabelColor: Colors.white.withAlpha(150),
+              unselectedLabelColor: Colors.white,
               tabs: const [
                 Tab(
                   icon: Icon(Icons.description),
@@ -940,13 +940,13 @@ class _RapportViewState extends State<RapportView>
                 const SizedBox(width: 8),
                 Container(
                   decoration: BoxDecoration(
-                    color: Colors.red.withAlpha(20),
+                    color: AppColors.error.withAlpha(20),
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: IconButton(
                     icon: Icon(
                       Icons.delete_outline,
-                      color: Colors.red.shade600,
+                      color: AppColors.error,
                       size: 20,
                     ),
                     onPressed: () => _showDeleteSanctionConfirmation(
@@ -1104,7 +1104,7 @@ class _RapportViewState extends State<RapportView>
           children: [
             Icon(
               Icons.warning,
-              color: Colors.red.shade600,
+              color: AppColors.error,
               size: 24,
             ),
             const SizedBox(width: 8),
@@ -1137,7 +1137,7 @@ class _RapportViewState extends State<RapportView>
                     'Sanction à supprimer :',
                     style: TextStyle(
                       fontWeight: FontWeight.w600,
-                      color: Colors.red.shade700,
+                      color: AppColors.error,
                     ),
                   ),
                   ResponsiveSpacing(height: 8),
@@ -1164,7 +1164,7 @@ class _RapportViewState extends State<RapportView>
             onPressed: () =>
                 _handleDeleteSanction(context, sanction, tontineProvider),
             style: ElevatedButton.styleFrom(
-              backgroundColor: Colors.red.shade600,
+              backgroundColor: AppColors.error,
               foregroundColor: Colors.white,
             ),
             child: const Text('Supprimer'),

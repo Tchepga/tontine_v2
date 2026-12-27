@@ -333,7 +333,7 @@ class _EditMouvementState extends State<EditMouvement> {
                                 'Cochez les membres qui ont versé le même montant.',
                                 style: TextStyle(
                                   fontSize: 12,
-                                  color: Colors.grey.shade600,
+                                  color: AppColors.textSecondary,
                                 ),
                               ),
                             ),
@@ -454,7 +454,7 @@ class _EditMouvementState extends State<EditMouvement> {
                           'Dernière cotisation : ${CurrencyUtils.formatAmountForCard(suggested, currency)}',
                           style: TextStyle(
                             fontSize: 12,
-                            color: Colors.grey.shade600,
+                            color: AppColors.textSecondary,
                           ),
                         ),
                       ],
@@ -777,7 +777,7 @@ class _MonthBanner extends StatelessWidget {
                   monthLabel,
                   style: TextStyle(
                     fontSize: 13,
-                    color: Colors.grey.shade700,
+                    color: AppColors.textSecondary,
                   ),
                 ),
               ],
@@ -868,7 +868,7 @@ class _MemberTile extends StatelessWidget {
                   selected
                       ? Icons.check_box
                       : Icons.check_box_outline_blank,
-                  color: selected ? AppColors.primary : Colors.grey,
+                  color: selected ? AppColors.primary : AppColors.textSecondary,
                 ),
                 const SizedBox(width: 8),
               ],
@@ -902,7 +902,7 @@ class _MemberTile extends StatelessWidget {
                         'Déjà un versement ce mois-ci',
                         style: TextStyle(
                           fontSize: 11,
-                          color: Colors.green.shade700,
+                          color: AppColors.success,
                         ),
                       ),
                   ],

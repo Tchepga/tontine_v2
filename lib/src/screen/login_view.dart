@@ -394,7 +394,7 @@ class _LoginViewState extends State<LoginView> {
                             gradient: LinearGradient(
                               colors: [
                                 AppColors.primary,
-                                AppColors.primary.withValues(alpha: 0.8)
+                                AppColors.primaryDark
                               ],
                             ),
                             borderRadius: BorderRadius.circular(16),

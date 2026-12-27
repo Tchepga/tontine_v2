@@ -1,3 +1,4 @@
+import '../../../theme/app_theme.dart';
 import 'package:flutter/material.dart';
 
 enum TypeNotification {
@@ -34,21 +35,21 @@ enum TypeNotification {
   Color get color {
     switch (this) {
       case TypeNotification.DEPOSIT:
-        return Colors.green;
+        return AppColors.success;
       case TypeNotification.MEMBER:
-        return Colors.blue;
+        return AppColors.info;
       case TypeNotification.SANCTION:
-        return Colors.red;
+        return AppColors.error;
       case TypeNotification.RAPPORT:
         return Colors.purple;
       case TypeNotification.LOAN:
-        return Colors.orange;
+        return AppColors.warning;
       case TypeNotification.EVENT:
-        return Colors.teal;
+        return const Color(0xFF00695C);
       case TypeNotification.REMINDER:
-        return Colors.amber;
+        return AppColors.warning;
       case TypeNotification.OTHER:
-        return Colors.grey;
+        return AppColors.textSecondary;
     }
   }
 } 

@@ -90,7 +90,7 @@ extension RoleExtension on Role {
       case Role.PRESIDENT:
         return AppColors.primary;
       case Role.VICE_PRESIDENT:
-        return AppColors.primary.withValues(alpha: 0.75);
+        return AppColors.primaryDark;
       case Role.ACCOUNT_MANAGER:
         return AppColors.success;
       case Role.OFFICE_MANAGER:

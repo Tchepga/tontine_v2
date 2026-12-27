@@ -57,23 +57,23 @@ class _EventViewState extends State<EventView> {
       case EventType.MEETING:
         return AppColors.secondary;
       case EventType.BIRTHDAY:
-        return Colors.pink;
+        return const Color(0xFFAD1457);
       case EventType.PARTY:
         return AppColors.tertiary;
       case EventType.WEDDING:
         return AppColors.primary;
       case EventType.CONFERENCE:
-        return Colors.blue;
+        return AppColors.info;
       case EventType.WORKSHOP:
-        return Colors.orange;
+        return AppColors.warning;
       case EventType.SEMINAR:
         return Colors.purple;
       case EventType.FUNERAL:
-        return Colors.grey;
+        return AppColors.textSecondary;
       case EventType.ILLNESS:
-        return Colors.red;
+        return AppColors.error;
       case EventType.NEWBORN:
-        return Colors.green;
+        return AppColors.success;
       case EventType.GRIEF:
         return Colors.brown;
       case EventType.OTHER:

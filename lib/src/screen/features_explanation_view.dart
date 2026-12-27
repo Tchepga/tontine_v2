@@ -25,7 +25,7 @@ class _FeaturesExplanationViewState extends State<FeaturesExplanationView>
       description:
           'Une application complète pour gérer vos tontines (épargne solidaire) de manière simple et transparente.',
       icon: Icons.emoji_events,
-      color: Colors.blue,
+      color: AppColors.info,
       details: [
         'Gestion facile des contributions',
         'Suivi transparent des transactions',
@@ -37,7 +37,7 @@ class _FeaturesExplanationViewState extends State<FeaturesExplanationView>
       description:
           'Créez une tontine, invitez vos amis et gérez collectivement les cotisations.',
       icon: Icons.group_add,
-      color: Colors.green,
+      color: AppColors.success,
       details: [
         'Créer une nouvelle tontine',
         'Inviter des membres',
@@ -49,7 +49,7 @@ class _FeaturesExplanationViewState extends State<FeaturesExplanationView>
       description:
           'Enregistrez vos contributions et suivez toutes les transactions en temps réel.',
       icon: Icons.payment,
-      color: Colors.orange,
+      color: AppColors.warning,
       details: [
         'Enregistrer les contributions',
         'Consulter l\'historique',
@@ -74,7 +74,7 @@ class _FeaturesExplanationViewState extends State<FeaturesExplanationView>
       description:
           'Consultez des rapports détaillés et des statistiques pour mieux comprendre votre tontine.',
       icon: Icons.bar_chart,
-      color: Colors.red,
+      color: AppColors.error,
       details: [
         'Graphiques et statistiques',
         'Historique complet',
