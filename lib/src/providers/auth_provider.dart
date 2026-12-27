@@ -140,6 +140,12 @@ class AuthProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Supprime le compte côté serveur, puis efface la session locale.
+  Future<void> deleteAccount(String password) async {
+    await _memberService.deleteAccount(password);
+    await logout();
+  }
+
   bool isPresident() {
     return _currentUser?.user?.roles?.contains(Role.PRESIDENT) ?? false;
   }

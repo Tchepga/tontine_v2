@@ -140,8 +140,8 @@ class _AddMemberFormState extends State<AddMemberForm> {
                   if (value == null || value.isEmpty) {
                     return 'Ce champ est requis';
                   }
-                  if (value.length < 6) {
-                    return 'Le mot de passe doit contenir au moins 6 caractères';
+                  if (value.length < 8) {
+                    return 'Le mot de passe doit contenir au moins 8 caractères';
                   }
                   return null;
                 },
@@ -341,8 +341,17 @@ class _AddMemberFormState extends State<AddMemberForm> {
 
   void _handleSubmit() async {
     if (_formKey.currentState!.validate()) {
-      if (_isSearchMode && _selectedMember != null) {
+      if (_isSearchMode) {
+        if (_selectedMember == null) {
+          showAppSnackBar(
+            context,
+            message: 'Recherchez d\'abord un utilisateur',
+            backgroundColor: Colors.orange,
+          );
+          return;
+        }
         final memberDto = CreateMemberDto(
+          existingMemberId: _selectedMember!.id,
           username: _selectedMember!.user?.username ?? '',
           firstname: _selectedMember?.firstname ?? '',
           lastname: _selectedMember?.lastname ?? '',

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../config/feature_flags.dart';
 import '../theme/app_theme.dart';
 import '../utils/responsive_helper.dart';
 import 'tontine/select_tontine_view.dart';
@@ -55,18 +56,19 @@ class _FeaturesExplanationViewState extends State<FeaturesExplanationView>
         'Voir votre solde actuel',
       ],
     ),
-    FeatureItem(
-      title: '🏦 Demander un Prêt',
-      description:
-          'Besoin d\'un prêt ? Demandez à votre tontine avec des conditions convenues.',
-      icon: Icons.account_balance,
-      color: Colors.purple,
-      details: [
-        'Demander un prêt',
-        'Fixer les conditions',
-        'Gérer le remboursement',
-      ],
-    ),
+    if (kLoansEnabled)
+      FeatureItem(
+        title: '🏦 Demander un Prêt',
+        description:
+            'Besoin d\'un prêt ? Demandez à votre tontine avec des conditions convenues.',
+        icon: Icons.account_balance,
+        color: Colors.purple,
+        details: [
+          'Demander un prêt',
+          'Fixer les conditions',
+          'Gérer le remboursement',
+        ],
+      ),
     FeatureItem(
       title: '📊 Rapports et Statistiques',
       description:

@@ -1,4 +1,5 @@
 import 'package:logging/logging.dart';
+import '../config/feature_flags.dart';
 import 'local_notification_service.dart';
 import 'websocket_service.dart';
 
@@ -52,20 +53,22 @@ class RealtimeNotificationService {
       _handleDepositValidated(data);
     });
 
-    // Demande de prêt créée
-    _webSocketService.on('loan.created', (event, data) {
-      _handleLoanCreated(data);
-    });
+    if (kLoansEnabled) {
+      // Demande de prêt créée
+      _webSocketService.on('loan.created', (event, data) {
+        _handleLoanCreated(data);
+      });
 
-    // Prêt approuvé
-    _webSocketService.on('loan.approved', (event, data) {
-      _handleLoanApproved(data);
-    });
+      // Prêt approuvé
+      _webSocketService.on('loan.approved', (event, data) {
+        _handleLoanApproved(data);
+      });
 
-    // Prêt rejeté
-    _webSocketService.on('loan.rejected', (event, data) {
-      _handleLoanRejected(data);
-    });
+      // Prêt rejeté
+      _webSocketService.on('loan.rejected', (event, data) {
+        _handleLoanRejected(data);
+      });
+    }
 
     // Membre ajouté
     _webSocketService.on('member.added', (event, data) {

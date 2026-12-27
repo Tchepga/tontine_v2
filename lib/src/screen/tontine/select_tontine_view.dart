@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 
 import '../../providers/auth_provider.dart';
 import '../../providers/event_provider.dart';
+import '../../config/feature_flags.dart';
 import '../../providers/loan_provider.dart';
 import '../../providers/notification_provider.dart';
 import '../../providers/models/enum/currency.dart';
@@ -225,54 +226,58 @@ class _SelectTontineViewState extends State<SelectTontineView> {
                       ),
                     ),
                     const SizedBox(height: 16),
-                    Card(
-                      child: Padding(
-                        padding: const EdgeInsets.all(16.0),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const Text(
-                              'Configuration des prêts',
-                              style: TextStyle(
-                                fontSize: 18,
-                                fontWeight: FontWeight.bold,
+                    // Masqués, les champs gardent leurs valeurs par défaut (2 %,
+                    // 30 jours, 100), que l'API exige toujours.
+                    if (kLoansEnabled) ...[
+                      Card(
+                        child: Padding(
+                          padding: const EdgeInsets.all(16.0),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const Text(
+                                'Configuration des prêts',
+                                style: TextStyle(
+                                  fontSize: 18,
+                                  fontWeight: FontWeight.bold,
+                                ),
                               ),
-                            ),
-                            const SizedBox(height: 16),
-                            TextFormField(
-                              controller: loanRateController,
-                              decoration: const InputDecoration(
-                                labelText: 'Taux de prêt (%)*',
-                                border: OutlineInputBorder(),
+                              const SizedBox(height: 16),
+                              TextFormField(
+                                controller: loanRateController,
+                                decoration: const InputDecoration(
+                                  labelText: 'Taux de prêt (%)*',
+                                  border: OutlineInputBorder(),
+                                ),
+                                keyboardType: TextInputType.number,
+                                validator: (value) => _validateNumber(value),
                               ),
-                              keyboardType: TextInputType.number,
-                              validator: (value) => _validateNumber(value),
-                            ),
-                            const SizedBox(height: 16),
-                            TextFormField(
-                              controller: loanDurationController,
-                              decoration: const InputDecoration(
-                                labelText: 'Durée de prêt (jours)*',
-                                border: OutlineInputBorder(),
+                              const SizedBox(height: 16),
+                              TextFormField(
+                                controller: loanDurationController,
+                                decoration: const InputDecoration(
+                                  labelText: 'Durée de prêt (jours)*',
+                                  border: OutlineInputBorder(),
+                                ),
+                                keyboardType: TextInputType.number,
+                                validator: (value) => _validateInteger(value),
                               ),
-                              keyboardType: TextInputType.number,
-                              validator: (value) => _validateInteger(value),
-                            ),
-                            const SizedBox(height: 16),
-                            TextFormField(
-                              controller: minLoanAmountController,
-                              decoration: const InputDecoration(
-                                labelText: 'Montant minimum de prêt*',
-                                border: OutlineInputBorder(),
+                              const SizedBox(height: 16),
+                              TextFormField(
+                                controller: minLoanAmountController,
+                                decoration: const InputDecoration(
+                                  labelText: 'Montant minimum de prêt*',
+                                  border: OutlineInputBorder(),
+                                ),
+                                keyboardType: TextInputType.number,
+                                validator: (value) => _validateNumber(value),
                               ),
-                              keyboardType: TextInputType.number,
-                              validator: (value) => _validateNumber(value),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
                       ),
-                    ),
-                    const SizedBox(height: 16),
+                      const SizedBox(height: 16),
+                    ],
                     Card(
                       child: Padding(
                         padding: const EdgeInsets.all(16.0),

@@ -6,6 +6,7 @@ import '../../theme/app_theme.dart';
 import '../../utils/responsive_helper.dart';
 import '../../utils/username_helper.dart';
 import '../login_view.dart';
+import '../../utils/legal_links.dart';
 import '../services/dto/member_dto.dart';
 import 'package:intl_phone_field/intl_phone_field.dart';
 
@@ -163,7 +164,7 @@ class _RegisterViewState extends State<RegisterView> {
                   Text(
                     'Rejoignez notre communauté de tontines',
                     style: theme.textTheme.bodyLarge?.copyWith(
-                      color: colorScheme.onSurface.withAlpha(60),
+                      color: colorScheme.onSurface.withAlpha(160),
                     ),
                     textAlign: TextAlign.center,
                   ),
@@ -242,7 +243,7 @@ class _RegisterViewState extends State<RegisterView> {
                         contentPadding: const EdgeInsets.symmetric(
                             horizontal: 16, vertical: 16),
                         labelStyle: TextStyle(
-                            color: colorScheme.onSurface.withAlpha(60)),
+                            color: colorScheme.onSurface.withAlpha(160)),
                       ),
                       initialCountryCode: 'FR',
                       onChanged: (phone) {
@@ -413,7 +414,12 @@ class _RegisterViewState extends State<RegisterView> {
                             ),
                           ),
                         ),
-                  const SizedBox(height: 24),
+                  const SizedBox(height: 16),
+                  TextButton(
+                    onPressed: () => LegalLinks.openPrivacyPolicy(context),
+                    child: const Text('Politique de confidentialité'),
+                  ),
+                  const SizedBox(height: 8),
                   TextButton(
                     onPressed: () {
                       Navigator.of(context)
@@ -426,7 +432,7 @@ class _RegisterViewState extends State<RegisterView> {
                       text: TextSpan(
                         text: 'Déjà un compte ? ',
                         style: theme.textTheme.bodyLarge?.copyWith(
-                          color: colorScheme.onSurface.withAlpha(60),
+                          color: colorScheme.onSurface.withAlpha(160),
                         ),
                         children: [
                           TextSpan(
@@ -537,7 +543,7 @@ class _RegisterViewState extends State<RegisterView> {
           border: InputBorder.none,
           contentPadding:
               const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-          labelStyle: TextStyle(color: colorScheme.onSurface.withAlpha(60)),
+          labelStyle: TextStyle(color: colorScheme.onSurface.withAlpha(160)),
         ),
         items: sortedCountries.map((entry) {
           return DropdownMenuItem<String>(
@@ -622,7 +628,7 @@ class _RegisterViewState extends State<RegisterView> {
           border: InputBorder.none,
           contentPadding:
               const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-          labelStyle: TextStyle(color: colorScheme.onSurface.withAlpha(60)),
+          labelStyle: TextStyle(color: colorScheme.onSurface.withAlpha(160)),
         ),
         validator: validator ??
             (value) {

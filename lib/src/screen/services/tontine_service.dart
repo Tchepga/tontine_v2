@@ -78,6 +78,8 @@ class PaginatedDeposits {
   }
 }
 
+typedef AddedMember = ({String username, bool rolesSaved});
+
 class TontineService {
   static final _logger = Logger('TontineService');
   final client = ApiClient.client;
@@ -193,40 +195,60 @@ class TontineService {
     ));
   }
 
-  Future<void> addMemberToTontine(
+  /// Ajoute un membre et renvoie le nom d'utilisateur attribué par l'API.
+  Future<AddedMember> addMemberToTontine(
       int tontineId, CreateMemberDto memberDto) async {
-    final token = TokenStorage.instance.token;
-    final responseCreateMember = await client.post(
-      Uri.parse('$urlApi/member'),
-      headers: {
-        'Authorization': 'Bearer $token',
-        'Content-Type': 'application/json',
-        'tontine-id': tontineId.toString(),
-      },
-      body: jsonEncode(memberDto.toJson()),
-    );
-    if (responseCreateMember.statusCode == 400) {
-      throw ErrorCatchable.USER_ALREADY_EXISTS;
-    }
-    if (responseCreateMember.statusCode != 201) {
-      _logger.severe(
-          'Failed to add member to tontine during creation: ${responseCreateMember.body}');
-      throw Exception('Failed to add member to tontine during creation');
+    final headers = {
+      'Authorization': 'Bearer ${TokenStorage.instance.token}',
+      'Content-Type': 'application/json',
+      'tontine-id': tontineId.toString(),
+    };
+
+    var memberId = memberDto.existingMemberId;
+    var username = memberDto.username ?? '';
+    if (memberId == null) {
+      final response = await client.post(
+        Uri.parse('$urlApi/member'),
+        headers: headers,
+        body: jsonEncode(memberDto.toJson()),
+      );
+      if (response.statusCode == 409) {
+        throw ErrorCatchable.USER_ALREADY_EXISTS;
+      }
+      if (response.statusCode != 201) {
+        _logger.severe('Failed to create member: ${response.body}');
+        throw Exception(_extractApiErrorMessage(
+          response.body,
+          fallback: 'Erreur lors de l\'ajout du membre',
+        ));
+      }
+      final memberData = jsonDecode(response.body);
+      memberId = memberData['id'] as int;
+      username = memberData['username']?.toString() ?? username;
     }
 
-    final memberData = jsonDecode(responseCreateMember.body);
-    final memberId = memberData['id'];
-
-    final responseAddMemberToTontine = await client.patch(
+    final attachResponse = await client.patch(
       Uri.parse('$urlApi/tontine/$tontineId/member'),
-      headers: {
-        'Authorization': 'Bearer $token',
-        'Content-Type': 'application/json',
-      },
+      headers: headers,
       body: jsonEncode({'memberId': memberId}),
     );
-    if (responseAddMemberToTontine.statusCode != 200) {
-      throw Exception('Failed to add member to tontine');
+    if (attachResponse.statusCode != 200) {
+      throw Exception(_extractApiErrorMessage(
+        attachResponse.body,
+        fallback: 'Erreur lors de l\'ajout du membre',
+      ));
+    }
+
+    // L'API attribue le rôle « Membre » : enregistrer les rôles choisis.
+    var rolesSaved = true;
+    final roles = memberDto.roles ?? const [Role.TONTINARD];
+    if (roles.any((role) => role != Role.TONTINARD)) {
+      try {
+        await updateMemberRolesForTontine(tontineId, memberId, roles);
+      } catch (e) {
+        _logger.warning('Member added but roles not saved: $e');
+        rolesSaved = false;
+      }
     }
 
     // Émettre un événement WebSocket pour notifier les autres utilisateurs
@@ -236,7 +258,7 @@ class TontineService {
         final tontine = await getTontine(tontineId);
         wsService.emit('member.added', {
           'memberId': memberId,
-          'memberName': memberData['user']?['username'] ?? memberDto.username,
+          'memberName': username,
           'tontineId': tontineId,
           'tontineName': tontine?.title,
         });
@@ -244,6 +266,8 @@ class TontineService {
     } catch (e) {
       _logger.warning('Error emitting WebSocket event: $e');
     }
+
+    return (username: username, rolesSaved: rolesSaved);
   }
 
   Future<Tontine> updateTontine(int id, CreateTontineDto tontineDto) async {

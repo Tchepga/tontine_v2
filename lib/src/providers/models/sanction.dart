@@ -27,7 +27,9 @@ class Sanction {
       startDate:
           json['startDate'] != null ? DateTime.parse(json['startDate']) : null,
       endDate: json['endDate'] != null ? DateTime.parse(json['endDate']) : null,
-      gulty: Member.fromJson(json['gulty']),
+      // Les anciennes sanctions ont été enregistrées sans leur membre.
+      gulty: Member.fromJson(json['gulty'] ??
+          const {'firstname': 'Membre', 'lastname': 'non renseigné'}),
     );
   }
 }

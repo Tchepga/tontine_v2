@@ -279,6 +279,8 @@ class _EventViewState extends State<EventView> {
             ),
             const SizedBox(height: 4),
             TableCalendar<Event>(
+              locale: Localizations.localeOf(context).toString(),
+              startingDayOfWeek: StartingDayOfWeek.monday,
               calendarBuilders: CalendarBuilders<Event>(
                 defaultBuilder: (context, date, events) {
                   final hasEvent =

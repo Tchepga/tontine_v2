@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:tontine_v2/src/screen/casflow/cashflow_view.dart';
 import 'package:tontine_v2/src/screen/event/event_view.dart';
+import 'package:tontine_v2/src/config/feature_flags.dart';
 import 'package:tontine_v2/src/screen/loan/loan_view.dart';
 import 'package:tontine_v2/src/screen/member/member_view.dart';
 import 'package:tontine_v2/src/screen/rapport/rapport_view.dart';
@@ -205,12 +206,13 @@ class _DashboardViewState extends State<DashboardView> {
         route: MemberView.routeName,
         color: AppColors.info,
       ),
-      _QuickAccessItem(
-        title: 'Emprunts',
-        icon: Icons.handshake_outlined,
-        route: LoanView.routeName,
-        color: AppColors.secondaryDark,
-      ),
+      if (kLoansEnabled)
+        _QuickAccessItem(
+          title: 'Emprunts',
+          icon: Icons.handshake_outlined,
+          route: LoanView.routeName,
+          color: AppColors.secondaryDark,
+        ),
       _QuickAccessItem(
         title: 'Événements',
         icon: Icons.event_outlined,

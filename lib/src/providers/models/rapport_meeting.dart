@@ -25,9 +25,10 @@ class RapportMeeting {
       title: json['title'],
       content: json['content'],
       author: Member.fromJson(json['author']),
-      createdAt: DateTime.parse(json['createdAt']),
+      // L'API envoie l'instant en UTC : l'afficher à l'heure du téléphone.
+      createdAt: DateTime.parse(json['createdAt']).toLocal(),
       updatedAt: json['updatedAt'] != null 
-          ? DateTime.parse(json['updatedAt']) 
+          ? DateTime.parse(json['updatedAt']).toLocal()
           : null,
       attachmentFilename: json['attachmentFilename'] != null
           ? json['attachmentFilename'] as String

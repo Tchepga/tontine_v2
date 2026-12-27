@@ -55,7 +55,7 @@ class AnnualMovementsChart extends StatelessWidget {
                         showTitles: true,
                         getTitlesWidget: (value, meta) {
                           if (value < 0 || value > 11) return const Text('');
-                          return Text(DateFormat('MMM').format(DateTime(year, value.toInt() + 1)), style: const TextStyle(fontSize: 10));
+                          return Text(DateFormat('MMM', Localizations.localeOf(context).toString()).format(DateTime(year, value.toInt() + 1)), style: const TextStyle(fontSize: 10));
                         },
                       ),
                     ),

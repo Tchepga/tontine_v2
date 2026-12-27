@@ -29,7 +29,8 @@ class CreateConfigTontineDto {
   final double minLoanAmount;
   final int countPersonPerMovement;
   final MovementType movementType;
-  final List<RateMap> rateMaps;
+  /// `null` : non envoyé, l'API garde les taux enregistrés.
+  final List<RateMap>? rateMaps;
   final int countMaxMember;
   final SystemType systemType;
   final List<PartOrderDto>? parts;
@@ -57,7 +58,8 @@ class CreateConfigTontineDto {
       'minLoanAmount': minLoanAmount,
       'countPersonPerMovement': countPersonPerMovement,
       'movementType': movementType.toString().split('.').last,
-      'rateMaps': rateMaps.map((rateMap) => rateMap.toJson()).toList(),
+      if (rateMaps != null)
+        'rateMaps': rateMaps!.map((rateMap) => rateMap.toJson()).toList(),
       'countMaxMember': countMaxMember,
       'systemType': systemType.value,
       if (parts != null) 'parts': parts!.map((part) => part.toJson()).toList(),

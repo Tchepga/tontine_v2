@@ -18,6 +18,7 @@ import 'screen/tontine/select_tontine_view.dart';
 import 'settings/settings_controller.dart';
 import 'settings/settings_view.dart';
 import 'screen/check_connection_view.dart';
+import 'config/feature_flags.dart';
 import 'screen/loan/loan_view.dart';
 import 'screen/rapport/rapport_view.dart';
 import 'screen/tontine/setting_tontine_view.dart';
@@ -132,7 +133,9 @@ class _MyAppState extends State<MyApp> {
                     page = const SelectTontineView();
                     break;
                   case LoanView.routeName:
-                    page = const LoanView();
+                    page = kLoansEnabled
+                        ? const LoanView()
+                        : const DashboardView();
                     break;
                   case RapportView.routeName:
                     page = const RapportView();

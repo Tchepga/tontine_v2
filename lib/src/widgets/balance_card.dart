@@ -41,7 +41,7 @@ class BalanceCard extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    DateFormat('MMMM').format(DateTime.now()),
+                    DateFormat('MMMM', Localizations.localeOf(context).toString()).format(DateTime.now()),
                     style: TextStyle(
                       color: Colors.white70,
                       fontSize: 16,

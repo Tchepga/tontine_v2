@@ -19,6 +19,7 @@ import '../services/dto/member_dto.dart';
 import '../services/dto/password_dto.dart';
 import '../services/member_service.dart';
 import '../../utils/dialog_utils.dart';
+import 'privacy_section.dart';
 
 class AccountView extends StatefulWidget {
   const AccountView({super.key});
@@ -97,6 +98,8 @@ class _AccountViewState extends State<AccountView> {
                 _buildActiveTontineSection(context),
                 ResponsiveSpacing(height: 16),
                 _buildPasswordSection(context),
+                ResponsiveSpacing(height: 16),
+                const PrivacySection(),
                 ResponsiveSpacing(height: 16),
                 _buildLogoutSection(context),
               ],
@@ -897,6 +900,7 @@ class _AccountViewState extends State<AccountView> {
 
         if (!dialogContext.mounted) return;
         Navigator.of(dialogContext).pop();
+        await authProvider.loadProfile();
         messenger.showSnackBar(
           const SnackBar(
             content: Text('Informations mises à jour avec succès'),

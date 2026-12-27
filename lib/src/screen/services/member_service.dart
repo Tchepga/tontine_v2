@@ -10,6 +10,11 @@ import 'middleware/interceptor_http.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:logging/logging.dart';
 
+/// Mot de passe refusé lors d'une confirmation (la session reste valide).
+class WrongPasswordException implements Exception {
+  const WrongPasswordException();
+}
+
 class MemberService {
   final client = ApiClient.client;
   final storage = GetStorage();
@@ -135,10 +140,32 @@ class MemberService {
   }
 
   Future<void> updateMemberInfo(CreateMemberDto member) async {
-    await client.patch(
+    final response = await client.patch(
       Uri.parse('$urlApi/member'),
-      body: member.toJson(),
+      headers: {'Content-Type': 'application/json'},
+      body: jsonEncode(member.toJson()),
     );
+    if (response.statusCode != 200) {
+      throw Exception(
+          'Erreur lors de la mise à jour du profil (${response.statusCode})');
+    }
+  }
+
+  /// Supprime définitivement le compte connecté après confirmation par mot de
+  /// passe. Lève [WrongPasswordException] si le mot de passe est refusé.
+  Future<void> deleteAccount(String password) async {
+    final response = await client.post(
+      Uri.parse('$urlApi/member/delete-account'),
+      headers: {'Content-Type': 'application/json'},
+      body: jsonEncode({'password': password}),
+    );
+    if (response.statusCode == 400) {
+      throw const WrongPasswordException();
+    }
+    if (response.statusCode != 200) {
+      throw Exception(
+          'Erreur lors de la suppression du compte (${response.statusCode})');
+    }
   }
 
   Future<User?> getUserByUsername(String username) async {
@@ -317,7 +344,7 @@ class MemberService {
         throw Exception('Token invalide');
       }
 
-      final response = await client.put(
+      final response = await client.post(
         Uri.parse('$urlApi/auth/change-password'),
         headers: {
           'Authorization': 'Bearer ${getToken()}',
@@ -326,7 +353,7 @@ class MemberService {
         body: jsonEncode(passwordDto.toJson()),
       );
 
-      if (response.statusCode != 200) {
+      if (response.statusCode != 200 && response.statusCode != 201) {
         throw Exception('Erreur lors du changement de mot de passe');
       }
       await TokenStorage.instance.setMustChangePassword(false);
@@ -378,7 +405,7 @@ class MemberService {
         body: jsonEncode(resetPasswordDto.toJson()),
       );
 
-      if (response.statusCode != 200) {
+      if (response.statusCode != 200 && response.statusCode != 201) {
         final errorBody = response.body;
         throw Exception('Erreur lors de la réinitialisation: $errorBody');
       }

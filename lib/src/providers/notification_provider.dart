@@ -2,7 +2,9 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:logging/logging.dart';
+import '../config/feature_flags.dart';
 import '../services/notification_service.dart';
+import 'models/enum/type_notification.dart';
 import 'models/notification_tontine.dart';
 
 class NotificationProvider extends ChangeNotifier {
@@ -32,7 +34,9 @@ class NotificationProvider extends ChangeNotifier {
       final newNotifications =
           await _notificationService.getNotification(tontineId);
       if (newNotifications != null) {
-        _notifications = newNotifications;
+        _notifications = newNotifications
+            .where((n) => kLoansEnabled || n.type != TypeNotification.LOAN)
+            .toList();
         notifyListeners();
       }
     } catch (e) {

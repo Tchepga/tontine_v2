@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../config/feature_flags.dart';
 import '../../../theme/app_theme.dart';
 
 enum Role {
@@ -55,11 +56,15 @@ extension RoleExtension on Role {
       case Role.ACCOUNT_MANAGER:
         return 'Gestion de la trésorerie';
       case Role.OFFICE_MANAGER:
-        return 'Validation des prêts';
+        return kLoansEnabled
+            ? 'Validation des prêts'
+            : 'Gestion du bureau et des sanctions';
       case Role.SECRETARY:
         return 'Gestion des rapports';
       case Role.TONTINARD:
-        return 'Consultation et demande de prêts';
+        return kLoansEnabled
+            ? 'Consultation et demande de prêts'
+            : 'Consultation';
     }
   }
 
