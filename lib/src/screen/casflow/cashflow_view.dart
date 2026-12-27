@@ -139,18 +139,16 @@ class _CashflowViewState extends State<CashflowView> {
                         ),
                         sliver: SliverList(
                           delegate: SliverChildListDelegate([
-                            _buildBalanceCard(context, currentTontine),
-                            if (canViewContributions &&
-                                currentTontine != null) ...[
-                              ResponsiveSpacing(height: 16),
-                              MemberContributionsSection(
-                                currency: currentTontine.cashFlow.currency,
-                              ),
-                            ],
+                            _buildBalanceCard(
+                              context,
+                              currentTontine,
+                              showContributions: canViewContributions,
+                            ),
                             ResponsiveSpacing(height: 16),
-                            _buildFiltersSection(context, tontineProvider),
-                            ResponsiveSpacing(height: 16),
-                            if (canValidate) ...[
+                            if (canValidate &&
+                                tontineProvider
+                                    .pendingDeposits
+                                    .isNotEmpty) ...[
                               _buildPendingDepositsSection(
                                 context,
                                 tontineProvider.pendingDeposits,
@@ -165,7 +163,9 @@ class _CashflowViewState extends State<CashflowView> {
                               Icons.list_alt,
                               total: tontineProvider.totalDeposits,
                             ),
-                            ResponsiveSpacing(height: 16),
+                            ResponsiveSpacing(height: 12),
+                            _buildFilters(tontineProvider),
+                            ResponsiveSpacing(height: 8),
                           ]),
                         ),
                       ),
@@ -287,7 +287,32 @@ class _CashflowViewState extends State<CashflowView> {
     );
   }
 
-  Widget _buildBalanceCard(BuildContext context, Tontine? currentTontine) {
+  /// Les parts s'ouvrent à part : la liste des versements se charge au fil du
+  /// défilement, une section placée après elle serait presque inaccessible.
+  void _showContributions(BuildContext context, Currency currency) {
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      useSafeArea: true,
+      builder: (_) => DraggableScrollableSheet(
+        expand: false,
+        initialChildSize: 0.75,
+        maxChildSize: 1,
+        builder: (_, controller) => SingleChildScrollView(
+          controller: controller,
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+          child: MemberContributionsSection(currency: currency),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildBalanceCard(
+    BuildContext context,
+    Tontine? currentTontine, {
+    required bool showContributions,
+  }) {
     final cardPadding = ResponsiveHelper.getAdaptivePadding(context, all: 20.0);
     final iconPadding = ResponsiveHelper.getAdaptivePadding(context, all: 12.0);
     final iconSize = ResponsiveHelper.getAdaptiveIconSize(context, base: 32.0);
@@ -354,39 +379,53 @@ class _CashflowViewState extends State<CashflowView> {
               ),
             ],
           ),
+          if (showContributions && currentTontine != null) ...[
+            const Divider(height: 24),
+            SizedBox(
+              width: double.infinity,
+              child: TextButton.icon(
+                onPressed: () => _showContributions(
+                  context,
+                  currentTontine.cashFlow.currency,
+                ),
+                icon: const Icon(Icons.people_outline),
+                label: const Text('Voir les parts par membre'),
+              ),
+            ),
+          ],
         ],
       ),
     );
   }
 
-  Widget _buildFiltersSection(
-    BuildContext context,
-    TontineProvider tontineProvider,
-  ) {
-    final cardPadding = ResponsiveHelper.getAdaptivePadding(context, all: 16.0);
-    final spacing = ResponsiveHelper.getAdaptiveSpacing(context, base: 12.0);
-    final contentPadding = ResponsiveHelper.getAdaptivePadding(
-      context,
-      horizontal: 12.0,
-      vertical: 8.0,
+  /// Recherche et type sur une seule ligne, pour laisser la place à la liste.
+  Widget _buildFilters(TontineProvider tontineProvider) {
+    InputDecoration decoration(String label, IconData? icon) => InputDecoration(
+      labelText: label,
+      prefixIcon: icon == null ? null : Icon(icon, size: 20),
+      isDense: true,
+      border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+      contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
     );
 
-    return ModernCard(
-      type: ModernCardType.info,
-      padding: cardPadding,
-      child: Column(
-        children: [
-          DropdownButtonFormField<DepositType>(
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Expanded(
+          flex: 3,
+          child: TextField(
+            decoration: decoration('Nom', Icons.search),
+            onChanged: _onSearchChanged,
+          ),
+        ),
+        const SizedBox(width: 8),
+        Expanded(
+          flex: 2,
+          child: DropdownButtonFormField<DepositType>(
             initialValue: tontineProvider.depositsType,
             isExpanded: true,
-            decoration: InputDecoration(
-              labelText: 'Type',
-              prefixIcon: const Icon(Icons.filter_list),
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
-              ),
-              contentPadding: contentPadding,
-            ),
+            isDense: true,
+            decoration: decoration('Type', null),
             items: [
               const DropdownMenuItem<DepositType>(
                 value: null,
@@ -408,20 +447,8 @@ class _CashflowViewState extends State<CashflowView> {
               tontineProvider.setDepositsType(tontineId, value);
             },
           ),
-          SizedBox(height: spacing),
-          TextField(
-            decoration: InputDecoration(
-              labelText: 'Nom',
-              prefixIcon: const Icon(Icons.search),
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
-              ),
-              contentPadding: contentPadding,
-            ),
-            onChanged: _onSearchChanged,
-          ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 
@@ -472,8 +499,6 @@ class _CashflowViewState extends State<CashflowView> {
     TontineProvider tontineProvider,
     int tontineId,
   ) {
-    if (pendingDeposits.isEmpty) return const SizedBox.shrink();
-
     return ModernCard(
       type: ModernCardType.warning,
       icon: Icons.pending_actions,

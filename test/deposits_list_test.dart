@@ -202,8 +202,9 @@ void main() {
   group('écran', () {
     late _FakeService service;
 
-    Future<void> open(WidgetTester tester) async {
-      tester.view.physicalSize = const Size(900, 3200);
+    Future<void> open(WidgetTester tester,
+        {Size size = const Size(900, 3200)}) async {
+      tester.view.physicalSize = size;
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
       await tester.pumpWidget(MultiProvider(
@@ -263,6 +264,20 @@ void main() {
       await tester.tap(find.text('Voir les 2 autres en attente'));
       await tester.pumpAndSettle();
       expect(find.byTooltip('Valider'), findsNWidgets(5));
+    });
+
+    testWidgets('les versements passent avant les parts par membre',
+        (tester) async {
+      service.answer = (call) =>
+          _page(call.status == 'PENDING' ? const [] : _deposits(1, 3));
+      await open(tester, size: const Size(320, 640));
+
+      expect(find.text('Parts par membre'), findsNothing);
+      expect(find.text('Mouvements (3)').hitTestable(), findsOneWidget);
+
+      await tester.tap(find.text('Voir les parts par membre'));
+      await tester.pumpAndSettle();
+      expect(find.text('Parts par membre'), findsOneWidget);
     });
   });
 }
