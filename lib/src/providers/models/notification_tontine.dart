@@ -28,7 +28,7 @@ class NotificationTontine {
       type: TypeNotification.values.firstWhere(
         (e) => e.toString().split('.').last.toLowerCase() == json['type'],
       ),
-      createdAt: DateTime.parse(json['createdAt'] as String),
+      createdAt: DateTime.parse(json['createdAt'] as String).toLocal(),
       isRead: json['isRead'] as bool,
       target: json['target'] != null ? Member.fromJson(json['target'] as Map<String, dynamic>) : null,
       tontineId: json['tontineId'] as int,
