@@ -19,6 +19,7 @@ import '../services/dto/member_dto.dart';
 import '../services/dto/password_dto.dart';
 import '../services/member_service.dart';
 import '../../utils/dialog_utils.dart';
+import '../../widgets/logout_dialog.dart';
 import 'privacy_section.dart';
 
 class AccountView extends StatefulWidget {
@@ -713,7 +714,7 @@ class _AccountViewState extends State<AccountView> {
                     color: AppColors.error,
                     size: 16,
                   ),
-                  onTap: () => _showLogoutConfirmation(),
+                  onTap: () => confirmLogout(context),
                 ),
               ),
             ],
@@ -916,41 +917,6 @@ class _AccountViewState extends State<AccountView> {
         );
       }
     }
-  }
-
-  void _showLogoutConfirmation() {
-    showDialog(
-      context: context,
-      builder: (BuildContext context) => AlertDialog(
-        title: const Text('Confirmation de déconnexion'),
-        content: const Text('Êtes-vous sûr de vouloir vous déconnecter ?'),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(),
-            child: const Text('Annuler'),
-          ),
-          FilledButton(
-            onPressed: () {
-              Navigator.of(context).pop();
-              final tontineProvider =
-                  Provider.of<TontineProvider>(context, listen: false);
-              tontineProvider.clearCurrentTontineSelection(
-                eventProvider: context.read<EventProvider>(),
-                loanProvider: context.read<LoanProvider>(),
-                notificationProvider: context.read<NotificationProvider>(),
-              );
-              Provider.of<AuthProvider>(context, listen: false).logout();
-              Navigator.of(context).pushNamedAndRemoveUntil(
-                '/login',
-                (route) => false,
-              );
-            },
-            style: FilledButton.styleFrom(backgroundColor: AppColors.error),
-            child: const Text('Déconnexion'),
-          ),
-        ],
-      ),
-    );
   }
 
   void _showChangePasswordDialog() {

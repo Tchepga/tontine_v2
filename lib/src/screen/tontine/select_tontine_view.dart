@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:logging/logging.dart';
 import 'package:provider/provider.dart';
 
+import '../../widgets/logout_dialog.dart';
 import '../../utils/currency_utils.dart';
 import '../../providers/auth_provider.dart';
 import '../../providers/event_provider.dart';
@@ -83,44 +84,6 @@ class _SelectTontineViewState extends State<SelectTontineView> {
     }
   }
 
-  void _showLogoutConfirmation(BuildContext context) {
-    showDialog<void>(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: const Text('Confirmation de déconnexion'),
-        content: const Text('Êtes-vous sûr de vouloir vous déconnecter ?'),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(dialogContext).pop(),
-            child: const Text('Annuler'),
-          ),
-          FilledButton(
-            onPressed: () {
-              Navigator.of(dialogContext).pop();
-              _handleLogout(context);
-            },
-            style: FilledButton.styleFrom(backgroundColor: AppColors.error),
-            child: const Text('Déconnexion'),
-          ),
-        ],
-      ),
-    );
-  }
-
-  void _handleLogout(BuildContext context) {
-    Provider.of<TontineProvider>(context, listen: false)
-        .clearCurrentTontineSelection(
-      eventProvider: context.read<EventProvider>(),
-      loanProvider: context.read<LoanProvider>(),
-      notificationProvider: context.read<NotificationProvider>(),
-    );
-    Provider.of<AuthProvider>(context, listen: false).logout();
-    Navigator.of(context).pushNamedAndRemoveUntil(
-      LoginView.routeName,
-      (route) => false,
-    );
-  }
-
   void _showCreateTontineDialog(BuildContext context) {
     final formKey = GlobalKey<FormState>();
     final titleController = TextEditingController();
@@ -164,7 +127,7 @@ class _SelectTontineViewState extends State<SelectTontineView> {
                 IconButton(
                   icon: const Icon(Icons.logout),
                   tooltip: 'Se déconnecter',
-                  onPressed: () => _showLogoutConfirmation(context),
+                  onPressed: () => confirmLogout(context),
                 ),
                 TextButton(
                   onPressed: submit,
@@ -522,7 +485,7 @@ class _SelectTontineViewState extends State<SelectTontineView> {
           IconButton(
             icon: const Icon(Icons.logout),
             tooltip: 'Se déconnecter',
-            onPressed: () => _showLogoutConfirmation(context),
+            onPressed: () => confirmLogout(context),
           ),
         ],
       ),
@@ -593,7 +556,7 @@ class _SelectTontineViewState extends State<SelectTontineView> {
                           ),
                           const SizedBox(height: 12),
                           TextButton.icon(
-                            onPressed: () => _showLogoutConfirmation(context),
+                            onPressed: () => confirmLogout(context),
                             icon: const Icon(Icons.logout, color: Colors.white),
                             label: const Text(
                               'Se déconnecter',

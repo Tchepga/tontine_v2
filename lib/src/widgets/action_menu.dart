@@ -1,12 +1,8 @@
 import '../theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '../providers/event_provider.dart';
-import '../providers/loan_provider.dart';
-import '../providers/auth_provider.dart';
 import '../providers/notification_provider.dart';
 import '../providers/tontine_provider.dart';
-import '../screen/login_view.dart';
 import '../screen/notification/notification_view.dart';
 import '../screen/tontine/setting_tontine_view.dart';
 
@@ -21,7 +17,6 @@ class ActionMenu extends StatelessWidget implements PreferredSizeWidget {
 
   @override
   Widget build(BuildContext context) {
-    final authProvider = Provider.of<AuthProvider>(context, listen: false);
     return Consumer2<NotificationProvider, TontineProvider>(
       builder: (context, notificationProvider, tontineProvider, child) {
         // Démarrer automatiquement le service de notifications si une tontine est sélectionnée
@@ -78,6 +73,7 @@ class ActionMenu extends StatelessWidget implements PreferredSizeWidget {
                             IconButton(
                               iconSize: 30.0,
                               color: Colors.white,
+                              tooltip: 'Notifications',
                               icon: const Icon(Icons.notifications),
                               onPressed: () {
                                 Navigator.pushNamed(
@@ -86,8 +82,8 @@ class ActionMenu extends StatelessWidget implements PreferredSizeWidget {
                             ),
                             if (unreadCount > 0)
                               Positioned(
-                                right: 8,
-                                top: 8,
+                                right: 2,
+                                top: 2,
                                 child: Container(
                                   padding: const EdgeInsets.all(4),
                                   decoration: BoxDecoration(
@@ -117,27 +113,12 @@ class ActionMenu extends StatelessWidget implements PreferredSizeWidget {
                         ),
                         IconButton(
                           iconSize: 30.0,
+                          tooltip: 'Paramètres de la tontine',
                           icon: const Icon(Icons.settings),
                           color: Colors.white,
                           onPressed: () {
                             Navigator.pushNamed(
                                 context, SettingTontineView.routeName);
-                          },
-                        ),
-                        IconButton(
-                          iconSize: 30.0,
-                          icon: const Icon(Icons.power_settings_new),
-                          color: Colors.white,
-                          onPressed: () {
-                            tontineProvider.clearCurrentTontineSelection(
-                              eventProvider:
-                                  context.read<EventProvider>(),
-                              loanProvider: context.read<LoanProvider>(),
-                              notificationProvider: notificationProvider,
-                            );
-                            authProvider.logout();
-                            Navigator.of(context)
-                                .pushReplacementNamed(LoginView.routeName);
                           },
                         ),
                       ],
