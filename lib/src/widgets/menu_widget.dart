@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../config/feature_flags.dart';
 import '../providers/auth_provider.dart';
 import '../providers/models/enum/role.dart';
 import '../screen/casflow/cashflow_view.dart';
@@ -12,13 +13,13 @@ import '../screen/dashboard_view.dart';
 import '../screen/rapport/rapport_view.dart';
 import '../theme/app_theme.dart';
 
-/// Routes de la barre de navigation principale (5 onglets).
+/// Routes de la barre de navigation principale (5 onglets, 4 sans les prêts).
 const _routes = [
   CashflowView.routeName,  // 0 - Banque
   MemberView.routeName,    // 1 - Membres
   DashboardView.routeName, // 2 - Dashboard (centre)
-  LoanView.routeName,      // 3 - Emprunts
-  AccountView.routeName,   // 4 - Compte
+  if (kLoansEnabled) LoanView.routeName, // Emprunts
+  AccountView.routeName,   // Compte (dernier)
 ];
 
 int _routeToIndex(String? route) {
@@ -67,11 +68,12 @@ class MenuWidget extends StatelessWidget {
           selectedIcon: Icon(Icons.dashboard, color: AppColors.primary),
           label: 'Dashboard',
         ),
-        NavigationDestination(
-          icon: const Icon(Icons.trending_up_outlined),
-          selectedIcon: Icon(Icons.trending_up, color: AppColors.primary),
-          label: 'Emprunts',
-        ),
+        if (kLoansEnabled)
+          NavigationDestination(
+            icon: const Icon(Icons.trending_up_outlined),
+            selectedIcon: Icon(Icons.trending_up, color: AppColors.primary),
+            label: 'Emprunts',
+          ),
         NavigationDestination(
           icon: const Icon(Icons.person_outline),
           selectedIcon: Icon(Icons.person, color: AppColors.primary),

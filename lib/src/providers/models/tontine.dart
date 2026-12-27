@@ -25,9 +25,9 @@ class RateMap {
   factory RateMap.fromJson(Map<String, dynamic> json) {
     return RateMap(
       id: json['id'],
-      minAmount: json['minAmount'],
-      maxAmount: json['maxAmount'],
-      rate: json['rate'],
+      minAmount: (json['minAmount'] as num).toDouble(),
+      maxAmount: (json['maxAmount'] as num).toDouble(),
+      rate: (json['rate'] as num).toDouble(),
     );
   }
 

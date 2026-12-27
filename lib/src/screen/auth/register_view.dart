@@ -6,6 +6,7 @@ import '../../theme/app_theme.dart';
 import '../../utils/responsive_helper.dart';
 import '../../utils/username_helper.dart';
 import '../login_view.dart';
+import '../../utils/legal_links.dart';
 import '../services/dto/member_dto.dart';
 import 'package:intl_phone_field/intl_phone_field.dart';
 
@@ -413,7 +414,12 @@ class _RegisterViewState extends State<RegisterView> {
                             ),
                           ),
                         ),
-                  const SizedBox(height: 24),
+                  const SizedBox(height: 16),
+                  TextButton(
+                    onPressed: () => LegalLinks.openPrivacyPolicy(context),
+                    child: const Text('Politique de confidentialité'),
+                  ),
+                  const SizedBox(height: 8),
                   TextButton(
                     onPressed: () {
                       Navigator.of(context)

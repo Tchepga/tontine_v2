@@ -13,7 +13,6 @@ class ChangePasswordDto {
     return {
       'currentPassword': currentPassword,
       'newPassword': newPassword,
-      'confirmPassword': confirmPassword,
     };
   }
 }

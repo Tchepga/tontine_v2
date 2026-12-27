@@ -59,7 +59,10 @@ class AuthInterceptor implements HttpInterceptor {
   Future<BaseResponse> interceptResponse(
       {required BaseResponse response}) async {
     final path = response.request?.url.path ?? '';
-    if (response.statusCode == 401 && !_isPublicPath(path)) {
+    // Sur change-password, 401 = mot de passe actuel erroné, pas session expirée.
+    if (response.statusCode == 401 &&
+        !_isPublicPath(path) &&
+        !path.endsWith('change-password')) {
       _logger.warning(
           'interceptResponse 401 Unauthorized — url=${response.request?.url}');
       await SessionManager.handleUnauthorized();

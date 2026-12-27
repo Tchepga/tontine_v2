@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../providers/auth_provider.dart';
 import '../../providers/event_provider.dart';
+import '../../config/feature_flags.dart';
 import '../../providers/loan_provider.dart';
 import '../../providers/notification_provider.dart';
 import '../../providers/tontine_provider.dart';
@@ -1515,7 +1516,9 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                   ),
                   SizedBox(height: 8),
                   Text('• Tous les membres et leurs données'),
-                  Text('• Tous les prêts et transactions'),
+                  Text(kLoansEnabled
+                      ? '• Tous les prêts et transactions'
+                      : '• Toutes les transactions'),
                   Text('• Tous les rapports et sanctions'),
                   Text('• Toutes les configurations'),
                 ],
@@ -1654,8 +1657,10 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                               children: [
                                 _buildPartOrderSection(tontineProvider),
                   const SizedBox(height: 16),
-                  _buildReminderMissingDepositsSection(),
-                  const SizedBox(height: 16),
+                  if (kMissingDepositReminderEnabled) ...[
+                    _buildReminderMissingDepositsSection(),
+                    const SizedBox(height: 16),
+                  ],
                   Card(
                     elevation: 3,
                     shape: RoundedRectangleBorder(
@@ -1693,7 +1698,9 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                                 ),
                                 const SizedBox(width: 12),
                                 const Text(
-                                  'Paramètres des prêts',
+                                  kLoansEnabled
+                                      ? 'Paramètres des prêts'
+                                      : 'Monnaie',
                                   style: TextStyle(
                                     fontSize: 18,
                                     fontWeight: FontWeight.bold,
@@ -1749,72 +1756,74 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                                 ],
                               ),
                             ),
-                            const SizedBox(height: 20),
-                            _buildStyledTextField(
-                              initialValue: _defaultLoanRate.toString(),
-                              labelText: 'Taux d\'intérêt par défaut (%)',
-                              icon: Icons.percent,
-                              keyboardType: TextInputType.number,
-                              validator: (value) {
-                                if (value == null || value.isEmpty) {
-                                  return 'Ce champ est requis';
-                                }
-                                final rate = double.tryParse(value);
-                                if (rate == null || rate < 0) {
-                                  return 'Veuillez entrer un taux valide';
-                                }
-                                return null;
-                              },
-                              onSaved: (value) {
-                                if (value != null && value.isNotEmpty) {
-                                  _defaultLoanRate = double.parse(value);
-                                }
-                              },
-                            ),
-                            const SizedBox(height: 16),
-                            _buildStyledTextField(
-                              initialValue: _defaultLoanDuration.toString(),
-                              labelText: 'Durée par défaut (jours)',
-                              icon: Icons.schedule,
-                              keyboardType: TextInputType.number,
-                              validator: (value) {
-                                if (value == null || value.isEmpty) {
-                                  return 'Ce champ est requis';
-                                }
-                                final duration = int.tryParse(value);
-                                if (duration == null || duration < 1) {
-                                  return 'Veuillez entrer une durée valide';
-                                }
-                                return null;
-                              },
-                              onSaved: (value) {
-                                if (value != null && value.isNotEmpty) {
-                                  _defaultLoanDuration = int.parse(value);
-                                }
-                              },
-                            ),
-                            const SizedBox(height: 16),
-                            _buildStyledTextField(
-                              initialValue: _minLoanAmount.toString(),
-                              labelText: 'Montant minimum de prêt',
-                              icon: Icons.attach_money,
-                              keyboardType: TextInputType.number,
-                              validator: (value) {
-                                if (value == null || value.isEmpty) {
-                                  return 'Ce champ est requis';
-                                }
-                                final amount = double.tryParse(value);
-                                if (amount == null || amount < 0) {
-                                  return 'Veuillez entrer un montant valide';
-                                }
-                                return null;
-                              },
-                              onSaved: (value) {
-                                if (value != null && value.isNotEmpty) {
-                                  _minLoanAmount = double.parse(value);
-                                }
-                              },
-                            ),
+                            if (kLoansEnabled) ...[
+                              const SizedBox(height: 20),
+                              _buildStyledTextField(
+                                initialValue: _defaultLoanRate.toString(),
+                                labelText: 'Taux d\'intérêt par défaut (%)',
+                                icon: Icons.percent,
+                                keyboardType: TextInputType.number,
+                                validator: (value) {
+                                  if (value == null || value.isEmpty) {
+                                    return 'Ce champ est requis';
+                                  }
+                                  final rate = double.tryParse(value);
+                                  if (rate == null || rate < 0) {
+                                    return 'Veuillez entrer un taux valide';
+                                  }
+                                  return null;
+                                },
+                                onSaved: (value) {
+                                  if (value != null && value.isNotEmpty) {
+                                    _defaultLoanRate = double.parse(value);
+                                  }
+                                },
+                              ),
+                              const SizedBox(height: 16),
+                              _buildStyledTextField(
+                                initialValue: _defaultLoanDuration.toString(),
+                                labelText: 'Durée par défaut (jours)',
+                                icon: Icons.schedule,
+                                keyboardType: TextInputType.number,
+                                validator: (value) {
+                                  if (value == null || value.isEmpty) {
+                                    return 'Ce champ est requis';
+                                  }
+                                  final duration = int.tryParse(value);
+                                  if (duration == null || duration < 1) {
+                                    return 'Veuillez entrer une durée valide';
+                                  }
+                                  return null;
+                                },
+                                onSaved: (value) {
+                                  if (value != null && value.isNotEmpty) {
+                                    _defaultLoanDuration = int.parse(value);
+                                  }
+                                },
+                              ),
+                              const SizedBox(height: 16),
+                              _buildStyledTextField(
+                                initialValue: _minLoanAmount.toString(),
+                                labelText: 'Montant minimum de prêt',
+                                icon: Icons.attach_money,
+                                keyboardType: TextInputType.number,
+                                validator: (value) {
+                                  if (value == null || value.isEmpty) {
+                                    return 'Ce champ est requis';
+                                  }
+                                  final amount = double.tryParse(value);
+                                  if (amount == null || amount < 0) {
+                                    return 'Veuillez entrer un montant valide';
+                                  }
+                                  return null;
+                                },
+                                onSaved: (value) {
+                                  if (value != null && value.isNotEmpty) {
+                                    _minLoanAmount = double.parse(value);
+                                  }
+                                },
+                              ),
+                            ],
                           ],
                         ),
                       ),
@@ -1968,8 +1977,10 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                       ),
                     ),
                   ),
-                  const SizedBox(height: 16),
-                  _buildRateMapSection(),
+                  if (kLoansEnabled) ...[
+                    const SizedBox(height: 16),
+                    _buildRateMapSection(),
+                  ],
                               ],
                             ),
                           ),
@@ -2029,8 +2040,9 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                               minLoanAmount: _minLoanAmount,
                               countPersonPerMovement: _countPersonPerMovement,
                               movementType: _movementType,
-                              rateMaps: _rateMaps,
+                              rateMaps: kLoansEnabled ? _rateMaps : null,
                               countMaxMember: _countMaxMember,
+                              systemType: currentTontine.config.systemType,
                               reminderMissingDepositsEnabled:
                                   _reminderMissingDepositsEnabled,
                             ));
