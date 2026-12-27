@@ -7,6 +7,9 @@ import 'package:flutter_quill/flutter_quill.dart';
 import '../../providers/models/rapport_meeting.dart';
 import '../../providers/tontine_provider.dart';
 import '../../widgets/menu_widget.dart';
+import '../../widgets/annual_movements_chart.dart';
+import '../../widgets/app_card.dart';
+import '../../widgets/app_header.dart';
 import '../../widgets/modern_card.dart';
 import '../../widgets/status_badge.dart';
 import '../../widgets/responsive_padding.dart';
@@ -42,7 +45,7 @@ class _RapportViewState extends State<RapportView>
   @override
   void initState() {
     super.initState();
-    _tabController = TabController(length: 2, vsync: this);
+    _tabController = TabController(length: 3, vsync: this);
     Future.microtask(() {
       if (!mounted) return;
       final tontineProvider =
@@ -52,6 +55,8 @@ class _RapportViewState extends State<RapportView>
             .getRapportsForTontine(tontineProvider.currentTontine!.id);
         tontineProvider
             .getSanctionsForTontine(tontineProvider.currentTontine!.id);
+        tontineProvider.loadDepositsForYear(
+            tontineProvider.currentTontine!.id, DateTime.now().year);
       }
     });
   }
@@ -388,11 +393,9 @@ class _RapportViewState extends State<RapportView>
         final sanctions = tontineProvider.currentTontine?.sanctions ?? [];
 
         return Scaffold(
-          appBar: AppBar(
-            title: Text(l10n.reportsPenalties),
-            backgroundColor: AppColors.primary,
-            foregroundColor: Colors.white,
-            elevation: 0,
+          appBar: AppHeader(
+            title: l10n.reportsPenalties,
+            showBack: true,
             bottom: TabBar(
               controller: _tabController,
               indicatorColor: Colors.white,
@@ -407,6 +410,7 @@ class _RapportViewState extends State<RapportView>
                   icon: Icon(Icons.gavel),
                   text: l10n.penalties,
                 ),
+                Tab(icon: const Icon(Icons.bar_chart), text: l10n.yearTab),
               ],
             ),
           ),
@@ -460,6 +464,24 @@ class _RapportViewState extends State<RapportView>
                         return _buildSanctionCard(sanction, tontineProvider);
                       },
                     ),
+              // Graphique de l'année
+              ListView(
+                padding: const EdgeInsets.all(16),
+                children: [
+                  if (tontineProvider.chartError)
+                    RetryCard(
+                      message: l10n.unableToLoadThePaymentsCheckYour,
+                      onRetry: () => tontineProvider.loadDepositsForYear(
+                        tontineProvider.currentTontine!.id,
+                        DateTime.now().year,
+                      ),
+                    )
+                  else
+                    AnnualMovementsChart(
+                      deposits: tontineProvider.chartDeposits,
+                    ),
+                ],
+              ),
                   ],
                 ),
               ),

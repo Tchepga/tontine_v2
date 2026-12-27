@@ -127,14 +127,6 @@ class _ResetPasswordViewState extends State<ResetPasswordView> {
                 child: Container(
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(16),
-                    gradient: LinearGradient(
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                      colors: [
-                        Colors.white,
-                        Colors.grey.shade50,
-                      ],
-                    ),
                   ),
                   child: Padding(
                     padding: const EdgeInsets.all(24.0),

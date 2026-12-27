@@ -70,7 +70,6 @@ class _LoanViewState extends State<LoanView> {
             foregroundColor: Colors.white,
             elevation: 0,
           ),
-          drawer: const AppDrawer(),
           body: Column(
             children: [
               if (tontineProvider.isCurrentTontineClosed)

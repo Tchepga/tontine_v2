@@ -1,36 +1,50 @@
 import '../localization/l10n.dart';
 import '../providers/models/deposit.dart';
-
-List<String> get _months => [
-  l10n.january,
-  l10n.february,
-  l10n.march,
-  l10n.april,
-  l10n.may,
-  l10n.june,
-  l10n.july,
-  l10n.august,
-  l10n.september,
-  l10n.october,
-  l10n.november,
-  l10n.december,
-];
+import '../providers/models/enum/status_deposit.dart';
 
 /// Ex. « Décembre 2026 ».
-String monthLabel(DateTime date) => '${_months[date.month - 1]} ${date.year}';
+String monthLabel(DateTime date) => '${monthNames[date.month - 1]} ${date.year}';
 
-/// Intercale un titre de mois (String) avant les versements (Deposit) de ce
-/// mois. L'ordre reçu de l'API est conservé.
-List<Object> withMonthHeaders(List<Deposit> deposits) {
-  final rows = <Object>[];
-  String? current;
-  for (final deposit in deposits) {
-    final label = monthLabel(deposit.creationDate);
-    if (label != current) {
-      rows.add(label);
-      current = label;
+/// Mouvements d'un même mois, dans l'ordre reçu de l'API.
+class DepositMonth {
+  final DateTime month;
+  final List<Deposit> deposits = [];
+
+  /// Somme des mouvements validés. `null` si toutes les lignes du mois ne sont
+  /// pas encore chargées, ou si les devises sont mélangées.
+  double? total;
+
+  DepositMonth(this.month);
+}
+
+bool _sameMonth(DateTime a, DateTime b) =>
+    a.year == b.year && a.month == b.month;
+
+/// Regroupe [loaded] par mois en gardant les lignes voulues par [keep].
+/// [complete] indique qu'il ne reste aucune page à charger : sinon, le mois le
+/// plus ancien peut être incomplet.
+List<DepositMonth> groupByMonth(
+  List<Deposit> loaded, {
+  required bool complete,
+  bool Function(Deposit deposit)? keep,
+}) {
+  final months = <DepositMonth>[];
+  for (final deposit in loaded) {
+    if (keep != null && !keep(deposit)) continue;
+    if (months.isEmpty ||
+        !_sameMonth(months.last.month, deposit.creationDate)) {
+      months.add(DepositMonth(deposit.creationDate));
     }
-    rows.add(deposit);
+    months.last.deposits.add(deposit);
   }
-  return rows;
+  for (final month in months) {
+    final partial =
+        !complete && _sameMonth(month.month, loaded.last.creationDate);
+    final currencies = month.deposits.map((d) => d.currency).toSet();
+    if (partial || currencies.length > 1) continue;
+    month.total = month.deposits
+        .where((d) => d.status == StatusDeposit.VALIDATED)
+        .fold<double>(0, (sum, d) => sum + d.amount);
+  }
+  return months;
 }

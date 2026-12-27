@@ -5,6 +5,7 @@ import 'package:logging/logging.dart';
 import '../../providers/models/enum/event_type.dart';
 import '../../providers/models/event.dart';
 import '../../providers/tontine_provider.dart';
+import '../../widgets/app_header.dart';
 import '../../widgets/menu_widget.dart';
 import '../../widgets/responsive_padding.dart';
 import '../../utils/responsive_helper.dart';
@@ -145,12 +146,7 @@ class _EventViewState extends State<EventView> {
 
         return Scaffold(
           backgroundColor: AppColors.background,
-          appBar: AppBar(
-            title: Text(l10n.events),
-            backgroundColor: AppColors.primary,
-            foregroundColor: Colors.white,
-            elevation: 0,
-          ),
+          appBar: AppHeader(title: l10n.events, showBack: true),
           body: Column(
             children: [
               if (tontineProvider.isCurrentTontineClosed)
@@ -236,19 +232,9 @@ class _EventViewState extends State<EventView> {
 
     return Card(
       margin: margin,
-      elevation: 3,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       child: Container(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(16),
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [
-              Colors.white,
-              Colors.grey.shade50,
-            ],
-          ),
         ),
         padding: const EdgeInsets.fromLTRB(12, 16, 12, 4),
         child: Column(
@@ -593,19 +579,9 @@ class _EventViewState extends State<EventView> {
 
     return Card(
       margin: const EdgeInsets.only(bottom: 12),
-      elevation: 2,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       child: Container(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(16),
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [
-              Colors.white,
-              Colors.grey.shade50,
-            ],
-          ),
         ),
         child: InkWell(
           borderRadius: BorderRadius.circular(16),

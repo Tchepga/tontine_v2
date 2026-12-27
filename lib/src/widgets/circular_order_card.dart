@@ -186,8 +186,6 @@ class CircularOrderGrid extends StatelessWidget {
 
     if (displayParts.isEmpty) {
       return Card(
-        elevation: 2,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 28),
           child: Column(
@@ -219,8 +217,6 @@ class CircularOrderGrid extends StatelessWidget {
     }
 
     return Card(
-      elevation: 2,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       child: Padding(
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
         child: Column(

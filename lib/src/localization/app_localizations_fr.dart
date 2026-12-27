@@ -1404,7 +1404,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get unableToSelectTheFile => 'Erreur lors de la sélection du fichier';
 
   @override
-  String get reportsPenalties => 'Rapports & Sanctions';
+  String get reportsPenalties => 'Rapports et sanctions';
 
   @override
   String get penalties => 'Sanctions';
@@ -1816,7 +1816,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get ruleTheBeneficiaryOfTheMonthIs =>
-      'Règle: on exclut le bénéficiaire du mois. Un membre est considéré OK s’il a au moins un versement validé sur la période.';
+      'Règle : le bénéficiaire du mois n’est pas relancé, car sa cotisation lui revient avec son pot. Les autres membres sont à jour s’ils ont un versement validé sur la période.';
 
   @override
   String get rateRanges => 'Plages de taux';
@@ -2287,4 +2287,194 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get searchByName => 'Nom';
+
+  @override
+  String get home => 'Accueil';
+
+  @override
+  String get cashBalance => 'Solde de la caisse';
+
+  @override
+  String get detail => 'Détail';
+
+  @override
+  String myContributionOfMonth(Object period) {
+    return 'Ma cotisation $period';
+  }
+
+  @override
+  String get myContributionThisWeek => 'Ma cotisation de la semaine';
+
+  @override
+  String get myContributionToday => 'Ma cotisation du jour';
+
+  @override
+  String groupInMonth(Object month) {
+    return 'Le groupe en $month';
+  }
+
+  @override
+  String get groupThisWeek => 'Le groupe cette semaine';
+
+  @override
+  String get groupToday => 'Le groupe aujourd’hui';
+
+  @override
+  String get contributionPaid => 'Payée';
+
+  @override
+  String get contributionToApprove => 'À valider';
+
+  @override
+  String get contributionToPay => 'À payer';
+
+  @override
+  String get contributionLate => 'Retard';
+
+  @override
+  String get contributionUpToDate => 'À jour';
+
+  @override
+  String get includedInYourPayout => 'Comprise dans votre pot';
+
+  @override
+  String amountPaidOn(Object amount, Object date) {
+    return '$amount versés le $date';
+  }
+
+  @override
+  String amountAwaitingApproval(Object amount) {
+    return '$amount en attente de validation';
+  }
+
+  @override
+  String amountDueOn(Object amount, Object date) {
+    return '$amount attendus le $date';
+  }
+
+  @override
+  String amountDue(Object amount) {
+    return '$amount attendus';
+  }
+
+  @override
+  String amountLeftOf(Object amount, Object total) {
+    return 'Reste $amount sur $total';
+  }
+
+  @override
+  String dueOnDate(Object date) {
+    return 'Attendue le $date';
+  }
+
+  @override
+  String get noPaymentYet => 'Aucun versement pour l’instant';
+
+  @override
+  String fundLeftToPay(Object amount) {
+    return 'Fond : $amount à verser';
+  }
+
+  @override
+  String get declareMyPayment => 'Déclarer mon versement';
+
+  @override
+  String upToDateOutOf(int done, int total) {
+    return '$done à jour sur $total';
+  }
+
+  @override
+  String waitingFor(Object names) {
+    return 'En attente : $names';
+  }
+
+  @override
+  String toApproveList(Object names) {
+    return 'À valider : $names';
+  }
+
+  @override
+  String get youInList => 'vous';
+
+  @override
+  String get youAlone => 'Vous';
+
+  @override
+  String namesAndOthers(int count, Object names) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count autres',
+      one: '1 autre',
+    );
+    return '$names et $_temp0';
+  }
+
+  @override
+  String get seeAll => 'Voir tout';
+
+  @override
+  String receivesThePotOn(Object date) {
+    return 'Reçoit le pot le $date';
+  }
+
+  @override
+  String youReceiveThePotOn(Object date) {
+    return 'Vous recevez le pot le $date';
+  }
+
+  @override
+  String shareThePotOn(Object date) {
+    return 'Se partagent le pot le $date';
+  }
+
+  @override
+  String nextOn(Object date) {
+    return 'Suivant, le $date';
+  }
+
+  @override
+  String get unableToLoadContributions =>
+      'Impossible de charger les cotisations. Vérifiez votre connexion.';
+
+  @override
+  String get unableToLoadShares =>
+      'Impossible de charger les parts. Vérifiez votre connexion.';
+
+  @override
+  String get addPayment => 'Versement';
+
+  @override
+  String get paymentsPlural => 'Versements';
+
+  @override
+  String get repaymentsPlural => 'Remboursements';
+
+  @override
+  String get othersPlural => 'Autres';
+
+  @override
+  String paymentsToApprove(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count versements à valider',
+      one: '1 versement à valider',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get review => 'Vérifier';
+
+  @override
+  String get search => 'Rechercher';
+
+  @override
+  String unreadNotifications(int count) {
+    return 'Notifications, $count non lues';
+  }
+
+  @override
+  String get yearTab => 'Année';
 }

@@ -9,7 +9,7 @@ import 'package:tontine_v2/src/providers/loan_provider.dart';
 import 'package:tontine_v2/src/providers/notification_provider.dart';
 import 'package:tontine_v2/src/providers/tontine_provider.dart';
 import 'package:tontine_v2/src/screen/login_view.dart';
-import 'package:tontine_v2/src/widgets/action_menu.dart';
+import 'package:tontine_v2/src/widgets/app_header.dart';
 import 'package:tontine_v2/src/widgets/logout_dialog.dart';
 
 class _FakeAuth extends AuthProvider {
@@ -44,7 +44,7 @@ void main() {
         routes: {LoginView.routeName: (_) => const Text('Page de connexion')},
         home: Builder(
           builder: (context) => Scaffold(
-            appBar: const ActionMenu(title: 'Accueil'),
+            appBar: const AppHeader(title: 'Accueil'),
             body: TextButton(
               onPressed: () => confirmLogout(context),
               child: const Text('Quitter'),

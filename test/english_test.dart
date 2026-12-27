@@ -151,12 +151,12 @@ void main() {
   final screens = <String, (Widget, String)>{
     'connexion': (const LoginView(), 'Sign in'),
     'inscription': (const RegisterView(), 'Create an account'),
-    'accueil': (const DashboardView(), 'Quick access'),
-    'trésorerie': (const CashflowView(), 'Current balance'),
+    'accueil': (const DashboardView(), 'Reports and penalties'),
+    'trésorerie': (const CashflowView(), 'Shares by member'),
     'versement': (const EditMouvement(), 'New payment'),
     'membres': (const MemberView(), 'Tontine committee'),
     'événements': (const EventView(), 'Calendar'),
-    'rapports': (const RapportView(), 'Reports & Penalties'),
+    'rapports': (const RapportView(), 'Reports and penalties'),
     'compte': (const AccountView(), 'Language'),
     'paramètres': (const SettingTontineView(), 'Tontine settings'),
   };

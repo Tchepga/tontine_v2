@@ -6,6 +6,10 @@ enum ContributionStatus {
   /// Tout le montant attendu est validé.
   paid,
 
+  /// Bénéficiaire de la période qui n'a pas tout versé : sa cotisation lui
+  /// revient avec son pot, il ne doit donc rien.
+  included,
+
   /// Le montant est versé, mais le bureau doit encore en valider une partie.
   toValidate,
 
@@ -64,6 +68,7 @@ class MemberPeriodStatus {
 }
 
 class GroupStatus {
+  /// Membres à jour, bénéficiaire compris.
   final int paid;
   final int toValidate;
   final int unpaid;

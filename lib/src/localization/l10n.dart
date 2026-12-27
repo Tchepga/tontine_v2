@@ -67,3 +67,42 @@ String errorText(Object error) =>
 
 /// Format des nombres et des montants.
 String get numberLocale => _english ? 'en_GB' : 'fr_FR';
+
+List<String> get monthNames => [
+  l10n.january,
+  l10n.february,
+  l10n.march,
+  l10n.april,
+  l10n.may,
+  l10n.june,
+  l10n.july,
+  l10n.august,
+  l10n.september,
+  l10n.october,
+  l10n.november,
+  l10n.december,
+];
+
+/// « décembre » ou « December », au milieu d'une phrase.
+String monthInText(DateTime date) => _english
+    ? monthNames[date.month - 1]
+    : monthNames[date.month - 1].toLowerCase();
+
+/// « de décembre », « d'avril », ou « December » en anglais.
+String ofMonth(DateTime date) {
+  final month = monthInText(date);
+  if (_english) return month;
+  return RegExp('^[aeiouyéà]').hasMatch(month) ? 'd’$month' : 'de $month';
+}
+
+/// « 5 décembre », avec l'année si ce n'est pas l'année en cours.
+String formatDayInText(DateTime date, {DateTime? now}) {
+  final day = !_english && date.day == 1 ? '1er' : '${date.day}';
+  final year =
+      date.year == (now ?? DateTime.now()).year ? '' : ' ${date.year}';
+  return '$day ${monthInText(date)}$year';
+}
+
+/// « samedi 9 janvier ».
+String formatWeekday(DateTime date) =>
+    '${DateFormat('EEEE', numberLocale).format(date)} ${formatDayInText(date)}';

@@ -2560,7 +2560,7 @@ abstract class AppLocalizations {
   /// No description provided for @reportsPenalties.
   ///
   /// In en, this message translates to:
-  /// **'Reports & Penalties'**
+  /// **'Reports and penalties'**
   String get reportsPenalties;
 
   /// No description provided for @penalties.
@@ -3244,7 +3244,7 @@ abstract class AppLocalizations {
   /// No description provided for @ruleTheBeneficiaryOfTheMonthIs.
   ///
   /// In en, this message translates to:
-  /// **'Rule: the beneficiary of the month is excluded. A member is up to date if they have at least one approved payment for the period.'**
+  /// **'Rule: the beneficiary of the month gets no reminder, because their contribution comes back to them with the pot. Other members are up to date once they have an approved payment for the period.'**
   String get ruleTheBeneficiaryOfTheMonthIs;
 
   /// No description provided for @rateRanges.
@@ -4030,6 +4030,282 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Name'**
   String get searchByName;
+
+  /// No description provided for @home.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get home;
+
+  /// No description provided for @cashBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash balance'**
+  String get cashBalance;
+
+  /// No description provided for @detail.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get detail;
+
+  /// No description provided for @myContributionOfMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'My {period} contribution'**
+  String myContributionOfMonth(Object period);
+
+  /// No description provided for @myContributionThisWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'My contribution this week'**
+  String get myContributionThisWeek;
+
+  /// No description provided for @myContributionToday.
+  ///
+  /// In en, this message translates to:
+  /// **'My contribution today'**
+  String get myContributionToday;
+
+  /// No description provided for @groupInMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'The group in {month}'**
+  String groupInMonth(Object month);
+
+  /// No description provided for @groupThisWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'The group this week'**
+  String get groupThisWeek;
+
+  /// No description provided for @groupToday.
+  ///
+  /// In en, this message translates to:
+  /// **'The group today'**
+  String get groupToday;
+
+  /// No description provided for @contributionPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get contributionPaid;
+
+  /// No description provided for @contributionToApprove.
+  ///
+  /// In en, this message translates to:
+  /// **'To approve'**
+  String get contributionToApprove;
+
+  /// No description provided for @contributionToPay.
+  ///
+  /// In en, this message translates to:
+  /// **'To pay'**
+  String get contributionToPay;
+
+  /// No description provided for @contributionLate.
+  ///
+  /// In en, this message translates to:
+  /// **'Late'**
+  String get contributionLate;
+
+  /// No description provided for @contributionUpToDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to date'**
+  String get contributionUpToDate;
+
+  /// No description provided for @includedInYourPayout.
+  ///
+  /// In en, this message translates to:
+  /// **'Included in your payout'**
+  String get includedInYourPayout;
+
+  /// No description provided for @amountPaidOn.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} paid on {date}'**
+  String amountPaidOn(Object amount, Object date);
+
+  /// No description provided for @amountAwaitingApproval.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} awaiting approval'**
+  String amountAwaitingApproval(Object amount);
+
+  /// No description provided for @amountDueOn.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} due on {date}'**
+  String amountDueOn(Object amount, Object date);
+
+  /// No description provided for @amountDue.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} due'**
+  String amountDue(Object amount);
+
+  /// No description provided for @amountLeftOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} left of {total}'**
+  String amountLeftOf(Object amount, Object total);
+
+  /// No description provided for @dueOnDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Due on {date}'**
+  String dueOnDate(Object date);
+
+  /// No description provided for @noPaymentYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No payment yet'**
+  String get noPaymentYet;
+
+  /// No description provided for @fundLeftToPay.
+  ///
+  /// In en, this message translates to:
+  /// **'Fund: {amount} to pay'**
+  String fundLeftToPay(Object amount);
+
+  /// No description provided for @declareMyPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Record my payment'**
+  String get declareMyPayment;
+
+  /// No description provided for @upToDateOutOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} up to date'**
+  String upToDateOutOf(int done, int total);
+
+  /// No description provided for @waitingFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for: {names}'**
+  String waitingFor(Object names);
+
+  /// No description provided for @toApproveList.
+  ///
+  /// In en, this message translates to:
+  /// **'To approve: {names}'**
+  String toApproveList(Object names);
+
+  /// No description provided for @youInList.
+  ///
+  /// In en, this message translates to:
+  /// **'you'**
+  String get youInList;
+
+  /// No description provided for @youAlone.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get youAlone;
+
+  /// No description provided for @namesAndOthers.
+  ///
+  /// In en, this message translates to:
+  /// **'{names} and {count, plural, =1{1 other} other{{count} others}}'**
+  String namesAndOthers(int count, Object names);
+
+  /// No description provided for @seeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'See all'**
+  String get seeAll;
+
+  /// No description provided for @receivesThePotOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Receives the pot on {date}'**
+  String receivesThePotOn(Object date);
+
+  /// No description provided for @youReceiveThePotOn.
+  ///
+  /// In en, this message translates to:
+  /// **'You receive the pot on {date}'**
+  String youReceiveThePotOn(Object date);
+
+  /// No description provided for @shareThePotOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Share the pot on {date}'**
+  String shareThePotOn(Object date);
+
+  /// No description provided for @nextOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Next, on {date}'**
+  String nextOn(Object date);
+
+  /// No description provided for @unableToLoadContributions.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load the contributions. Check your connection.'**
+  String get unableToLoadContributions;
+
+  /// No description provided for @unableToLoadShares.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load the shares. Check your connection.'**
+  String get unableToLoadShares;
+
+  /// No description provided for @addPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment'**
+  String get addPayment;
+
+  /// No description provided for @paymentsPlural.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments'**
+  String get paymentsPlural;
+
+  /// No description provided for @repaymentsPlural.
+  ///
+  /// In en, this message translates to:
+  /// **'Repayments'**
+  String get repaymentsPlural;
+
+  /// No description provided for @othersPlural.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get othersPlural;
+
+  /// No description provided for @paymentsToApprove.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 payment to approve} other{{count} payments to approve}}'**
+  String paymentsToApprove(int count);
+
+  /// No description provided for @review.
+  ///
+  /// In en, this message translates to:
+  /// **'Review'**
+  String get review;
+
+  /// No description provided for @search.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get search;
+
+  /// No description provided for @unreadNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications, {count} unread'**
+  String unreadNotifications(int count);
+
+  /// No description provided for @yearTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Year'**
+  String get yearTab;
 }
 
 class _AppLocalizationsDelegate

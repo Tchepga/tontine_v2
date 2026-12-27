@@ -24,18 +24,25 @@ class AppColors {
   // Couleurs utilitaires
   static const Color background = Color(0xFFF6F8FB);
   static const Color surface = Color(0xFFFFFFFF);
-  static const Color error = Color(0xFFC62828);
-  static const Color success = Color(0xFF2E7D32);
-  static const Color warning = Color(0xFFB45309);
+  static const Color error = Color(0xFFA3231B);
+  static const Color success = Color(0xFF1F6F54);
+  static const Color warning = Color(0xFF854900);
   static const Color info = Color(0xFF1565C0);
+
+  // Fonds des statuts, à utiliser avec la couleur du même nom.
+  static const Color errorSoft = Color(0xFFFBE5E3);
+  static const Color successSoft = Color(0xFFE3F1EB);
+  static const Color warningSoft = Color(0xFFFCEFD9);
+  static const Color primarySoft = Color(0xFFFBE6DC);
+  static const Color neutralSoft = Color(0xFFEDF0F5);
 
   // Couleurs de texte
   static const Color textPrimary = Color(0xFF2D3748);
-  static const Color textSecondary = Color(0xFF4F5D73);
+  static const Color textSecondary = Color(0xFF5A6779);
   static const Color textLight = Color(0xFF5F6E84);
 
   // Couleurs de bordure
-  static const Color border = Color(0xFFE2E8F0);
+  static const Color border = Color(0xFFE2E7EE);
   static const Color borderLight = Color(0xFFF7FAFC);
 }
 
@@ -97,7 +104,7 @@ class AppTheme {
         backgroundColor: colorScheme.primary,
         foregroundColor: colorScheme.onPrimary,
         elevation: 0,
-        centerTitle: true,
+        centerTitle: false,
         scrolledUnderElevation: 1,
         titleTextStyle: TextStyle(
           color: colorScheme.onPrimary,
@@ -110,13 +117,13 @@ class AppTheme {
 
       // Card Theme - Utilise colorScheme
       cardTheme: CardThemeData(
-        elevation: 2,
+        elevation: 0,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
+          side: const BorderSide(color: AppColors.border),
         ),
         color: colorScheme.surface,
-        shadowColor: colorScheme.shadow.withValues(alpha: 0.1),
-        surfaceTintColor: colorScheme.surfaceTint,
+        surfaceTintColor: Colors.transparent,
       ),
 
       // Button Themes - Utilisent colorScheme automatiquement
@@ -304,7 +311,7 @@ class AppTheme {
       // Navigation Bar Theme (Material 3)
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: colorScheme.surface,
-        indicatorColor: AppColors.primary.withValues(alpha: 0.12),
+        indicatorColor: AppColors.primarySoft,
         iconTheme: WidgetStateProperty.resolveWith((states) {
           if (states.contains(WidgetState.selected)) {
             return IconThemeData(color: AppColors.primary, size: 24);
@@ -315,18 +322,18 @@ class AppTheme {
           if (states.contains(WidgetState.selected)) {
             return TextStyle(
               color: AppColors.primary,
-              fontSize: 12,
-              fontWeight: FontWeight.w600,
+              fontSize: 13,
+              fontWeight: FontWeight.w700,
             );
           }
           return TextStyle(
-            color: colorScheme.onSurfaceVariant,
-            fontSize: 12,
-            fontWeight: FontWeight.w400,
+            color: AppColors.textSecondary,
+            fontSize: 13,
+            fontWeight: FontWeight.w500,
           );
         }),
-        elevation: 8,
-        shadowColor: Colors.black26,
+        elevation: 0,
+        shadowColor: Colors.transparent,
         surfaceTintColor: Colors.transparent,
         labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
       ),

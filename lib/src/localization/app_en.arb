@@ -605,7 +605,7 @@
   "noFileSelected": "No file selected",
   "choose": "Choose",
   "unableToSelectTheFile": "Unable to select the file",
-  "reportsPenalties": "Reports & Penalties",
+  "reportsPenalties": "Reports and penalties",
   "penalties": "Penalties",
   "noReports": "No reports",
   "thereIsNoMeetingReportYetOnly": "There is no meeting report yet.\nOnly committee members can create reports.",
@@ -808,7 +808,7 @@
   "missingPaymentReminder": "Missing payment reminder",
   "enableTheEndOfMonthReminder": "Enable the end-of-month reminder",
   "onTheLastDayOfTheMonth": "On the last day of the month at 18:00, members who are late will get a reminder.",
-  "ruleTheBeneficiaryOfTheMonthIs": "Rule: the beneficiary of the month is excluded. A member is up to date if they have at least one approved payment for the period.",
+  "ruleTheBeneficiaryOfTheMonthIs": "Rule: the beneficiary of the month gets no reminder, because their contribution comes back to them with the pot. Other members are up to date once they have an approved payment for the period.",
   "rateRanges": "Rate ranges",
   "noRateRangeSet": "No rate range set",
   "rate": "Rate: {rate}%",
@@ -1073,5 +1073,161 @@
   },
   "language": "Language",
   "usernameExample": "firstname.lastname",
-  "searchByName": "Name"
+  "searchByName": "Name",
+  "home": "Home",
+  "cashBalance": "Cash balance",
+  "detail": "Details",
+  "myContributionOfMonth": "My {period} contribution",
+  "@myContributionOfMonth": {
+    "placeholders": {
+      "period": {}
+    }
+  },
+  "myContributionThisWeek": "My contribution this week",
+  "myContributionToday": "My contribution today",
+  "groupInMonth": "The group in {month}",
+  "@groupInMonth": {
+    "placeholders": {
+      "month": {}
+    }
+  },
+  "groupThisWeek": "The group this week",
+  "groupToday": "The group today",
+  "contributionPaid": "Paid",
+  "contributionToApprove": "To approve",
+  "contributionToPay": "To pay",
+  "contributionLate": "Late",
+  "contributionUpToDate": "Up to date",
+  "includedInYourPayout": "Included in your payout",
+  "amountPaidOn": "{amount} paid on {date}",
+  "@amountPaidOn": {
+    "placeholders": {
+      "amount": {},
+      "date": {}
+    }
+  },
+  "amountAwaitingApproval": "{amount} awaiting approval",
+  "@amountAwaitingApproval": {
+    "placeholders": {
+      "amount": {}
+    }
+  },
+  "amountDueOn": "{amount} due on {date}",
+  "@amountDueOn": {
+    "placeholders": {
+      "amount": {},
+      "date": {}
+    }
+  },
+  "amountDue": "{amount} due",
+  "@amountDue": {
+    "placeholders": {
+      "amount": {}
+    }
+  },
+  "amountLeftOf": "{amount} left of {total}",
+  "@amountLeftOf": {
+    "placeholders": {
+      "amount": {},
+      "total": {}
+    }
+  },
+  "dueOnDate": "Due on {date}",
+  "@dueOnDate": {
+    "placeholders": {
+      "date": {}
+    }
+  },
+  "noPaymentYet": "No payment yet",
+  "fundLeftToPay": "Fund: {amount} to pay",
+  "@fundLeftToPay": {
+    "placeholders": {
+      "amount": {}
+    }
+  },
+  "declareMyPayment": "Record my payment",
+  "upToDateOutOf": "{done} of {total} up to date",
+  "@upToDateOutOf": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "waitingFor": "Waiting for: {names}",
+  "@waitingFor": {
+    "placeholders": {
+      "names": {}
+    }
+  },
+  "toApproveList": "To approve: {names}",
+  "@toApproveList": {
+    "placeholders": {
+      "names": {}
+    }
+  },
+  "youInList": "you",
+  "youAlone": "You",
+  "namesAndOthers": "{names} and {count, plural, =1{1 other} other{{count} others}}",
+  "@namesAndOthers": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "names": {}
+    }
+  },
+  "seeAll": "See all",
+  "receivesThePotOn": "Receives the pot on {date}",
+  "@receivesThePotOn": {
+    "placeholders": {
+      "date": {}
+    }
+  },
+  "youReceiveThePotOn": "You receive the pot on {date}",
+  "@youReceiveThePotOn": {
+    "placeholders": {
+      "date": {}
+    }
+  },
+  "shareThePotOn": "Share the pot on {date}",
+  "@shareThePotOn": {
+    "placeholders": {
+      "date": {}
+    }
+  },
+  "nextOn": "Next, on {date}",
+  "@nextOn": {
+    "placeholders": {
+      "date": {}
+    }
+  },
+  "unableToLoadContributions": "Unable to load the contributions. Check your connection.",
+  "unableToLoadShares": "Unable to load the shares. Check your connection.",
+  "addPayment": "Payment",
+  "paymentsPlural": "Payments",
+  "repaymentsPlural": "Repayments",
+  "othersPlural": "Other",
+  "paymentsToApprove": "{count, plural, =1{1 payment to approve} other{{count} payments to approve}}",
+  "@paymentsToApprove": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "review": "Review",
+  "search": "Search",
+  "unreadNotifications": "Notifications, {count} unread",
+  "@unreadNotifications": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "yearTab": "Year"
 }

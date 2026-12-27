@@ -10,6 +10,7 @@ import 'package:tontine_v2/src/providers/models/deposit.dart';
 import 'package:tontine_v2/src/providers/models/enum/currency.dart';
 import 'package:tontine_v2/src/providers/models/enum/deposit_type.dart';
 import 'package:tontine_v2/src/providers/models/enum/role.dart';
+import 'package:tontine_v2/src/providers/models/enum/status_deposit.dart';
 import 'package:tontine_v2/src/providers/models/tontine.dart';
 import 'package:tontine_v2/src/providers/notification_provider.dart';
 import 'package:tontine_v2/src/providers/tontine_provider.dart';
@@ -17,6 +18,7 @@ import 'package:tontine_v2/src/screen/casflow/cashflow_view.dart';
 import 'package:tontine_v2/src/screen/services/tontine_service.dart';
 import 'package:tontine_v2/src/utils/currency_utils.dart';
 import 'package:tontine_v2/src/utils/deposit_grouping.dart';
+import 'package:tontine_v2/src/utils/deposit_kind.dart';
 
 import 'helpers/fixtures.dart';
 
@@ -112,16 +114,23 @@ void main() {
       expect(provider.loadingDeposits, isFalse);
     });
 
-    test('le type est envoyé à l\'API, aussi pour la suite', () async {
-      service.answer = (call) => _page(_deposits(call.page * 100, 20),
-          page: call.page, total: 40, hasMore: call.page == 1);
-      await provider.setDepositsType(1, DepositType.FOND);
+    test('si le total change entre deux pages, la liste est relue', () async {
+      service.answer = (call) => call.page == 1
+          ? _page(_deposits(1, 20), total: 39, hasMore: true)
+          : _page(_deposits(22, 18), page: 2, total: 38);
+      await provider.loadDeposits(1);
       await provider.loadMoreDeposits(1);
+      expect(service.calls.map((c) => c.page), [1, 2, 1]);
+    });
 
-      expect(service.calls.map((c) => c.type),
-          [DepositType.FOND, DepositType.FOND]);
-      expect(provider.deposits, hasLength(40));
-      expect(provider.totalDeposits, 40);
+    test('la suite en échec garde la liste et le signale', () async {
+      service.answer = (call) => call.page == 1
+          ? _page(_deposits(1, 20), total: 39, hasMore: true)
+          : throw Exception('500');
+      await provider.loadDeposits(1);
+      await provider.loadMoreDeposits(1);
+      expect(provider.deposits, hasLength(20));
+      expect(provider.moreDepositsError, isTrue);
     });
 
     test('une ligne déjà reçue n\'apparaît pas deux fois', () async {
@@ -160,9 +169,18 @@ void main() {
       expect(provider.deposits, hasLength(1));
     });
 
-    test('le graphique ne demande que les versements validés', () async {
+    test('le graphique ne garde que les versements validés de l\'année',
+        () async {
+      service.answer = (_) => _page([
+            makeDeposit(id: 1, creationDate: DateTime.utc(2026, 5)),
+            makeDeposit(
+                id: 2,
+                creationDate: DateTime.utc(2026, 4),
+                status: StatusDeposit.PENDING),
+            makeDeposit(id: 3, creationDate: DateTime.utc(2025, 12, 31)),
+          ]);
       await provider.loadDepositsForYear(1, 2026);
-      expect(service.calls.single.status, 'VALIDATED');
+      expect(provider.chartDeposits.map((d) => d.id), [1]);
     });
 
     test('tous les versements en attente sont chargés', () async {
@@ -190,13 +208,40 @@ void main() {
     expect(shown(100), isNot(contains(',')));
   });
 
-  test('un titre par mois', () {
-    final rows = withMonthHeaders([
-      ..._deposits(1, 2, date: DateTime(2026, 12, 5)),
-      ..._deposits(3, 1, date: DateTime(2026, 11, 5)),
-    ]);
-    expect(rows.whereType<String>(), ['Décembre 2026', 'Novembre 2026']);
-    expect(rows, hasLength(5));
+  group('par mois', () {
+    final december = _deposits(1, 2, date: DateTime(2026, 12, 5));
+    final november = _deposits(3, 1, date: DateTime(2026, 11, 5));
+
+    test('le total ignore ce qui n\'est pas validé', () {
+      final months = groupByMonth([
+        ...december,
+        makeDeposit(
+            id: 9,
+            creationDate: DateTime(2026, 12, 1),
+            status: StatusDeposit.PENDING),
+        ...november,
+      ], complete: true);
+      expect(months.map((m) => monthLabel(m.month)),
+          ['Décembre 2026', 'Novembre 2026']);
+      expect(months.map((m) => m.total), [200, 100]);
+    });
+
+    test('pas de total tant que le mois peut être incomplet', () {
+      final months = groupByMonth([...december, ...november], complete: false);
+      expect(months.map((m) => m.total), [200, null]);
+    });
+
+    test('le tri par motif garde des totaux exacts', () {
+      final fine = makeDeposit(
+          id: 8,
+          amount: 5,
+          reasons: 'SANCTION',
+          creationDate: DateTime(2026, 12, 4));
+      final months = groupByMonth([...december, fine, ...november],
+          complete: false,
+          keep: (d) => depositKindOf(d) == DepositKind.penalty);
+      expect(months.single.total, 5);
+    });
   });
 
   group('écran', () {
@@ -254,30 +299,46 @@ void main() {
       expect(find.textContaining('Membre1'), findsOneWidget);
     });
 
-    testWidgets('tous les versements en attente sont accessibles',
+    testWidgets('« Vérifier » ouvre tous les versements en attente',
         (tester) async {
-      service.answer = (call) => _page(
-          call.status == 'PENDING' ? _deposits(1, 5) : const []);
+      service.answer = (call) =>
+          _page(call.status == 'PENDING' ? _deposits(1, 5) : const []);
       await open(tester);
-      expect(find.byTooltip('Valider'), findsNWidgets(3));
+      expect(find.text('5 versements à valider'), findsOneWidget);
 
-      await tester.tap(find.text('Voir les 2 autres en attente'));
+      await tester.tap(find.text('Vérifier'));
       await tester.pumpAndSettle();
-      expect(find.byTooltip('Valider'), findsNWidgets(5));
+      expect(find.text('Valider'), findsNWidgets(5));
+      expect(find.text('Rejeter'), findsNWidgets(5));
     });
 
-    testWidgets('les versements passent avant les parts par membre',
-        (tester) async {
+    testWidgets('le tri charge la suite jusqu\'à trouver', (tester) async {
+      service.answer = (call) => call.status == 'PENDING'
+          ? _page(const [])
+          : call.page == 1
+              ? _page(_deposits(1, 100, date: DateTime(2026, 12, 5)),
+                  total: 101, hasMore: true)
+              : _page([
+                  makeDeposit(
+                      id: 500,
+                      reasons: 'SANCTION',
+                      author: makeMember(firstname: 'Tardif')),
+                ], page: 2, total: 101);
+      await open(tester);
+      await tester.tap(find.text('Sanctions'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Tardif'), findsOneWidget);
+      expect(find.textContaining('Membre1 '), findsNothing);
+    });
+
+    testWidgets('les parts ont leur onglet', (tester) async {
       service.answer = (call) =>
           _page(call.status == 'PENDING' ? const [] : _deposits(1, 3));
       await open(tester, size: const Size(320, 640));
-
-      expect(find.text('Parts par membre'), findsNothing);
-      expect(find.text('Mouvements (3)').hitTestable(), findsOneWidget);
-
-      await tester.tap(find.text('Voir les parts par membre'));
-      await tester.pumpAndSettle();
-      expect(find.text('Parts par membre'), findsOneWidget);
+      expect(find.textContaining('Membre1').hitTestable(), findsOneWidget);
+      await tester.tap(find.text('Parts par membre'));
+      await tester.pump();
+      expect(find.textContaining('Membre1'), findsNothing);
     });
   });
 }

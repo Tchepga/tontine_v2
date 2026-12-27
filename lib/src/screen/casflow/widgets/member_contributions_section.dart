@@ -1,213 +1,124 @@
-import '../../../localization/l10n.dart';
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
+import '../../../localization/l10n.dart';
 import '../../../providers/models/enum/currency.dart';
 import '../../../providers/models/member_contribution.dart';
 import '../../../providers/tontine_provider.dart';
 import '../../../theme/app_theme.dart';
 import '../../../utils/currency_utils.dart';
-import '../../../utils/responsive_helper.dart';
-import '../../../widgets/modern_card.dart';
-import '../../../widgets/status_badge.dart';
+import '../../../widgets/app_card.dart';
 
-/// Récapitulatif des cotisations et parts du pot par membre (président / trésorier).
+/// Part de la caisse par membre, réservée au bureau.
 class MemberContributionsSection extends StatelessWidget {
   final Currency currency;
+  final VoidCallback onRetry;
 
   const MemberContributionsSection({
     super.key,
     required this.currency,
+    required this.onRetry,
   });
+
+  String _money(double amount) =>
+      CurrencyUtils.formatAmountForCard(amount, currency);
 
   @override
   Widget build(BuildContext context) {
-    final contributions = context.watch<TontineProvider>().contributions;
-    final sorted = List<MemberContribution>.from(contributions)
-      ..sort((a, b) => b.totalApproved.compareTo(a.totalApproved));
+    final provider = context.watch<TontineProvider>();
+    if (provider.contributionsError) {
+      return RetryCard(message: l10n.unableToLoadShares, onRetry: onRetry);
+    }
+    if (!provider.contributionsLoaded) {
+      return const Padding(
+        padding: EdgeInsets.all(24),
+        child: Center(child: CircularProgressIndicator()),
+      );
+    }
+    final members = [...provider.contributions]
+      ..sort((a, b) => b.shareAmount.compareTo(a.shareAmount));
+    if (members.isEmpty) {
+      return AppCard(
+        child: Text(l10n.noContributionRecorded, textAlign: TextAlign.center),
+      );
+    }
+    final highest = members.first.shareAmount;
 
-    return ModernCard(
-      type: ModernCardType.info,
-      icon: Icons.people_outline,
-      title: l10n.sharesByMember,
-      padding: ResponsiveHelper.getAdaptivePadding(context, all: 16.0),
-      child: sorted.isEmpty
-          ? _buildEmptyState(context)
-          : Column(
-              children: [
-                for (var i = 0; i < sorted.length; i++) ...[
-                  if (i > 0)
-                    SizedBox(
-                      height: ResponsiveHelper.getAdaptiveSpacing(
-                        context,
-                        base: 8.0,
-                      ),
-                    ),
-                  _buildMemberRow(context, sorted[i]),
-                ],
-              ],
-            ),
-    );
-  }
-
-  Widget _buildEmptyState(BuildContext context) {
-    return Padding(
-      padding: ResponsiveHelper.getAdaptivePadding(
-        context,
-        vertical: 12.0,
-      ),
-      child: Text(
-        l10n.noContributionRecorded,
-        style: TextStyle(
-          color: AppColors.textSecondary,
-          fontSize: ResponsiveHelper.getAdaptiveValue(
-            context,
-            small: 13.0,
-            medium: 14.0,
-            large: 14.0,
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildMemberRow(BuildContext context, MemberContribution member) {
-    final itemPadding = ResponsiveHelper.getAdaptivePadding(context, all: 12.0);
-    final labelSize = ResponsiveHelper.getAdaptiveValue(
-      context,
-      small: 11.0,
-      medium: 12.0,
-      large: 12.0,
-    );
-    final valueSize = ResponsiveHelper.getAdaptiveValue(
-      context,
-      small: 13.0,
-      medium: 14.0,
-      large: 14.0,
-    );
-
-    return Container(
-      padding: itemPadding,
-      decoration: BoxDecoration(
-        color: Colors.white.withAlpha(180),
-        borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: Colors.grey.shade200),
-      ),
+    return AppCard(
+      padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            children: [
-              CircleAvatar(
-                radius: 18,
-                backgroundColor: AppColors.secondary.withAlpha(30),
-                child: Icon(
-                  Icons.person,
-                  size: 18,
-                  color: AppColors.secondary,
-                ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Text(
-                  member.displayName,
-                  style: TextStyle(
-                    fontWeight: FontWeight.w600,
-                    color: AppColors.textPrimary,
-                    fontSize: valueSize,
-                  ),
-                ),
-              ),
-              if (member.totalPending > 0)
-                PendingBadge(
-                  text:
-                      l10n.pending2(CurrencyUtils.formatAmountForCard(member.totalPending, currency)),
-                ),
-            ],
-          ),
-          SizedBox(
-            height: ResponsiveHelper.getAdaptiveSpacing(context, base: 10.0),
-          ),
-          Row(
-            children: [
-              Expanded(
-                child: _buildMetric(
-                  label: l10n.contributed,
-                  value: CurrencyUtils.formatAmountForCard(
-                    member.totalApproved,
-                    currency,
-                  ),
-                  labelSize: labelSize,
-                  valueSize: valueSize,
-                ),
-              ),
-              Expanded(
-                child: _buildMetric(
-                  label: l10n.shareOfThePot,
-                  value: CurrencyUtils.formatAmountForCard(
-                    member.shareAmount,
-                    currency,
-                  ),
-                  labelSize: labelSize,
-                  valueSize: valueSize,
-                  valueColor: AppColors.primary,
-                ),
-              ),
-              Expanded(
-                child: _buildMetric(
-                  label: l10n.share,
-                  value: _formatSharePercent(member.sharePercent),
-                  labelSize: labelSize,
-                  valueSize: valueSize,
-                  align: TextAlign.end,
-                ),
-              ),
-            ],
-          ),
+          for (final (i, member) in members.indexed) ...[
+            if (i > 0) const Divider(height: 1, color: AppColors.border),
+            _row(member, highest),
+          ],
         ],
       ),
     );
   }
 
-  Widget _buildMetric({
-    required String label,
-    required String value,
-    required double labelSize,
-    required double valueSize,
-    Color? valueColor,
-    TextAlign align = TextAlign.start,
-  }) {
-    return Column(
-      crossAxisAlignment: align == TextAlign.end
-          ? CrossAxisAlignment.end
-          : CrossAxisAlignment.start,
-      children: [
-        Text(
-          label,
-          textAlign: align,
-          style: TextStyle(
-            fontSize: labelSize,
-            color: AppColors.textSecondary,
-          ),
-        ),
-        const SizedBox(height: 2),
-        Text(
-          value,
-          textAlign: align,
-          style: TextStyle(
-            fontSize: valueSize,
-            fontWeight: FontWeight.w600,
-            color: valueColor ?? AppColors.textPrimary,
-          ),
-        ),
-      ],
-    );
-  }
+  Widget _row(MemberContribution member, double highest) {
+    final percent =
+        NumberFormat('0.#', numberLocale).format(member.sharePercent);
+    const small = TextStyle(fontSize: 14, color: AppColors.textSecondary);
 
-  String _formatSharePercent(double percent) {
-    if (percent % 1 == 0) {
-      return '${percent.toInt()} %';
-    }
-    return '${percent.toStringAsFixed(1)} %';
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: 12,
+            children: [
+              Text(
+                member.displayName,
+                style:
+                    const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+              ),
+              Text.rich(
+                TextSpan(
+                  children: [
+                    TextSpan(
+                        text: numberLocale == 'en_GB'
+                            ? '$percent%   '
+                            : '$percent %   ',
+                        style: small),
+                    TextSpan(
+                      text: _money(member.shareAmount),
+                      style: const TextStyle(
+                          fontSize: 16, fontWeight: FontWeight.w700),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          ExcludeSemantics(
+            child: LinearProgressIndicator(
+              value: highest <= 0
+                  ? 0
+                  : (member.shareAmount / highest).clamp(0.0, 1.0),
+              minHeight: 6,
+              borderRadius: BorderRadius.circular(3),
+              color: AppColors.primary,
+              backgroundColor: const Color(0xFFE6EAF0),
+            ),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            [
+              '${l10n.contributed} ${_money(member.totalApproved)}',
+              if (member.totalPending > 0)
+                l10n.pending2(_money(member.totalPending)),
+            ].join(', '),
+            style: small,
+          ),
+        ],
+      ),
+    );
   }
 }

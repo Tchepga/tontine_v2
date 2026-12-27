@@ -6,6 +6,7 @@ import '../providers/models/home_summary.dart';
 import '../providers/models/member.dart';
 import '../providers/models/tontine.dart';
 import '../screen/services/tontine_service.dart';
+import 'deposit_kind.dart';
 import 'role_permissions.dart';
 
 /// Nombre de périodes passées qui servent à déduire le montant d'une part.
@@ -30,21 +31,6 @@ DateTime periodStart(DateTime date, LoopPeriod period, {int offset = 0}) {
     case LoopPeriod.MONTHLY:
       return DateTime(date.year, date.month + offset);
   }
-}
-
-enum _Kind { contribution, fund, other }
-
-/// Seuls les versements du mois comptent : un remboursement, une sanction ou un
-/// solde reporté n'est pas une cotisation.
-_Kind _kindOf(Deposit deposit) {
-  final reason = (deposit.reasons ?? '').trim().toLowerCase();
-  if (reason.startsWith('fond')) return _Kind.fund;
-  if (reason.isEmpty ||
-      reason == 'versement' ||
-      reason.startsWith('cotisation')) {
-    return _Kind.contribution;
-  }
-  return _Kind.other;
 }
 
 /// Date la plus ancienne dont [buildHomeSummary] a besoin.
@@ -86,6 +72,16 @@ Future<List<Deposit>> loadDepositsSince(
   throw StateError('Liste des versements incomplète');
 }
 
+/// L'événement en cours, sinon le plus proche à venir.
+Event? nextUpcomingEvent(List<Event> events, DateTime now) {
+  final limit = _asWritten(now);
+  final upcoming = events
+      .where((e) => !_asWritten(e.endDate ?? e.startDate).isBefore(limit))
+      .toList()
+    ..sort((a, b) => a.startDate.compareTo(b.startDate));
+  return upcoming.firstOrNull;
+}
+
 /// Calcule les données de l'accueil. [deposits] doit être complet depuis
 /// [homeHistoryStart], voir [loadDepositsSince].
 HomeSummary buildHomeSummary({
@@ -106,13 +102,13 @@ HomeSummary buildHomeSummary({
       orders.isEmpty ? 1 : orders.where((p) => p.memberId == id).length;
   final totalParts = orders.isEmpty ? tontine.members.length : orders.length;
 
-  double sum(int? id, _Kind kind, DateTime from, DateTime to,
+  double sum(int? id, DepositKind kind, DateTime from, DateTime to,
           StatusDeposit status) =>
       deposits.where((d) {
         final date = _asWritten(d.creationDate);
         return d.author?.id == id &&
             d.status == status &&
-            _kindOf(d) == kind &&
+            depositKindOf(d) == kind &&
             !date.isBefore(from) &&
             date.isBefore(to);
       }).fold(0.0, (total, d) => total + d.amount);
@@ -120,7 +116,7 @@ HomeSummary buildHomeSummary({
   /// L'API ne connaît pas le montant d'une part. On prend le montant validé par
   /// part le plus fréquent des périodes passées, sinon de la période en cours.
   /// Il faut deux paiements identiques et aucune égalité.
-  double? amountPerPart(_Kind kind) {
+  double? amountPerPart(DepositKind kind) {
     double? mostFrequent(Iterable<int> offsets) {
       final counts = <int, int>{};
       for (final offset in offsets) {
@@ -147,8 +143,8 @@ HomeSummary buildHomeSummary({
         mostFrequent([0]);
   }
 
-  final contributionPerPart = amountPerPart(_Kind.contribution);
-  final fundPerPart = amountPerPart(_Kind.fund);
+  final contributionPerPart = amountPerPart(DepositKind.contribution);
+  final fundPerPart = amountPerPart(DepositKind.fund);
 
   Payout? payoutBetween(DateTime from, DateTime to) {
     final served = orders.where((p) {
@@ -182,17 +178,18 @@ HomeSummary buildHomeSummary({
 
   // Avec plusieurs passages dans la période, la première date fait foi.
   final dueDate = current?.date;
+  final beneficiaries = {...?current?.parts.map((p) => p.memberId)};
   final overdue = dueDate != null && _day(now).isAfter(dueDate);
 
   MemberPeriodStatus statusOf(Member member) {
     final parts = partsOf(member.id);
-    PeriodAmount amount(_Kind kind, double? perPart) => PeriodAmount(
+    PeriodAmount amount(DepositKind kind, double? perPart) => PeriodAmount(
           expected: perPart == null ? null : perPart * parts,
           validated:
               sum(member.id, kind, start, end, StatusDeposit.VALIDATED),
           pending: sum(member.id, kind, start, end, StatusDeposit.PENDING),
         );
-    final contribution = amount(_Kind.contribution, contributionPerPart);
+    final contribution = amount(DepositKind.contribution, contributionPerPart);
     final expected = contribution.expected;
 
     final ContributionStatus status;
@@ -206,6 +203,8 @@ HomeSummary buildHomeSummary({
         ? contribution.pending > 0
         : contribution.missing == 0) {
       status = ContributionStatus.toValidate;
+    } else if (beneficiaries.contains(member.id)) {
+      status = ContributionStatus.included;
     } else {
       status = overdue ? ContributionStatus.late : ContributionStatus.toPay;
     }
@@ -214,7 +213,7 @@ HomeSummary buildHomeSummary({
         .where((d) =>
             d.author?.id == member.id &&
             d.status != StatusDeposit.REJECTED &&
-            _kindOf(d) == _Kind.contribution)
+            depositKindOf(d) == DepositKind.contribution)
         .map((d) => _asWritten(d.creationDate))
         .where((d) => !d.isBefore(start) && d.isBefore(end))
         .toList()
@@ -225,7 +224,7 @@ HomeSummary buildHomeSummary({
       parts: parts,
       status: status,
       contribution: contribution,
-      fund: amount(_Kind.fund, fundPerPart),
+      fund: amount(DepositKind.fund, fundPerPart),
       paidOn: dates.isEmpty ? null : dates.last,
     );
   }
@@ -243,20 +242,14 @@ HomeSummary buildHomeSummary({
     final showNames =
         canManageTreasury(rolesForMemberInTontine(tontine, memberId));
     group = GroupStatus(
-      paid: having({ContributionStatus.paid}).length,
+      paid: having({ContributionStatus.paid, ContributionStatus.included})
+          .length,
       toValidate: toValidate.length,
       unpaid: unpaid.length,
       toValidateMembers: showNames ? toValidate : const [],
       unpaidMembers: showNames ? unpaid : const [],
     );
   }
-
-  final nowAsWritten = _asWritten(now);
-  final upcoming = events
-      .where((e) =>
-          !_asWritten(e.endDate ?? e.startDate).isBefore(nowAsWritten))
-      .toList()
-    ..sort((a, b) => a.startDate.compareTo(b.startDate));
 
   return HomeSummary(
     periodStart: start,
@@ -266,6 +259,6 @@ HomeSummary buildHomeSummary({
     group: group,
     current: current,
     next: next,
-    nextEvent: upcoming.firstOrNull,
+    nextEvent: nextUpcomingEvent(events, now),
   );
 }

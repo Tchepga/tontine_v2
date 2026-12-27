@@ -12,6 +12,7 @@ import 'package:tontine_v2/src/providers/models/enum/system_type.dart';
 import 'package:tontine_v2/src/providers/models/cashflow.dart';
 import 'package:tontine_v2/src/providers/models/sanction.dart';
 import 'package:tontine_v2/src/providers/models/tontine.dart';
+import 'package:tontine_v2/src/providers/notification_provider.dart';
 import 'package:tontine_v2/src/providers/tontine_provider.dart';
 import 'package:tontine_v2/src/screen/features_explanation_view.dart';
 import 'package:tontine_v2/src/screen/services/dto/tontine_dto.dart';
@@ -107,6 +108,7 @@ void main() {
       providers: [
         ChangeNotifierProvider<TontineProvider>.value(value: tontines),
         ChangeNotifierProvider<AuthProvider>(create: (_) => _FakeAuthProvider()),
+        ChangeNotifierProvider(create: (_) => NotificationProvider()),
       ],
       child: const MaterialApp(home: SelectTontineView()),
     ));
@@ -150,6 +152,7 @@ void main() {
       providers: [
         ChangeNotifierProvider<TontineProvider>.value(value: tontines),
         ChangeNotifierProvider<AuthProvider>(create: (_) => _FakeAuthProvider()),
+        ChangeNotifierProvider(create: (_) => NotificationProvider()),
       ],
       child: const MaterialApp(home: SettingTontineView()),
     ));

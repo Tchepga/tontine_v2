@@ -13,6 +13,7 @@ import '../../providers/models/enum/system_type.dart';
 import '../../providers/models/member.dart';
 import '../../providers/models/tontine.dart';
 import '../../widgets/menu_widget.dart';
+import '../../widgets/app_header.dart';
 import '../../widgets/role_badge.dart';
 import '../../widgets/responsive_padding.dart';
 import '../../utils/responsive_helper.dart';
@@ -190,12 +191,8 @@ class _MemberViewState extends State<MemberView>
 
         return Scaffold(
           backgroundColor: AppColors.background,
-          drawer: const AppDrawer(),
-          appBar: AppBar(
-            title: Text(l10n.members, style: TextStyle(color: Colors.white)),
-            backgroundColor: AppColors.primary,
-            elevation: 0,
-            iconTheme: const IconThemeData(color: Colors.white),
+          appBar: AppHeader(
+            title: l10n.members,
             actions: [
               if (isPresident && tontineProvider.canWriteToCurrentTontine)
                 IconButton(
@@ -318,19 +315,9 @@ class _MemberViewState extends State<MemberView>
 
     return Card(
       margin: cardMargin,
-      elevation: 3,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       child: Container(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(16),
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [
-              Colors.white,
-              Colors.grey.shade50,
-            ],
-          ),
         ),
         child: Padding(
           padding: cardPadding,
@@ -454,19 +441,9 @@ class _MemberViewState extends State<MemberView>
 
     return Card(
       margin: cardMargin,
-      elevation: 3,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       child: Container(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(16),
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [
-              Colors.white,
-              Colors.grey.shade50,
-            ],
-          ),
         ),
         child: Padding(
           padding: cardPadding,
@@ -568,19 +545,9 @@ class _MemberViewState extends State<MemberView>
 
     return Card(
       margin: EdgeInsets.only(bottom: cardMargin),
-      elevation: 3,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       child: Container(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(16),
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [
-              Colors.white,
-              Colors.grey.shade50,
-            ],
-          ),
         ),
         child: Padding(
           padding: cardPadding,

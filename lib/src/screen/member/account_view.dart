@@ -1,18 +1,13 @@
 import '../../localization/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:tontine_v2/src/providers/event_provider.dart';
-import 'package:tontine_v2/src/providers/loan_provider.dart';
 import 'package:tontine_v2/src/providers/models/enum/role.dart';
 import 'package:tontine_v2/src/providers/models/enum/tontine_status.dart';
 import 'package:tontine_v2/src/providers/models/member.dart';
-import 'package:tontine_v2/src/providers/models/tontine.dart';
 import 'package:tontine_v2/src/providers/auth_provider.dart';
-import 'package:tontine_v2/src/providers/notification_provider.dart';
 import 'package:tontine_v2/src/providers/tontine_provider.dart';
 import 'package:tontine_v2/src/widgets/menu_widget.dart';
 import 'package:tontine_v2/src/widgets/status_badge.dart';
-import '../tontine/select_tontine_view.dart';
 import '../../widgets/responsive_padding.dart';
 import '../../utils/responsive_helper.dart';
 import '../../theme/app_theme.dart';
@@ -20,7 +15,10 @@ import '../services/dto/member_dto.dart';
 import '../services/dto/password_dto.dart';
 import '../services/member_service.dart';
 import '../../utils/dialog_utils.dart';
+import '../../widgets/app_header.dart';
+import '../../widgets/change_tontine.dart';
 import '../../widgets/logout_dialog.dart';
+import '../tontine/setting_tontine_view.dart';
 import 'language_section.dart';
 import 'privacy_section.dart';
 
@@ -85,12 +83,7 @@ class _AccountViewState extends State<AccountView> {
 
         return Scaffold(
           backgroundColor: AppColors.background,
-          appBar: AppBar(
-            title: Text(l10n.myAccount),
-            backgroundColor: AppColors.primary,
-            elevation: 0,
-            iconTheme: const IconThemeData(color: Colors.white),
-          ),
+          appBar: AppHeader(title: l10n.account),
           body: SingleChildScrollView(
             padding: ResponsiveHelper.getAdaptivePadding(context, all: 16.0),
             child: Column(
@@ -133,16 +126,9 @@ class _AccountViewState extends State<AccountView> {
     );
 
     return Card(
-      elevation: 3,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       child: Container(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(16),
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [Colors.white, Colors.grey.shade50],
-          ),
         ),
         child: Stack(
           children: [
@@ -166,14 +152,14 @@ class _AccountViewState extends State<AccountView> {
                         ),
                       ),
                       SizedBox(width: spacing),
-                      Text(
+                      Expanded(child: Text(
                         l10n.personalInformation,
                         style: TextStyle(
                           fontSize: fontSize,
                           fontWeight: FontWeight.bold,
                           color: AppColors.textPrimary,
                         ),
-                      ),
+                      )),
                     ],
                   ),
                   const SizedBox(height: 20),
@@ -332,20 +318,12 @@ class _AccountViewState extends State<AccountView> {
     return Consumer<TontineProvider>(
       builder: (context, tontineProvider, child) {
         final currentTontine = tontineProvider.currentTontine;
+        final userId = context.read<AuthProvider>().currentUser?.id;
 
         return Card(
-          elevation: 3,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
-          ),
           child: Container(
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(16),
-              gradient: LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [Colors.white, Colors.grey.shade50],
-              ),
             ),
             child: Padding(
               padding: cardPadding,
@@ -367,14 +345,14 @@ class _AccountViewState extends State<AccountView> {
                         ),
                       ),
                       SizedBox(width: spacing),
-                      Text(
+                      Expanded(child: Text(
                         l10n.activeTontine,
                         style: TextStyle(
                           fontSize: fontSize,
                           fontWeight: FontWeight.bold,
                           color: AppColors.textPrimary,
                         ),
-                      ),
+                      )),
                     ],
                   ),
                   ResponsiveSpacing(height: 16),
@@ -424,17 +402,7 @@ class _AccountViewState extends State<AccountView> {
                   SizedBox(
                     width: double.infinity,
                     child: OutlinedButton.icon(
-                      onPressed: () {
-                        if (currentTontine != null) {
-                          _showChangeTontineConfirmation(
-                            context,
-                            tontineProvider,
-                            currentTontine,
-                          );
-                        } else {
-                          _handleChangeTontine(context, tontineProvider);
-                        }
-                      },
+                      onPressed: () => changeTontine(context),
                       icon: Icon(Icons.swap_horiz, color: AppColors.primary),
                       label: Text(l10n.switchTontine),
                       style: OutlinedButton.styleFrom(
@@ -449,6 +417,24 @@ class _AccountViewState extends State<AccountView> {
                       ),
                     ),
                   ),
+                  if (currentTontine != null &&
+                      canOpenSettings(tontineProvider, userId)) ...[
+                    const SizedBox(height: 8),
+                    SizedBox(
+                      width: double.infinity,
+                      child: OutlinedButton.icon(
+                        onPressed: () => Navigator.pushNamed(
+                          context,
+                          SettingTontineView.routeName,
+                        ),
+                        icon: const Icon(Icons.settings_outlined),
+                        label: Text(l10n.tontineSettings),
+                        style: OutlinedButton.styleFrom(
+                          minimumSize: const Size.fromHeight(48),
+                        ),
+                      ),
+                    ),
+                  ],
                 ],
               ),
             ),
@@ -456,60 +442,6 @@ class _AccountViewState extends State<AccountView> {
         );
       },
     );
-  }
-
-  void _showChangeTontineConfirmation(
-    BuildContext context,
-    TontineProvider tontineProvider,
-    Tontine currentTontine,
-  ) {
-    showDialog<void>(
-      context: context,
-      builder: (BuildContext dialogContext) => AlertDialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        title: Row(
-          children: [
-            Icon(Icons.help_outline, color: AppColors.primary, size: 26),
-            const SizedBox(width: 8),
-            Expanded(child: Text(l10n.switchTontine2)),
-          ],
-        ),
-        content: Text(
-          l10n.youAreAboutToLeaveAndChoose(currentTontine.title),
-          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(dialogContext).pop(),
-            child: Text(
-              l10n.cancel,
-              style: TextStyle(color: AppColors.textSecondary),
-            ),
-          ),
-          FilledButton(
-            onPressed: () {
-              Navigator.of(dialogContext).pop();
-              _handleChangeTontine(context, tontineProvider);
-            },
-            child: Text(l10n.confirm),
-          ),
-        ],
-      ),
-    );
-  }
-
-  void _handleChangeTontine(
-    BuildContext context,
-    TontineProvider tontineProvider,
-  ) {
-    tontineProvider.clearCurrentTontineSelection(
-      eventProvider: context.read<EventProvider>(),
-      loanProvider: context.read<LoanProvider>(),
-      notificationProvider: context.read<NotificationProvider>(),
-    );
-    Navigator.of(
-      context,
-    ).pushNamedAndRemoveUntil(SelectTontineView.routeName, (route) => false);
   }
 
   Widget _buildPasswordSection(BuildContext context) {
@@ -530,16 +462,9 @@ class _AccountViewState extends State<AccountView> {
     );
 
     return Card(
-      elevation: 3,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       child: Container(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(16),
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [Colors.white, Colors.grey.shade50],
-          ),
         ),
         child: Padding(
           padding: cardPadding,
@@ -561,14 +486,14 @@ class _AccountViewState extends State<AccountView> {
                     ),
                   ),
                   SizedBox(width: spacing),
-                  Text(
+                  Expanded(child: Text(
                     l10n.security,
                     style: TextStyle(
                       fontSize: fontSize,
                       fontWeight: FontWeight.bold,
                       color: AppColors.textPrimary,
                     ),
-                  ),
+                  )),
                 ],
               ),
               ResponsiveSpacing(height: 16),
@@ -630,16 +555,9 @@ class _AccountViewState extends State<AccountView> {
     );
 
     return Card(
-      elevation: 3,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       child: Container(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(16),
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [Colors.white, Colors.grey.shade50],
-          ),
         ),
         child: Padding(
           padding: cardPadding,
@@ -661,14 +579,14 @@ class _AccountViewState extends State<AccountView> {
                     ),
                   ),
                   SizedBox(width: spacing),
-                  Text(
+                  Expanded(child: Text(
                     l10n.signOut,
                     style: TextStyle(
                       fontSize: fontSize,
                       fontWeight: FontWeight.bold,
                       color: AppColors.textPrimary,
                     ),
-                  ),
+                  )),
                 ],
               ),
               ResponsiveSpacing(height: 16),

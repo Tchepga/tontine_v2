@@ -1393,7 +1393,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get unableToSelectTheFile => 'Unable to select the file';
 
   @override
-  String get reportsPenalties => 'Reports & Penalties';
+  String get reportsPenalties => 'Reports and penalties';
 
   @override
   String get penalties => 'Penalties';
@@ -1795,7 +1795,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ruleTheBeneficiaryOfTheMonthIs =>
-      'Rule: the beneficiary of the month is excluded. A member is up to date if they have at least one approved payment for the period.';
+      'Rule: the beneficiary of the month gets no reminder, because their contribution comes back to them with the pot. Other members are up to date once they have an approved payment for the period.';
 
   @override
   String get rateRanges => 'Rate ranges';
@@ -2264,4 +2264,194 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get searchByName => 'Name';
+
+  @override
+  String get home => 'Home';
+
+  @override
+  String get cashBalance => 'Cash balance';
+
+  @override
+  String get detail => 'Details';
+
+  @override
+  String myContributionOfMonth(Object period) {
+    return 'My $period contribution';
+  }
+
+  @override
+  String get myContributionThisWeek => 'My contribution this week';
+
+  @override
+  String get myContributionToday => 'My contribution today';
+
+  @override
+  String groupInMonth(Object month) {
+    return 'The group in $month';
+  }
+
+  @override
+  String get groupThisWeek => 'The group this week';
+
+  @override
+  String get groupToday => 'The group today';
+
+  @override
+  String get contributionPaid => 'Paid';
+
+  @override
+  String get contributionToApprove => 'To approve';
+
+  @override
+  String get contributionToPay => 'To pay';
+
+  @override
+  String get contributionLate => 'Late';
+
+  @override
+  String get contributionUpToDate => 'Up to date';
+
+  @override
+  String get includedInYourPayout => 'Included in your payout';
+
+  @override
+  String amountPaidOn(Object amount, Object date) {
+    return '$amount paid on $date';
+  }
+
+  @override
+  String amountAwaitingApproval(Object amount) {
+    return '$amount awaiting approval';
+  }
+
+  @override
+  String amountDueOn(Object amount, Object date) {
+    return '$amount due on $date';
+  }
+
+  @override
+  String amountDue(Object amount) {
+    return '$amount due';
+  }
+
+  @override
+  String amountLeftOf(Object amount, Object total) {
+    return '$amount left of $total';
+  }
+
+  @override
+  String dueOnDate(Object date) {
+    return 'Due on $date';
+  }
+
+  @override
+  String get noPaymentYet => 'No payment yet';
+
+  @override
+  String fundLeftToPay(Object amount) {
+    return 'Fund: $amount to pay';
+  }
+
+  @override
+  String get declareMyPayment => 'Record my payment';
+
+  @override
+  String upToDateOutOf(int done, int total) {
+    return '$done of $total up to date';
+  }
+
+  @override
+  String waitingFor(Object names) {
+    return 'Waiting for: $names';
+  }
+
+  @override
+  String toApproveList(Object names) {
+    return 'To approve: $names';
+  }
+
+  @override
+  String get youInList => 'you';
+
+  @override
+  String get youAlone => 'You';
+
+  @override
+  String namesAndOthers(int count, Object names) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count others',
+      one: '1 other',
+    );
+    return '$names and $_temp0';
+  }
+
+  @override
+  String get seeAll => 'See all';
+
+  @override
+  String receivesThePotOn(Object date) {
+    return 'Receives the pot on $date';
+  }
+
+  @override
+  String youReceiveThePotOn(Object date) {
+    return 'You receive the pot on $date';
+  }
+
+  @override
+  String shareThePotOn(Object date) {
+    return 'Share the pot on $date';
+  }
+
+  @override
+  String nextOn(Object date) {
+    return 'Next, on $date';
+  }
+
+  @override
+  String get unableToLoadContributions =>
+      'Unable to load the contributions. Check your connection.';
+
+  @override
+  String get unableToLoadShares =>
+      'Unable to load the shares. Check your connection.';
+
+  @override
+  String get addPayment => 'Payment';
+
+  @override
+  String get paymentsPlural => 'Payments';
+
+  @override
+  String get repaymentsPlural => 'Repayments';
+
+  @override
+  String get othersPlural => 'Other';
+
+  @override
+  String paymentsToApprove(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count payments to approve',
+      one: '1 payment to approve',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get review => 'Review';
+
+  @override
+  String get search => 'Search';
+
+  @override
+  String unreadNotifications(int count) {
+    return 'Notifications, $count unread';
+  }
+
+  @override
+  String get yearTab => 'Year';
 }

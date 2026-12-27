@@ -187,7 +187,50 @@ void main() {
     });
   });
 
+  group('le bénéficiaire du mois', () {
+    // Cléa reçoit le pot de décembre.
+    HomeSummary at(List<Deposit> extra, {int me = 3}) =>
+        _summary([..._november(), ...extra],
+            me: me, now: DateTime(2026, 12, 20));
+
+    test('sans versement, sa cotisation est comprise dans son pot', () {
+      final summary = at(const []);
+      expect(summary.mine!.status, ContributionStatus.included);
+      expect(summary.current!.pot, 400);
+      final group = at(const [], me: 1).group!;
+      expect([group.paid, group.unpaid], [1, 2]);
+      expect(group.unpaidMembers.map((m) => m.member.firstname),
+          isNot(contains('Cléa')));
+    });
+
+    test('avec un versement, elle est payée comme les autres', () {
+      expect(at([_pay(3, 100, DateTime.utc(2026, 12, 2))]).mine!.status,
+          ContributionStatus.paid);
+    });
+
+    test('un versement en attente reste à valider', () {
+      expect(
+          at([
+            _pay(3, 100, DateTime.utc(2026, 12, 2),
+                status: StatusDeposit.PENDING)
+          ]).mine!.status,
+          ContributionStatus.toValidate);
+    });
+
+    test('le fond reste dû', () {
+      expect(at(const []).mine!.fund.missing, 10);
+    });
+  });
+
   group('groupe', () {
+    // Awa reçoit le pot : personne n'est à jour sans avoir versé.
+    final parts = [
+      makePartOrder(
+          id: 1, order: 1, member: _awa, period: DateTime.utc(2026, 12, 5)),
+      ..._monthlyParts.skip(1).where((p) => p.order != 3),
+      makePartOrder(
+          id: 3, order: 3, member: _clea, period: DateTime.utc(2027, 2, 5)),
+    ];
     final deposits = [
       ..._november(),
       _pay(1, 200, DateTime.utc(2026, 12, 2)),
@@ -195,7 +238,7 @@ void main() {
     ];
 
     test('le bureau voit les noms', () {
-      final group = _summary(deposits).group!;
+      final group = _summary(deposits, parts: parts).group!;
       expect([group.paid, group.toValidate, group.unpaid, group.total],
           [1, 1, 1, 3]);
       expect(group.toValidateMembers.single.member.firstname, 'Ben');
@@ -203,7 +246,7 @@ void main() {
     });
 
     test('un simple membre voit seulement les nombres', () {
-      final group = _summary(deposits, me: 2).group!;
+      final group = _summary(deposits, me: 2, parts: parts).group!;
       expect(group.total, 3);
       expect(group.toValidateMembers, isEmpty);
       expect(group.unpaidMembers, isEmpty);

@@ -15,6 +15,7 @@ import '../../utils/dialog_utils.dart';
 import '../../utils/role_permissions.dart';
 import '../../services/error_catchable.dart';
 import '../../widgets/circular_order_card.dart';
+import '../../widgets/app_header.dart';
 import '../../widgets/tontine_closed_banner.dart';
 import '../../theme/app_theme.dart';
 import '../dashboard_view.dart';
@@ -70,19 +71,9 @@ class _SettingTontineViewState extends State<SettingTontineView> {
 
   Widget _buildReminderMissingDepositsSection() {
     return Card(
-      elevation: 3,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       child: Container(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(16),
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [
-              Colors.white,
-              Colors.grey.shade50,
-            ],
-          ),
         ),
         child: Padding(
           padding: const EdgeInsets.all(20),
@@ -278,19 +269,9 @@ class _SettingTontineViewState extends State<SettingTontineView> {
 
   Widget _buildRateMapSection() {
     return Card(
-      elevation: 3,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       child: Container(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(16),
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [
-              Colors.white,
-              Colors.grey.shade50,
-            ],
-          ),
         ),
         child: Padding(
           padding: const EdgeInsets.all(20),
@@ -497,20 +478,11 @@ class _SettingTontineViewState extends State<SettingTontineView> {
     return Column(
       children: [
         Card(
-          elevation: 3,
           shape:
               RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
           child: Container(
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(16),
-              gradient: LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [
-                  Colors.white,
-                  Colors.grey.shade50,
-                ],
-              ),
             ),
             child: Padding(
               padding: const EdgeInsets.all(20),
@@ -808,19 +780,9 @@ class _SettingTontineViewState extends State<SettingTontineView> {
   Widget _buildChangeTontineSection(
       TontineProvider tontineProvider, Tontine currentTontine) {
     return Card(
-      elevation: 3,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       child: Container(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(16),
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [
-              Colors.white,
-              Colors.grey.shade50,
-            ],
-          ),
         ),
         child: Padding(
           padding: const EdgeInsets.all(20),
@@ -951,8 +913,6 @@ class _SettingTontineViewState extends State<SettingTontineView> {
   Widget _buildCloseTontineSection(
       TontineProvider tontineProvider, Tontine currentTontine) {
     return Card(
-      elevation: 3,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       child: Container(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(16),
@@ -1123,8 +1083,6 @@ class _SettingTontineViewState extends State<SettingTontineView> {
   Widget _buildRestartTontineSection(
       TontineProvider tontineProvider, Tontine currentTontine) {
     return Card(
-      elevation: 3,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       child: Padding(
         padding: const EdgeInsets.all(20),
         child: Column(
@@ -1326,8 +1284,6 @@ class _SettingTontineViewState extends State<SettingTontineView> {
       authProvider.currentUser?.id,
     );
     return Card(
-      elevation: 3,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       child: Container(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(16),
@@ -1617,12 +1573,7 @@ class _SettingTontineViewState extends State<SettingTontineView> {
 
         return Scaffold(
           backgroundColor: AppColors.background,
-          appBar: AppBar(
-            title: Text(l10n.tontineSettings),
-            backgroundColor: AppColors.primary,
-            elevation: 0,
-            iconTheme: const IconThemeData(color: Colors.white),
-          ),
+          appBar: AppHeader(title: l10n.tontineSettings, showBack: true),
           body: Column(
             children: [
               if (isClosed) const TontineClosedBanner(),
@@ -1656,20 +1607,9 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                     const SizedBox(height: 16),
                   ],
                   Card(
-                    elevation: 3,
-                    shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(16)),
                     child: Container(
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(16),
-                        gradient: LinearGradient(
-                          begin: Alignment.topLeft,
-                          end: Alignment.bottomRight,
-                          colors: [
-                            Colors.white,
-                            Colors.grey.shade50,
-                          ],
-                        ),
                       ),
                       child: Padding(
                         padding: const EdgeInsets.all(20),
@@ -1825,20 +1765,9 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                   ),
                   const SizedBox(height: 16),
                   Card(
-                    elevation: 3,
-                    shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(16)),
                     child: Container(
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(16),
-                        gradient: LinearGradient(
-                          begin: Alignment.topLeft,
-                          end: Alignment.bottomRight,
-                          colors: [
-                            Colors.white,
-                            Colors.grey.shade50,
-                          ],
-                        ),
                       ),
                       child: Padding(
                         padding: const EdgeInsets.all(20),
@@ -2015,9 +1944,7 @@ class _SettingTontineViewState extends State<SettingTontineView> {
               ),
               child: Container(
                 decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    colors: [AppColors.primary, AppColors.primaryDark],
-                  ),
+                  color: AppColors.primary,
                   borderRadius: BorderRadius.circular(16),
                 ),
                 child: ElevatedButton(
