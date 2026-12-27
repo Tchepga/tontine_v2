@@ -114,11 +114,11 @@ class ModernCard extends StatelessWidget {
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
             colors: [
-              AppColors.info.withAlpha(20),
-              AppColors.info.withAlpha(10),
+              _tint(AppColors.info, 20),
+              _tint(AppColors.info, 10),
             ],
           ),
-          backgroundColor: AppColors.info.withAlpha(10),
+          backgroundColor: _tint(AppColors.info, 10),
           iconBackgroundColor: AppColors.info.withAlpha(20),
           iconColor: AppColors.info,
           textColor: AppColors.textPrimary,
@@ -130,11 +130,11 @@ class ModernCard extends StatelessWidget {
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
             colors: [
-              AppColors.success.withAlpha(20),
-              AppColors.success.withAlpha(10),
+              _tint(AppColors.success, 20),
+              _tint(AppColors.success, 10),
             ],
           ),
-          backgroundColor: AppColors.success.withAlpha(10),
+          backgroundColor: _tint(AppColors.success, 10),
           iconBackgroundColor: AppColors.success.withAlpha(20),
           iconColor: AppColors.success,
           textColor: AppColors.textPrimary,
@@ -146,11 +146,11 @@ class ModernCard extends StatelessWidget {
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
             colors: [
-              AppColors.warning.withAlpha(20),
-              AppColors.warning.withAlpha(10),
+              _tint(AppColors.warning, 20),
+              _tint(AppColors.warning, 10),
             ],
           ),
-          backgroundColor: AppColors.warning.withAlpha(10),
+          backgroundColor: _tint(AppColors.warning, 10),
           iconBackgroundColor: AppColors.warning.withAlpha(20),
           iconColor: AppColors.warning,
           textColor: AppColors.textPrimary,
@@ -162,11 +162,11 @@ class ModernCard extends StatelessWidget {
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
             colors: [
-              AppColors.error.withAlpha(20),
-              AppColors.error.withAlpha(10),
+              _tint(AppColors.error, 20),
+              _tint(AppColors.error, 10),
             ],
           ),
-          backgroundColor: AppColors.error.withAlpha(10),
+          backgroundColor: _tint(AppColors.error, 10),
           iconBackgroundColor: AppColors.error.withAlpha(20),
           iconColor: AppColors.error,
           textColor: AppColors.textPrimary,
@@ -178,11 +178,11 @@ class ModernCard extends StatelessWidget {
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
             colors: [
-              AppColors.primary.withAlpha(20),
-              AppColors.primary.withAlpha(10),
+              _tint(AppColors.primary, 20),
+              _tint(AppColors.primary, 10),
             ],
           ),
-          backgroundColor: AppColors.primary.withAlpha(10),
+          backgroundColor: _tint(AppColors.primary, 10),
           iconBackgroundColor: AppColors.primary.withAlpha(20),
           iconColor: AppColors.primary,
           textColor: AppColors.textPrimary,
@@ -194,11 +194,11 @@ class ModernCard extends StatelessWidget {
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
             colors: [
-              AppColors.secondary.withAlpha(20),
-              AppColors.secondary.withAlpha(10),
+              _tint(AppColors.secondary, 20),
+              _tint(AppColors.secondary, 10),
             ],
           ),
-          backgroundColor: AppColors.secondary.withAlpha(10),
+          backgroundColor: _tint(AppColors.secondary, 10),
           iconBackgroundColor: AppColors.secondary.withAlpha(20),
           iconColor: AppColors.secondary,
           textColor: AppColors.textPrimary,
@@ -207,6 +207,11 @@ class ModernCard extends StatelessWidget {
     }
   }
 }
+
+/// Teinte opaque : avec un fond transparent, l'ombre de la carte passerait à
+/// travers et rendrait le texte moins lisible.
+Color _tint(Color color, int alpha) =>
+    Color.alphaBlend(color.withAlpha(alpha), Colors.white);
 
 class _CardColors {
   final LinearGradient gradient;
