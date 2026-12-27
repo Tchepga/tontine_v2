@@ -194,7 +194,7 @@ class AppTheme {
             const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
         labelStyle: TextStyle(color: colorScheme.onSurfaceVariant),
         hintStyle: TextStyle(
-            color: colorScheme.onSurfaceVariant.withValues(alpha: 0.6)),
+            color: colorScheme.onSurfaceVariant),
       ),
 
       // Text Theme - Utilise colorScheme pour les couleurs
@@ -532,7 +532,7 @@ class AppTheme {
             const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
         labelStyle: TextStyle(color: colorScheme.onSurfaceVariant),
         hintStyle: TextStyle(
-            color: colorScheme.onSurfaceVariant.withValues(alpha: 0.6)),
+            color: colorScheme.onSurfaceVariant),
       ),
 
       // Text Theme
