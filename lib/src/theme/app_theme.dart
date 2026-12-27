@@ -309,6 +309,12 @@ class AppTheme {
       ),
 
       // Navigation Bar Theme (Material 3)
+      segmentedButtonTheme: SegmentedButtonThemeData(
+        style: SegmentedButton.styleFrom(
+          selectedBackgroundColor: AppColors.primarySoft,
+          selectedForegroundColor: AppColors.primary,
+        ),
+      ),
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: colorScheme.surface,
         indicatorColor: AppColors.primarySoft,
