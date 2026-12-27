@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:logging/logging.dart';
 import 'package:provider/provider.dart';
 
+import '../../utils/currency_utils.dart';
 import '../../providers/auth_provider.dart';
 import '../../providers/event_provider.dart';
 import '../../config/feature_flags.dart';
@@ -642,7 +643,7 @@ class _SelectTontineViewState extends State<SelectTontineView> {
                     children: [
                       Text('${tontine.members.length} membres'),
                       Text(
-                          'Solde: ${tontine.cashFlow.amount} ${tontine.cashFlow.currency.displayName}'),
+                          'Solde: ${CurrencyUtils.formatAmountForCard(tontine.cashFlow.amount, tontine.cashFlow.currency)}'),
                       if (tontine.isClosed)
                         Text(
                           'Consultation seule',

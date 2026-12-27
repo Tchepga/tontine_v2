@@ -5,6 +5,7 @@ import 'package:get_storage/get_storage.dart';
 import 'package:intl/intl.dart';
 import 'member_service.dart';
 import '../../providers/models/deposit.dart';
+import '../../providers/models/enum/deposit_type.dart';
 import '../../providers/models/enum/status_deposit.dart';
 import '../../providers/models/tontine.dart';
 import '../../providers/models/event.dart';
@@ -485,6 +486,7 @@ class TontineService {
     int limit = 20,
     String? status,
     String? search,
+    DepositType? type,
   }) async {
     final token = TokenStorage.instance.token;
     final queryParams = <String, String>{
@@ -492,6 +494,7 @@ class TontineService {
       'limit': limit.toString(),
       if (status != null && status.isNotEmpty) 'status': status,
       if (search != null && search.isNotEmpty) 'search': search,
+      if (type != null) 'type': type.name,
     };
     final uri = Uri.parse('$urlApi/tontine/$tontineId/deposit')
         .replace(queryParameters: queryParams);
@@ -501,12 +504,8 @@ class TontineService {
     if (response.statusCode == 200) {
       return PaginatedDeposits.fromResponse(jsonDecode(response.body));
     }
-    return const PaginatedDeposits(
-      items: [],
-      total: 0,
-      page: 1,
-      limit: 20,
-      hasMore: false,
+    throw Exception(
+      'Chargement des versements impossible (${response.statusCode})',
     );
   }
 

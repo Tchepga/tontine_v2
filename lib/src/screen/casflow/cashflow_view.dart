@@ -16,6 +16,7 @@ import 'widgets/deposit_list_item.dart';
 import 'widgets/member_contributions_section.dart';
 import 'package:tontine_v2/src/providers/models/enum/currency.dart';
 import '../../utils/currency_utils.dart';
+import '../../utils/deposit_grouping.dart';
 import '../../providers/models/enum/deposit_type.dart';
 import '../../providers/models/enum/status_deposit.dart';
 import '../../providers/auth_provider.dart';
@@ -31,7 +32,7 @@ class CashflowView extends StatefulWidget {
 }
 
 class _CashflowViewState extends State<CashflowView> {
-  DepositType? _selectedType;
+  bool _showAllPending = false;
   final ScrollController _scrollController = ScrollController();
   Timer? _searchDebounce;
   int? _loadedTontineId;
@@ -42,12 +43,14 @@ class _CashflowViewState extends State<CashflowView> {
     _scrollController.addListener(_onScroll);
     Future.microtask(() {
       if (!mounted) return;
-      final tontineProvider =
-          Provider.of<TontineProvider>(context, listen: false);
+      final tontineProvider = Provider.of<TontineProvider>(
+        context,
+        listen: false,
+      );
       if (tontineProvider.currentTontine != null) {
         final tontineId = tontineProvider.currentTontine!.id;
         _loadedTontineId = tontineId;
-        tontineProvider.loadDeposits(tontineId);
+        tontineProvider.loadDeposits(tontineId, clearFilters: true);
         tontineProvider.loadPendingDeposits(tontineId);
         tontineProvider.loadContributions(tontineId);
       }
@@ -68,8 +71,10 @@ class _CashflowViewState extends State<CashflowView> {
     if (position.pixels >= position.maxScrollExtent - 200) {
       final tontineId = _loadedTontineId;
       if (tontineId == null) return;
-      Provider.of<TontineProvider>(context, listen: false)
-          .loadMoreDeposits(tontineId);
+      Provider.of<TontineProvider>(
+        context,
+        listen: false,
+      ).loadMoreDeposits(tontineId);
     }
   }
 
@@ -78,14 +83,22 @@ class _CashflowViewState extends State<CashflowView> {
     _searchDebounce = Timer(const Duration(milliseconds: 350), () {
       final tontineId = _loadedTontineId;
       if (tontineId == null || !mounted) return;
-      Provider.of<TontineProvider>(context, listen: false)
-          .loadDeposits(tontineId, reset: true, search: value);
+      Provider.of<TontineProvider>(
+        context,
+        listen: false,
+      ).loadDeposits(tontineId, reset: true, search: value);
     });
   }
 
-  List<Deposit> _filterDepositsByType(List<Deposit> deposits) {
-    if (_selectedType == null) return deposits;
-    return deposits.where((d) => d.type == _selectedType).toList();
+  Future<void> _refresh(TontineProvider provider) async {
+    final tontineId = _loadedTontineId;
+    if (tontineId == null) return;
+    await Future.wait([
+      provider.loadTontines(),
+      provider.loadDeposits(tontineId),
+      provider.loadPendingDeposits(tontineId),
+      provider.loadContributions(tontineId),
+    ]);
   }
 
   @override
@@ -94,17 +107,16 @@ class _CashflowViewState extends State<CashflowView> {
       builder: (context, tontineProvider, authProvider, child) {
         final currentTontine = tontineProvider.currentTontine;
         final deposits = tontineProvider.deposits;
-        final roles =
-            tontineProvider.rolesInCurrentTontine(authProvider.currentUser?.id);
+        final roles = tontineProvider.rolesInCurrentTontine(
+          authProvider.currentUser?.id,
+        );
         final canValidate =
-            canValidateDeposits(roles) && tontineProvider.canWriteToCurrentTontine;
+            canValidateDeposits(roles) &&
+            tontineProvider.canWriteToCurrentTontine;
         final canViewContributions = canManageTreasury(roles);
         final canAddDeposit = tontineProvider.canWriteToCurrentTontine;
 
-        final filteredDeposits = _filterDepositsByType(deposits);
-        final showInitialLoading =
-            tontineProvider.loadingDeposits && deposits.isEmpty;
-        final showBottomLoader = tontineProvider.loadingMoreDeposits;
+        final rows = withMonthHeaders(deposits);
 
         return Scaffold(
           appBar: ActionMenu(title: 'Trésorerie', showBackButton: true),
@@ -114,99 +126,86 @@ class _CashflowViewState extends State<CashflowView> {
               if (tontineProvider.isCurrentTontineClosed)
                 const TontineClosedBanner(),
               Expanded(
-                child: showInitialLoading
-                    ? const Center(child: CircularProgressIndicator())
-                    : CustomScrollView(
-                        controller: _scrollController,
-                        slivers: [
-                          SliverPadding(
-                            padding: ResponsiveHelper.getAdaptivePadding(
+                child: RefreshIndicator(
+                  onRefresh: () => _refresh(tontineProvider),
+                  child: CustomScrollView(
+                    controller: _scrollController,
+                    physics: const AlwaysScrollableScrollPhysics(),
+                    slivers: [
+                      SliverPadding(
+                        padding: ResponsiveHelper.getAdaptivePadding(
+                          context,
+                          all: 16.0,
+                        ),
+                        sliver: SliverList(
+                          delegate: SliverChildListDelegate([
+                            _buildBalanceCard(context, currentTontine),
+                            if (canViewContributions &&
+                                currentTontine != null) ...[
+                              ResponsiveSpacing(height: 16),
+                              MemberContributionsSection(
+                                currency: currentTontine.cashFlow.currency,
+                              ),
+                            ],
+                            ResponsiveSpacing(height: 16),
+                            _buildFiltersSection(context, tontineProvider),
+                            ResponsiveSpacing(height: 16),
+                            if (canValidate) ...[
+                              _buildPendingDepositsSection(
+                                context,
+                                tontineProvider.pendingDeposits,
+                                tontineProvider,
+                                currentTontine!.id,
+                              ),
+                              ResponsiveSpacing(height: 16),
+                            ],
+                            _buildSectionTitle(
                               context,
-                              all: 16.0,
+                              'Mouvements',
+                              Icons.list_alt,
+                              total: tontineProvider.totalDeposits,
                             ),
-                            sliver: SliverList(
-                              delegate: SliverChildListDelegate([
-                                _buildBalanceCard(context, currentTontine),
-                                if (canViewContributions &&
-                                    currentTontine != null) ...[
-                                  ResponsiveSpacing(height: 16),
-                                  MemberContributionsSection(
-                                    currency: currentTontine.cashFlow.currency,
-                                  ),
-                                ],
-                                ResponsiveSpacing(height: 16),
-                                _buildFiltersSection(context),
-                                ResponsiveSpacing(height: 16),
-                                if (canValidate) ...[
-                                  _buildPendingDepositsSection(
-                                    context,
-                                    tontineProvider.pendingDeposits,
-                                    tontineProvider,
-                                    currentTontine!.id,
-                                  ),
-                                  ResponsiveSpacing(height: 16),
-                                ],
-                                _buildSectionTitle(
+                            ResponsiveSpacing(height: 16),
+                          ]),
+                        ),
+                      ),
+                      SliverPadding(
+                        padding: ResponsiveHelper.getAdaptivePadding(
+                          context,
+                          horizontal: 16.0,
+                        ),
+                        sliver: deposits.isEmpty
+                            ? SliverToBoxAdapter(
+                                child: tontineProvider.loadingDeposits
+                                    ? _buildLoader()
+                                    : tontineProvider.depositsError
+                                    ? _buildErrorState(tontineProvider)
+                                    : _buildEmptyState(context),
+                              )
+                            : SliverList(
+                                delegate: SliverChildBuilderDelegate((
                                   context,
-                                  'Mouvements',
-                                  Icons.list_alt,
-                                  total: tontineProvider.totalDeposits,
-                                ),
-                                ResponsiveSpacing(height: 16),
-                              ]),
-                            ),
-                          ),
-                          if (filteredDeposits.isEmpty)
-                            SliverPadding(
-                              padding: ResponsiveHelper.getAdaptivePadding(
-                                context,
-                                horizontal: 16.0,
-                              ),
-                              sliver: SliverToBoxAdapter(
-                                child: _buildEmptyState(context),
-                              ),
-                            )
-                          else
-                            SliverPadding(
-                              padding: ResponsiveHelper.getAdaptivePadding(
-                                context,
-                                horizontal: 16.0,
-                              ),
-                              sliver: SliverList(
-                                delegate: SliverChildBuilderDelegate(
-                                  (context, index) {
-                                    if (index >= filteredDeposits.length) {
-                                      return Padding(
-                                        padding: const EdgeInsets.symmetric(
-                                          vertical: 16,
-                                        ),
-                                        child: Center(
-                                          child: SizedBox(
-                                            width: 24,
-                                            height: 24,
-                                            child: CircularProgressIndicator(
-                                              strokeWidth: 2,
-                                              color: AppColors.primary,
-                                            ),
-                                          ),
-                                        ),
-                                      );
-                                    }
-                                    final deposit = filteredDeposits[index];
+                                  index,
+                                ) {
+                                  if (index == rows.length) {
+                                    return _buildListEnd(tontineProvider);
+                                  }
+                                  final row = rows[index];
+                                  if (row is Deposit) {
                                     return DepositListItem(
-                                      deposit: deposit,
+                                      deposit: row,
                                       tontineProvider: tontineProvider,
                                       tontineId: currentTontine!.id,
                                     );
-                                  },
-                                  childCount: filteredDeposits.length +
-                                      (showBottomLoader ? 1 : 0),
-                                ),
+                                  }
+                                  return _buildMonthHeader(row as String);
+                                }, childCount: rows.length + 1),
                               ),
-                            ),
-                          const SliverPadding(padding: EdgeInsets.only(bottom: 80)),
-                        ],
                       ),
+                      const SliverPadding(padding: EdgeInsets.only(bottom: 80)),
+                    ],
+                  ),
+                ),
               ),
             ],
           ),
@@ -214,13 +213,77 @@ class _CashflowViewState extends State<CashflowView> {
               ? FloatingActionButton(
                   heroTag: 'cashflow_fab',
                   onPressed: () => _showAddDeposit(
-                      context, tontineProvider, currentTontine!.id),
+                    context,
+                    tontineProvider,
+                    currentTontine!.id,
+                  ),
                   child: const Icon(Icons.add),
                 )
               : null,
           bottomNavigationBar: const MenuWidget(),
         );
       },
+    );
+  }
+
+  Widget _buildLoader() {
+    return const Padding(
+      padding: EdgeInsets.symmetric(vertical: 24),
+      child: Center(child: CircularProgressIndicator()),
+    );
+  }
+
+  Widget _buildMonthHeader(String label) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(4, 12, 4, 8),
+      child: Semantics(
+        header: true,
+        child: Text(
+          label,
+          style: const TextStyle(
+            fontSize: 15,
+            fontWeight: FontWeight.bold,
+            color: AppColors.textSecondary,
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// Le bouton reste utile si la première page ne remplit pas l'écran, ou si
+  /// le chargement de la suite a échoué.
+  Widget _buildListEnd(TontineProvider provider) {
+    if (provider.loadingMoreDeposits) return _buildLoader();
+    final tontineId = _loadedTontineId;
+    if (!provider.hasMoreDeposits || tontineId == null) {
+      return const SizedBox.shrink();
+    }
+    return Center(
+      child: TextButton.icon(
+        onPressed: () => provider.loadMoreDeposits(tontineId),
+        icon: const Icon(Icons.expand_more),
+        label: const Text('Voir plus'),
+      ),
+    );
+  }
+
+  Widget _buildErrorState(TontineProvider provider) {
+    return ModernCard(
+      type: ModernCardType.warning,
+      child: Column(
+        children: [
+          const Text(
+            'Impossible de charger les versements. Vérifiez votre connexion.',
+            textAlign: TextAlign.center,
+          ),
+          const SizedBox(height: 12),
+          FilledButton.icon(
+            onPressed: () => _refresh(provider),
+            icon: const Icon(Icons.refresh),
+            label: const Text('Réessayer'),
+          ),
+        ],
+      ),
     );
   }
 
@@ -264,8 +327,9 @@ class _CashflowViewState extends State<CashflowView> {
                   children: [
                     Text(
                       CurrencyUtils.formatAmountForCard(
-                          currentTontine?.cashFlow.amount ?? 0,
-                          currentTontine?.cashFlow.currency ?? Currency.EUR),
+                        currentTontine?.cashFlow.amount ?? 0,
+                        currentTontine?.cashFlow.currency ?? Currency.EUR,
+                      ),
                       style: TextStyle(
                         fontSize: fontSize,
                         fontWeight: FontWeight.bold,
@@ -295,7 +359,10 @@ class _CashflowViewState extends State<CashflowView> {
     );
   }
 
-  Widget _buildFiltersSection(BuildContext context) {
+  Widget _buildFiltersSection(
+    BuildContext context,
+    TontineProvider tontineProvider,
+  ) {
     final cardPadding = ResponsiveHelper.getAdaptivePadding(context, all: 16.0);
     final spacing = ResponsiveHelper.getAdaptiveSpacing(context, base: 12.0);
     final contentPadding = ResponsiveHelper.getAdaptivePadding(
@@ -310,7 +377,7 @@ class _CashflowViewState extends State<CashflowView> {
       child: Column(
         children: [
           DropdownButtonFormField<DepositType>(
-            initialValue: _selectedType,
+            initialValue: tontineProvider.depositsType,
             isExpanded: true,
             decoration: InputDecoration(
               labelText: 'Type',
@@ -325,18 +392,20 @@ class _CashflowViewState extends State<CashflowView> {
                 value: null,
                 child: Text('Tous', overflow: TextOverflow.ellipsis),
               ),
-              ...DepositType.values.map((type) => DropdownMenuItem(
-                    value: type,
-                    child: Text(
-                      type.displayName,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ))
+              ...DepositType.values.map(
+                (type) => DropdownMenuItem(
+                  value: type,
+                  child: Text(
+                    type.displayName,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+              ),
             ],
             onChanged: (value) {
-              setState(() {
-                _selectedType = value;
-              });
+              final tontineId = _loadedTontineId;
+              if (tontineId == null) return;
+              tontineProvider.setDepositsType(tontineId, value);
             },
           ),
           SizedBox(height: spacing),
@@ -382,11 +451,7 @@ class _CashflowViewState extends State<CashflowView> {
             color: AppColors.primary.withAlpha(20),
             borderRadius: BorderRadius.circular(8),
           ),
-          child: Icon(
-            icon,
-            color: AppColors.primary,
-            size: iconSize,
-          ),
+          child: Icon(icon, color: AppColors.primary, size: iconSize),
         ),
         SizedBox(width: spacing),
         Text(
@@ -415,25 +480,24 @@ class _CashflowViewState extends State<CashflowView> {
       title: 'Versements en attente (${pendingDeposits.length})',
       child: Column(
         children: [
-          ...pendingDeposits.take(3).map((deposit) => _buildPendingDepositItem(
-              context, deposit, tontineProvider, tontineId)),
-          if (pendingDeposits.length > 3)
-            Padding(
-              padding: EdgeInsets.only(
-                top: ResponsiveHelper.getAdaptiveSpacing(context, base: 8.0),
-              ),
-              child: Text(
-                '+ ${pendingDeposits.length - 3} autres en attente',
-                style: TextStyle(
-                  fontSize: ResponsiveHelper.getAdaptiveValue(
-                    context,
-                    small: 11.0,
-                    medium: 11.5,
-                    large: 12.0,
-                  ),
-                  color: AppColors.textSecondary,
-                  fontStyle: FontStyle.italic,
+          ...pendingDeposits
+              .take(_showAllPending ? pendingDeposits.length : 3)
+              .map(
+                (deposit) => _buildPendingDepositItem(
+                  context,
+                  deposit,
+                  tontineProvider,
+                  tontineId,
                 ),
+              ),
+          if (pendingDeposits.length > 3)
+            TextButton(
+              onPressed: () =>
+                  setState(() => _showAllPending = !_showAllPending),
+              child: Text(
+                _showAllPending
+                    ? 'Réduire'
+                    : 'Voir les ${pendingDeposits.length - 3} autres en attente',
               ),
             ),
         ],
@@ -441,8 +505,12 @@ class _CashflowViewState extends State<CashflowView> {
     );
   }
 
-  Widget _buildPendingDepositItem(BuildContext context, Deposit deposit,
-      TontineProvider tontineProvider, int tontineId) {
+  Widget _buildPendingDepositItem(
+    BuildContext context,
+    Deposit deposit,
+    TontineProvider tontineProvider,
+    int tontineId,
+  ) {
     final itemPadding = ResponsiveHelper.getAdaptivePadding(context, all: 12.0);
     final itemMargin = ResponsiveHelper.getAdaptiveSpacing(context, base: 8.0);
     final author = deposit.author;
@@ -483,7 +551,9 @@ class _CashflowViewState extends State<CashflowView> {
                 ),
                 Text(
                   CurrencyUtils.formatAmountForCard(
-                      deposit.amount, deposit.currency),
+                    deposit.amount,
+                    deposit.currency,
+                  ),
                   style: TextStyle(
                     fontSize: ResponsiveHelper.getAdaptiveValue(
                       context,
@@ -500,16 +570,15 @@ class _CashflowViewState extends State<CashflowView> {
           Row(
             children: [
               IconButton(
-                onPressed: () => _validateDeposit(
-                  deposit.id,
-                  tontineProvider,
-                  tontineId,
-                ),
+                onPressed: () =>
+                    _validateDeposit(deposit.id, tontineProvider, tontineId),
                 icon: Icon(
                   Icons.check_circle,
                   color: AppColors.success,
-                  size:
-                      ResponsiveHelper.getAdaptiveIconSize(context, base: 24.0),
+                  size: ResponsiveHelper.getAdaptiveIconSize(
+                    context,
+                    base: 24.0,
+                  ),
                 ),
                 tooltip: 'Valider',
               ),
@@ -519,8 +588,10 @@ class _CashflowViewState extends State<CashflowView> {
                 icon: Icon(
                   Icons.cancel,
                   color: AppColors.error,
-                  size:
-                      ResponsiveHelper.getAdaptiveIconSize(context, base: 24.0),
+                  size: ResponsiveHelper.getAdaptiveIconSize(
+                    context,
+                    base: 24.0,
+                  ),
                 ),
                 tooltip: 'Rejeter',
               ),
@@ -587,10 +658,16 @@ class _CashflowViewState extends State<CashflowView> {
   }
 
   Future<void> _validateDeposit(
-      int depositId, TontineProvider tontineProvider, int tontineId) async {
+    int depositId,
+    TontineProvider tontineProvider,
+    int tontineId,
+  ) async {
     try {
       await tontineProvider.validateDeposit(
-          tontineId, depositId, StatusDeposit.VALIDATED);
+        tontineId,
+        depositId,
+        StatusDeposit.VALIDATED,
+      );
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
@@ -610,10 +687,16 @@ class _CashflowViewState extends State<CashflowView> {
   }
 
   Future<void> _rejectDeposit(
-      int depositId, TontineProvider tontineProvider, int tontineId) async {
+    int depositId,
+    TontineProvider tontineProvider,
+    int tontineId,
+  ) async {
     try {
       await tontineProvider.validateDeposit(
-          tontineId, depositId, StatusDeposit.REJECTED);
+        tontineId,
+        depositId,
+        StatusDeposit.REJECTED,
+      );
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
@@ -633,20 +716,19 @@ class _CashflowViewState extends State<CashflowView> {
   }
 
   void _showAddDeposit(
-      BuildContext context, TontineProvider tontineProvider, int tontineId) {
+    BuildContext context,
+    TontineProvider tontineProvider,
+    int tontineId,
+  ) {
     if (tontineProvider.canAddDeposit()) {
       Navigator.of(context)
-          .push(
-        MaterialPageRoute(
-          builder: (context) => const EditMouvement(),
-        ),
-      )
+          .push(MaterialPageRoute(builder: (context) => const EditMouvement()))
           .then((_) {
-        tontineProvider.loadTontines();
-        tontineProvider.loadDeposits(tontineId, reset: true);
-        tontineProvider.loadPendingDeposits(tontineId);
-        tontineProvider.loadContributions(tontineId);
-      });
+            tontineProvider.loadTontines();
+            tontineProvider.loadDeposits(tontineId, reset: true);
+            tontineProvider.loadPendingDeposits(tontineId);
+            tontineProvider.loadContributions(tontineId);
+          });
     } else {
       final tontine = tontineProvider.currentTontine;
       final count = tontine?.members.length ?? 0;
@@ -656,8 +738,8 @@ class _CashflowViewState extends State<CashflowView> {
           content: Text(
             count != max
                 ? 'Les versements s\'ouvrent quand la tontine est complète '
-                    '($count membres sur $max). Ajoutez des membres ou modifiez '
-                    'le maximum dans les réglages.'
+                      '($count membres sur $max). Ajoutez des membres ou modifiez '
+                      'le maximum dans les réglages.'
                 : 'Définissez d\'abord l\'ordre de passage dans les réglages.',
           ),
           backgroundColor: Colors.orange,
