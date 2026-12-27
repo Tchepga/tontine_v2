@@ -38,12 +38,16 @@ class PaginatedDeposits {
   final int limit;
   final bool hasMore;
 
+  /// Fonds validé de toute la tontine. `null` avec une ancienne API.
+  final double? fundTotal;
+
   const PaginatedDeposits({
     required this.items,
     required this.total,
     required this.page,
     required this.limit,
     required this.hasMore,
+    this.fundTotal,
   });
 
   factory PaginatedDeposits.fromResponse(dynamic decoded) {
@@ -72,6 +76,7 @@ class PaginatedDeposits {
         page: (decoded['page'] as num?)?.toInt() ?? 1,
         limit: (decoded['limit'] as num?)?.toInt() ?? items.length,
         hasMore: decoded['hasMore'] as bool? ?? false,
+        fundTotal: (decoded['fundTotal'] as num?)?.toDouble(),
       );
     }
     throw FormatException(

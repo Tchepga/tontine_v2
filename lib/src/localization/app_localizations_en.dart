@@ -2454,4 +2454,35 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get yearTab => 'Year';
+
+  @override
+  String includingFund(Object amount) {
+    return 'including $amount for the fund';
+  }
+
+  @override
+  String contributionAndFund(Object contribution, Object fund) {
+    return '$contribution contribution + $fund fund';
+  }
+
+  @override
+  String get contributionAndFundTitle => 'Contribution and fund';
+
+  @override
+  String get contributionPerShare => 'Contribution per share';
+
+  @override
+  String get enableTheFund => 'Enable the fund';
+
+  @override
+  String get theFundIsTakenFromEachPayment =>
+      'It is taken from the members’ payments, once per period.';
+
+  @override
+  String get fundPerShare => 'Fund per share';
+
+  @override
+  String eachSharePays(Object detail, Object total) {
+    return 'Each share pays $total: $detail.';
+  }
 }

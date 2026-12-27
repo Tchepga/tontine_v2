@@ -125,6 +125,13 @@ class ConfigTontine {
   /// (notification aux membres n'ayant pas versé).
   final bool reminderMissingDepositsEnabled;
 
+  /// Cotisation d'une part pour une période.
+  final double? contributionPerShare;
+
+  /// `null` : cette version de l'API ne connaît pas ce réglage.
+  final bool? fundEnabled;
+  final double? fundPerShare;
+
   ConfigTontine({
     required this.id,
     this.defaultLoanRate = 0,
@@ -138,6 +145,9 @@ class ConfigTontine {
     this.rateMaps = const [],
     this.parts,
     this.reminderMissingDepositsEnabled = false,
+    this.contributionPerShare,
+    this.fundEnabled,
+    this.fundPerShare,
   });
 
   factory ConfigTontine.fromJson(Map<String, dynamic> json) {
@@ -169,6 +179,9 @@ class ConfigTontine {
               json['reminder_missing_deposits_enabled'] ??
               false) ==
           true,
+      contributionPerShare: json['contributionPerShare']?.toDouble(),
+      fundEnabled: json['fundEnabled'] as bool?,
+      fundPerShare: json['fundPerShare']?.toDouble(),
     );
   }
 
@@ -185,6 +198,9 @@ class ConfigTontine {
       'countMaxMember': countMaxMember,
       'systemType': systemType.value,
       'reminderMissingDepositsEnabled': reminderMissingDepositsEnabled,
+      'contributionPerShare': contributionPerShare,
+      'fundEnabled': fundEnabled,
+      'fundPerShare': fundPerShare,
     };
   }
 }

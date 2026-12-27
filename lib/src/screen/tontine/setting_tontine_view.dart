@@ -11,10 +11,14 @@ import '../../providers/models/enum/currency.dart';
 import '../../providers/models/enum/loop_period.dart';
 import '../../providers/models/enum/type_mouvement.dart';
 import '../../providers/models/tontine.dart';
+import '../../utils/currency_utils.dart';
 import '../../utils/dialog_utils.dart';
+import '../../utils/fund_rule.dart';
+import '../../utils/money_utils.dart';
 import '../../utils/role_permissions.dart';
 import '../../services/error_catchable.dart';
 import '../../widgets/circular_order_card.dart';
+import '../../widgets/app_card.dart';
 import '../../widgets/app_header.dart';
 import '../../widgets/tontine_closed_banner.dart';
 import '../../theme/app_theme.dart';
@@ -42,6 +46,10 @@ class _SettingTontineViewState extends State<SettingTontineView> {
   late MovementType _movementType = MovementType.ROTATIVE;
   late int _countMaxMember = 10;
   late bool _reminderMissingDepositsEnabled = false;
+  /// `null` : l'API ne connaît pas ce réglage, la section est masquée.
+  bool? _fundEnabled;
+  double? _contributionPerShare;
+  double? _fundPerShare;
   List<RateMap> _rateMaps = [];
   List<PartOrder> _parts = [];
 
@@ -63,10 +71,89 @@ class _SettingTontineViewState extends State<SettingTontineView> {
     _countPersonPerMovement = tontine.config.countPersonPerMovement;
     _movementType = tontine.config.movementType;
     _countMaxMember = tontine.config.countMaxMember;
+    _fundEnabled = tontine.config.fundEnabled;
+    _contributionPerShare = tontine.config.contributionPerShare;
+    _fundPerShare = tontine.config.fundPerShare;
     _rateMaps = List.from(tontine.config.rateMaps);
     _parts = enrichPartOrders(tontine.config.parts ?? [], tontine.members);
     _reminderMissingDepositsEnabled =
         tontine.config.reminderMissingDepositsEnabled;
+  }
+
+  Widget _buildFundSection(Currency currency) {
+    final decimals = currency != Currency.FCFA;
+    double? parse(String? value) =>
+        MoneyUtils.parseToApiAmount(value, allowDecimals: decimals);
+    String text(double? value) => value == null
+        ? ''
+        : value == value.roundToDouble()
+            ? value.round().toString()
+            : value.toString();
+
+    return AppCard(
+      padding: const EdgeInsets.all(20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: 14,
+        children: [
+          CardTitle(l10n.contributionAndFundTitle),
+          TextFormField(
+            initialValue: text(_contributionPerShare),
+            keyboardType: const TextInputType.numberWithOptions(decimal: true),
+            decoration: InputDecoration(
+              labelText: l10n.contributionPerShare,
+              suffixText: currency.displayName,
+            ),
+            validator: (value) => (value ?? '').trim().isEmpty
+                ? null
+                : MoneyUtils.validateAmountInput(value,
+                    allowDecimals: decimals),
+            onChanged: (v) => setState(() => _contributionPerShare = parse(v)),
+          ),
+          SwitchListTile.adaptive(
+            contentPadding: EdgeInsets.zero,
+            title: Text(l10n.enableTheFund),
+            subtitle: Text(l10n.theFundIsTakenFromEachPayment),
+            value: _fundEnabled ?? false,
+            onChanged: (v) => setState(() => _fundEnabled = v),
+          ),
+          if (_fundEnabled ?? false) ...[
+            TextFormField(
+              initialValue: text(_fundPerShare),
+              keyboardType:
+                  const TextInputType.numberWithOptions(decimal: true),
+              decoration: InputDecoration(
+                labelText: l10n.fundPerShare,
+                suffixText: currency.displayName,
+              ),
+              validator: (value) => MoneyUtils.validateAmountInput(value,
+                  allowDecimals: decimals),
+              onChanged: (v) => setState(() => _fundPerShare = parse(v)),
+            ),
+            if (_shareExample(currency) case final example?)
+              Text(example,
+                  style: const TextStyle(
+                      fontSize: 14, color: AppColors.textSecondary)),
+          ],
+        ],
+      ),
+    );
+  }
+
+  /// Ex. « Chaque part verse 110 € : 100 € de cotisation + 10 € de fonds. »
+  String? _shareExample(Currency currency) {
+    final share = shareAmountsOf(ConfigTontine(
+      id: 0,
+      fundEnabled: _fundEnabled,
+      contributionPerShare: _contributionPerShare,
+      fundPerShare: _fundPerShare,
+    ));
+    final total = share?.total;
+    if (total == null || share!.fund <= 0) return null;
+    return l10n.eachSharePays(
+      contributionAndFund(share.contribution!, share.fund, currency),
+      CurrencyUtils.formatAmountForCard(total, currency),
+    );
   }
 
   Widget _buildReminderMissingDepositsSection() {
@@ -296,14 +383,14 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                         ),
                       ),
                       const SizedBox(width: 12),
-                      Text(
+                      Expanded(child: Text(
                         l10n.rateRanges,
                         style: TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.bold,
                           color: Color(0xFF2D3748),
                         ),
-                      ),
+                      )),
                     ],
                   ),
                   Container(
@@ -804,14 +891,14 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                     ),
                   ),
                   const SizedBox(width: 12),
-                  Text(
+                  Expanded(child: Text(
                     l10n.switchTontine,
                     style: TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
                       color: Color(0xFF2D3748),
                     ),
-                  ),
+                  )),
                 ],
               ),
               const SizedBox(height: 12),
@@ -942,14 +1029,14 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                     ),
                   ),
                   const SizedBox(width: 12),
-                  Text(
+                  Expanded(child: Text(
                     l10n.closeTheTontine,
                     style: TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
                       color: Color(0xFF2D3748),
                     ),
-                  ),
+                  )),
                 ],
               ),
               const SizedBox(height: 12),
@@ -995,7 +1082,7 @@ class _SettingTontineViewState extends State<SettingTontineView> {
           children: [
             Icon(Icons.archive_outlined, color: AppColors.warning),
             const SizedBox(width: 8),
-            Expanded(child: Text(l10n.closeTheTontine2)),
+            Flexible(child: Text(l10n.closeTheTontine2)),
           ],
         ),
         content: Column(
@@ -1099,14 +1186,14 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                   child: Icon(Icons.restart_alt, color: AppColors.primary, size: 20),
                 ),
                 const SizedBox(width: 12),
-                Text(
+                Expanded(child: Text(
                   l10n.restartTheTontine,
                   style: TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
                     color: Color(0xFF2D3748),
                   ),
-                ),
+                )),
               ],
             ),
             const SizedBox(height: 12),
@@ -1316,14 +1403,14 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                     ),
                   ),
                   const SizedBox(width: 12),
-                  Text(
+                  Expanded(child: Text(
                     l10n.dangerousActions,
                     style: TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
                       color: Color(0xFF2D3748),
                     ),
-                  ),
+                  )),
                 ],
               ),
               const SizedBox(height: 16),
@@ -1432,7 +1519,7 @@ class _SettingTontineViewState extends State<SettingTontineView> {
               size: 24,
             ),
             const SizedBox(width: 8),
-            Text(l10n.deletionConfirmation),
+            Flexible(child: Text(l10n.deletionConfirmation)),
           ],
         ),
         content: Column(
@@ -1631,7 +1718,7 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                                   ),
                                 ),
                                 const SizedBox(width: 12),
-                                Text(
+                                Expanded(child: Text(
                                   kLoansEnabled
                                       ? l10n.lendingSettings
                                       : l10n.money,
@@ -1640,7 +1727,7 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                                     fontWeight: FontWeight.bold,
                                     color: Color(0xFF2D3748),
                                   ),
-                                ),
+                                )),
                               ],
                             ),
                             const SizedBox(height: 20),
@@ -1670,14 +1757,14 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                                     ),
                                   ),
                                   const SizedBox(width: 12),
-                                  Text(
+                                  Expanded(child: Text(
                                     l10n.tontineCurrency,
                                     style: TextStyle(
                                       fontSize: 16,
                                       fontWeight: FontWeight.w500,
                                       color: AppColors.textPrimary,
                                     ),
-                                  ),
+                                  )),
                                   Text(
                                     currentTontine
                                         .cashFlow.currency.displayName,
@@ -1789,14 +1876,14 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                                   ),
                                 ),
                                 const SizedBox(width: 12),
-                                Text(
+                                Expanded(child: Text(
                                   l10n.transactions,
                                   style: TextStyle(
                                     fontSize: 18,
                                     fontWeight: FontWeight.bold,
                                     color: Color(0xFF2D3748),
                                   ),
-                                ),
+                                )),
                               ],
                             ),
                             const SizedBox(height: 20),
@@ -1900,6 +1987,10 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                       ),
                     ),
                   ),
+                  if (_fundEnabled != null) ...[
+                    const SizedBox(height: 16),
+                    _buildFundSection(currentTontine.cashFlow.currency),
+                  ],
                   if (kLoansEnabled) ...[
                     const SizedBox(height: 16),
                     _buildRateMapSection(),
@@ -1964,6 +2055,9 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                               rateMaps: kLoansEnabled ? _rateMaps : null,
                               countMaxMember: _countMaxMember,
                               systemType: currentTontine.config.systemType,
+                              fundEnabled: _fundEnabled,
+                              contributionPerShare: _contributionPerShare,
+                              fundPerShare: _fundPerShare,
                               reminderMissingDepositsEnabled:
                                   _reminderMissingDepositsEnabled,
                             ));
@@ -2005,14 +2099,14 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                         size: 20,
                       ),
                       SizedBox(width: 8),
-                      Text(
+                      Flexible(child: Text(
                         l10n.saveTheSettings,
                         style: TextStyle(
                           color: Colors.white,
                           fontSize: 16,
                           fontWeight: FontWeight.bold,
                         ),
-                      ),
+                      )),
                     ],
                   ),
                 ),

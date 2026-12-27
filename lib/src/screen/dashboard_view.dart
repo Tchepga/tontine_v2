@@ -156,7 +156,8 @@ class _DashboardViewState extends State<DashboardView> {
                             summary.mine!.status !=
                                 ContributionStatus.notConcerned)
                           _MyContribution(
-                              summary.mine!, summary, loop, currency),
+                              summary.mine!, summary, loop, currency,
+                              payableFund: tontine.config.fundEnabled ?? false),
                         if ((summary.group?.total ?? 0) > 0)
                           _Group(summary, memberId, loop),
                       ],
@@ -183,7 +184,11 @@ class _MyContribution extends StatelessWidget {
   final LoopPeriod loop;
   final Currency currency;
 
-  const _MyContribution(this.mine, this.summary, this.loop, this.currency);
+  /// Le fonds se verse avec le même formulaire que la cotisation.
+  final bool payableFund;
+
+  const _MyContribution(this.mine, this.summary, this.loop, this.currency,
+      {this.payableFund = false});
 
   String _money(double amount) =>
       CurrencyUtils.formatAmountForCard(amount, currency);
@@ -288,7 +293,7 @@ class _MyContribution extends StatelessWidget {
               if (!large) ...[const SizedBox(width: 8), pill],
             ],
           ),
-          if (unpaid) ...[
+          if (unpaid || (payableFund && fundMissing > 0)) ...[
             const SizedBox(height: 14),
             FilledButton(
               onPressed: () => openDepositForm(context),

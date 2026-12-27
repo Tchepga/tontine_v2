@@ -7,6 +7,9 @@ import 'cashflow.dart';
 class Deposit {
   final int id;
   final double amount;
+
+  /// Part de [amount] retenue pour le fonds, calculée par l'API.
+  final double fundAmount;
   final Member? author;
   final Currency currency;
   final StatusDeposit status;
@@ -19,6 +22,7 @@ class Deposit {
   Deposit({
     required this.id,
     required this.amount,
+    this.fundAmount = 0,
     this.author,
     required this.currency,
     required this.status,
@@ -40,6 +44,7 @@ class Deposit {
     return Deposit(
       id: json['id'],
       amount: json['amount']?.toDouble() ?? 0.0,
+      fundAmount: json['fundAmount']?.toDouble() ?? 0.0,
       author: json['author'] != null ? Member.fromJson(json['author']) : null,
       currency: currencyFromString(json['currency']),
       status: json['status'] != null

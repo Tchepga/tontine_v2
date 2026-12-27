@@ -115,7 +115,7 @@ void main() {
     });
 
     test('FOND affiche Fond', () {
-      expect(DepositType.FOND.displayName, 'Fond');
+      expect(DepositType.FOND.displayName, 'Fonds');
     });
   });
 

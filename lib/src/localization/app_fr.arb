@@ -11,7 +11,7 @@
   "repayment": "Remboursement",
   "penalty": "Sanction",
   "other": "Autre",
-  "fund": "Fond",
+  "fund": "Fonds",
   "meeting": "Réunion",
   "birthday": "Anniversaire",
   "wedding": "Mariage",
@@ -673,7 +673,7 @@
   "amountLeftOf": "Reste {amount} sur {total}",
   "dueOnDate": "Attendue le {date}",
   "noPaymentYet": "Aucun versement pour l’instant",
-  "fundLeftToPay": "Fond : {amount} à verser",
+  "fundLeftToPay": "Fonds : {amount} à verser",
   "declareMyPayment": "Déclarer mon versement",
   "upToDateOutOf": "{done} à jour sur {total}",
   "waitingFor": "En attente : {names}",
@@ -696,5 +696,13 @@
   "review": "Vérifier",
   "search": "Rechercher",
   "unreadNotifications": "Notifications, {count} non lues",
-  "yearTab": "Année"
+  "yearTab": "Année",
+  "includingFund": "dont {amount} de fonds",
+  "contributionAndFund": "{contribution} de cotisation + {fund} de fonds",
+  "contributionAndFundTitle": "Cotisation et fonds",
+  "contributionPerShare": "Cotisation par part",
+  "enableTheFund": "Activer le fonds",
+  "theFundIsTakenFromEachPayment": "Il est retiré du versement des membres, une fois par période.",
+  "fundPerShare": "Fonds par part",
+  "eachSharePays": "Chaque part verse {total} : {detail}."
 }
