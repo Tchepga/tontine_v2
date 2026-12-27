@@ -1,3 +1,5 @@
+import '../../localization/l10n.dart';
+import '../../theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../providers/models/enum/type_notification.dart';
@@ -36,7 +38,7 @@ class _NotificationViewState extends State<NotificationView> {
       builder: (context, notificationProvider, tontineProvider, child) {
         return Scaffold(
           appBar: AppBar(
-            title: const Text('Notifications'),
+            title: Text(l10n.notifications),
             actions: [
               IconButton(
                 icon: const Icon(Icons.refresh),
@@ -58,8 +60,8 @@ class _NotificationViewState extends State<NotificationView> {
 
   Widget _buildNotificationList(NotificationProvider notificationProvider) {
     if (notificationProvider.notifications.isEmpty) {
-      return const Center(
-        child: Text('Aucune notification'),
+      return Center(
+        child: Text(l10n.noNotifications),
       );
     }
 
@@ -120,7 +122,7 @@ class _NotificationViewState extends State<NotificationView> {
         subtitle: Text(
           notification.formattedDate,
           style: TextStyle(
-            color: Colors.grey[600],
+            color: AppColors.textSecondary,
             fontSize: fontSize,
           ),
         ),

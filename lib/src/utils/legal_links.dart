@@ -1,3 +1,4 @@
+import '../localization/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -22,7 +23,7 @@ class LegalLinks {
     }
     if (!opened) {
       messenger.showSnackBar(
-        SnackBar(content: Text('Page disponible sur $privacyPolicy')),
+        SnackBar(content: Text(l10n.pageAvailableAt(privacyPolicy))),
       );
     }
   }

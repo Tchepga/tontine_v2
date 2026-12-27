@@ -1,8 +1,9 @@
+import '../localization/l10n.dart';
+import '../theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:tontine_v2/src/providers/models/enum/currency.dart';
 import '../providers/models/deposit.dart';
-import 'package:intl/intl.dart';
 
 class MovementsChart extends StatelessWidget {
   final List<Deposit> deposits;
@@ -45,8 +46,8 @@ class MovementsChart extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(
-              'Mouvements récents',
+            Text(
+              l10n.recentTransactions,
               style: TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
@@ -71,7 +72,7 @@ class MovementsChart extends StatelessWidget {
                           if (value.toInt() >= deposits.length) return const Text('');
                           final date = deposits[value.toInt()].creationDate;
                           return Text(
-                            DateFormat('dd/MM').format(date),
+                            formatDayMonth(date),
                             style: const TextStyle(fontSize: 10),
                           );
                         },
@@ -101,7 +102,7 @@ class MovementsChart extends StatelessWidget {
                       barRods: [
                         BarChartRodData(
                           toY: deposit.amount.abs(),
-                          color: deposit.amount >= 0 ? Colors.green : Colors.red,
+                          color: deposit.amount >= 0 ? AppColors.success : AppColors.error,
                           width: 16,
                           borderRadius: const BorderRadius.vertical(top: Radius.circular(4)),
                         ),
@@ -115,9 +116,9 @@ class MovementsChart extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                _buildLegendItem('Entrées', Colors.green),
+                _buildLegendItem(l10n.moneyIn, AppColors.success),
                 const SizedBox(width: 24),
-                _buildLegendItem('Sorties', Colors.red),
+                _buildLegendItem(l10n.moneyOut, AppColors.error),
               ],
             ),
           ],

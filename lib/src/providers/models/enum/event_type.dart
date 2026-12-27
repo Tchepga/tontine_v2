@@ -1,3 +1,4 @@
+import '../../../localization/l10n.dart';
 enum EventType {
   MEETING,
   BIRTHDAY,
@@ -17,29 +18,29 @@ extension EventTypeExtension on EventType {
   String get displayName {
     switch (this) {
       case EventType.MEETING:
-        return 'Réunion';
+        return l10n.meeting;
       case EventType.BIRTHDAY:
-        return 'Anniversaire';
+        return l10n.birthday;
       case EventType.WEDDING:
-        return 'Mariage';
+        return l10n.wedding;
       case EventType.PARTY:
-        return 'Fête';
+        return l10n.party;
       case EventType.CONFERENCE:
-        return 'Conférence';
+        return l10n.conference;
       case EventType.WORKSHOP:
-        return 'Atelier';
+        return l10n.workshop;
       case EventType.SEMINAR:
-        return 'Séminaire';
+        return l10n.seminar;
       case EventType.FUNERAL:
-        return 'Funéraille';
+        return l10n.funeral;
       case EventType.ILLNESS:
-        return 'Maladie';
+        return l10n.illness;
       case EventType.NEWBORN:
-        return 'Naissance';
+        return l10n.birth;
       case EventType.GRIEF:
-        return 'Funéraille';
+        return l10n.funeral;
       case EventType.OTHER:
-        return 'Autre';
+        return l10n.other;
     }
   }
 }

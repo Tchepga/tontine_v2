@@ -1,9 +1,10 @@
 /// Aligné sur `username-generator.ts` côté API (aperçu avant inscription).
+/// Vide tant que le nom n'est pas saisi.
 class UsernameHelper {
   static String buildPreview(String firstname, String lastname) {
     final base = '${_normalizePart(firstname)}.${_normalizePart(lastname)}';
     if (base == '.' || base.isEmpty) {
-      return 'prenom.nom';
+      return '';
     }
     return base;
   }

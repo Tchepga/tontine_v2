@@ -1,3 +1,4 @@
+import '../localization/l10n.dart';
 import 'package:logging/logging.dart';
 import '../config/feature_flags.dart';
 import 'local_notification_service.dart';
@@ -99,11 +100,11 @@ class RealtimeNotificationService {
   /// Gérer la création d'un événement
   void _handleEventCreated(Map<String, dynamic> data) {
     try {
-      final title = data['title'] as String? ?? 'Nouvel événement';
+      final title = data['title'] as String? ?? l10n.newEvent;
       final tontineName = data['tontineName'] as String? ?? '';
 
       _localNotificationService.showNotification(
-        title: 'Nouvel événement',
+        title: l10n.newEvent,
         body: '$title${tontineName.isNotEmpty ? ' - $tontineName' : ''}',
         payload: '/event',
       );
@@ -118,14 +119,14 @@ class RealtimeNotificationService {
     try {
       final amount = data['amount'] as num? ?? 0;
       final currency = data['currency'] as String? ?? '';
-      final memberName = data['memberName'] as String? ?? 'Un membre';
+      final memberName = data['memberName'] as String? ?? l10n.aMember;
       final tontineName = data['tontineName'] as String?;
 
-      final body = '$memberName a effectué un versement de $amount $currency';
-      final summary = tontineName != null ? 'Tontine: $tontineName' : null;
+      final body = l10n.madeAPaymentOf(memberName, amount, currency);
+      final summary = tontineName != null ? l10n.tontine(tontineName) : null;
 
       _localNotificationService.showBigTextNotification(
-        title: 'Nouveau versement',
+        title: l10n.newPayment,
         body: body,
         summary: summary,
         payload: '/cashflow',
@@ -143,8 +144,8 @@ class RealtimeNotificationService {
       final currency = data['currency'] as String? ?? '';
 
       _localNotificationService.showNotification(
-        title: 'Versement validé',
-        body: 'Votre versement de $amount $currency a été validé',
+        title: l10n.yourPaymentIsApproved,
+        body: l10n.yourPaymentOfHasBeenApproved(amount, currency),
         payload: '/cashflow',
       );
       _logger.info('Notification sent for deposit validated');
@@ -158,14 +159,14 @@ class RealtimeNotificationService {
     try {
       final amount = data['amount'] as num? ?? 0;
       final currency = data['currency'] as String? ?? '';
-      final memberName = data['memberName'] as String? ?? 'Un membre';
+      final memberName = data['memberName'] as String? ?? l10n.aMember;
       final tontineName = data['tontineName'] as String?;
 
-      final body = '$memberName a demandé un prêt de $amount $currency';
-      final summary = tontineName != null ? 'Tontine: $tontineName' : null;
+      final body = l10n.requestedALoanOf(memberName, amount, currency);
+      final summary = tontineName != null ? l10n.tontine(tontineName) : null;
 
       _localNotificationService.showBigTextNotification(
-        title: 'Nouvelle demande de prêt',
+        title: l10n.newLoanRequest,
         body: body,
         summary: summary,
         payload: '/loan',
@@ -183,8 +184,8 @@ class RealtimeNotificationService {
       final currency = data['currency'] as String? ?? '';
 
       _localNotificationService.showNotification(
-        title: 'Prêt approuvé',
-        body: 'Votre demande de prêt de $amount $currency a été approuvée',
+        title: l10n.yourLoanIsApproved,
+        body: l10n.yourLoanRequestOfHasBeenApproved(amount, currency),
         payload: '/loan',
       );
       _logger.info('Notification sent for loan approved');
@@ -201,9 +202,9 @@ class RealtimeNotificationService {
       final reason = data['reason'] as String?;
 
       _localNotificationService.showNotification(
-        title: 'Prêt rejeté',
+        title: l10n.loanRejected,
         body:
-            'Votre demande de prêt de $amount $currency a été rejetée${reason != null ? ': $reason' : ''}',
+            l10n.yourLoanRequestOfHasBeenRejected(amount, currency, reason != null ? ': $reason' : ''),
         payload: '/loan',
       );
       _logger.info('Notification sent for loan rejected');
@@ -215,13 +216,13 @@ class RealtimeNotificationService {
   /// Gérer l'ajout d'un membre
   void _handleMemberAdded(Map<String, dynamic> data) {
     try {
-      final memberName = data['memberName'] as String? ?? 'Un nouveau membre';
+      final memberName = data['memberName'] as String? ?? l10n.aNewMember;
       final tontineName = data['tontineName'] as String? ?? '';
 
       _localNotificationService.showNotification(
-        title: 'Nouveau membre',
+        title: l10n.newMember,
         body:
-            '$memberName a rejoint${tontineName.isNotEmpty ? ' $tontineName' : ' la tontine'}',
+            l10n.joined(memberName, tontineName.isNotEmpty ? ' $tontineName' : l10n.theTontine),
         payload: '/member',
       );
       _logger.info('Notification sent for member added');
@@ -233,11 +234,11 @@ class RealtimeNotificationService {
   /// Gérer la création d'un rapport
   void _handleRapportCreated(Map<String, dynamic> data) {
     try {
-      final title = data['title'] as String? ?? 'Nouveau rapport';
+      final title = data['title'] as String? ?? l10n.newReport;
 
       _localNotificationService.showNotification(
-        title: 'Nouveau rapport',
-        body: 'Un nouveau rapport "$title" a été créé',
+        title: l10n.newReport,
+        body: l10n.aNewReportHasBeenCreated2(title),
         payload: '/rapport',
       );
       _logger.info('Notification sent for rapport created');
@@ -249,13 +250,13 @@ class RealtimeNotificationService {
   /// Gérer la création d'une sanction
   void _handleSanctionCreated(Map<String, dynamic> data) {
     try {
-      final memberName = data['memberName'] as String? ?? 'Un membre';
+      final memberName = data['memberName'] as String? ?? l10n.aMember;
       final reason = data['reason'] as String? ?? '';
 
       _localNotificationService.showNotification(
-        title: 'Nouvelle sanction',
+        title: l10n.newPenalty,
         body:
-            'Une sanction a été appliquée à $memberName${reason.isNotEmpty ? ': $reason' : ''}',
+            l10n.aPenaltyHasBeenGivenTo(memberName, reason.isNotEmpty ? ': $reason' : ''),
         payload: '/tontine',
       );
       _logger.info('Notification sent for sanction created');
@@ -267,13 +268,13 @@ class RealtimeNotificationService {
   /// Gérer l'ajout d'une part
   void _handlePartAdded(Map<String, dynamic> data) {
     try {
-      final memberName = data['memberName'] as String? ?? 'Un membre';
+      final memberName = data['memberName'] as String? ?? l10n.aMember;
       final order = data['order'] as int?;
 
       _localNotificationService.showNotification(
-        title: 'Part ajoutée',
+        title: l10n.shareAdded,
         body:
-            'Une part${order != null ? ' (ordre $order)' : ''} a été assignée à $memberName',
+            l10n.aShareHasBeenAssignedTo(order != null ? l10n.order2(order) : '', memberName),
         payload: '/tontine',
       );
       _logger.info('Notification sent for part added');
@@ -290,14 +291,14 @@ class RealtimeNotificationService {
       final missingCount = data['missingCount'] as int?;
       final message = data['message'] as String?;
 
-      final title = 'Rappel de versement';
+      final title = l10n.paymentReminder;
       final body = message ??
           [
-            if (tontineName.isNotEmpty) 'Tontine: $tontineName',
+            if (tontineName.isNotEmpty) l10n.tontine(tontineName),
             if (beneficiaryName.isNotEmpty)
-              'Bénéficiaire: $beneficiaryName',
-            if (missingCount != null) 'Membres en retard: $missingCount',
-            'Merci de régulariser votre versement.',
+              l10n.beneficiary2(beneficiaryName),
+            if (missingCount != null) l10n.membersLate(missingCount),
+            l10n.pleaseBringYourPaymentUpToDate,
           ].join('\n');
 
       _localNotificationService.showBigTextNotification(

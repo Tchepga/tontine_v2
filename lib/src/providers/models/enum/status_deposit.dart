@@ -1,3 +1,4 @@
+import '../../../localization/l10n.dart';
 enum StatusDeposit { 
   PENDING, 
   VALIDATED, 
@@ -16,11 +17,11 @@ extension StatusDepositExtension on StatusDeposit {
   String get displayName {
     switch (this) {
       case StatusDeposit.PENDING:
-        return 'En attente';
+        return l10n.pending;
       case StatusDeposit.VALIDATED:
-        return 'Validé';
+        return l10n.approved;
       case StatusDeposit.REJECTED:
-        return 'Rejeté';
+        return l10n.rejected;
       }
   }
 }

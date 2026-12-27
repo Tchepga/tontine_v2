@@ -1,3 +1,5 @@
+import '../../localization/l10n.dart';
+import '../../theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../providers/tontine_provider.dart';
@@ -30,7 +32,7 @@ class _AddMembersViewState extends State<AddMembersView> {
 
         return Scaffold(
           appBar: AppBar(
-            title: const Text('Ajouter des membres'),
+            title: Text(l10n.addMembers),
             automaticallyImplyLeading: false,
           ),
           body: SingleChildScrollView(
@@ -52,7 +54,7 @@ class _AddMembersViewState extends State<AddMembersView> {
                         ),
                         const SizedBox(height: 8),
                         Text(
-                          'Il manque $remainingMembers membres pour compléter la tontine',
+                          l10n.membersMissingToCompleteTheTontine(remainingMembers),
                           style: const TextStyle(fontSize: 16),
                         ),
                         const SizedBox(height: 16),
@@ -61,7 +63,7 @@ class _AddMembersViewState extends State<AddMembersView> {
                               currentTontine.config.countMaxMember,
                           backgroundColor: Colors.grey[200],
                           valueColor: const AlwaysStoppedAnimation<Color>(
-                              Colors.orange),
+                              AppColors.warning),
                         ),
                       ],
                     ),
@@ -99,27 +101,27 @@ class _AddMembersViewState extends State<AddMembersView> {
                         }
                         if (!context.mounted) return;
                         ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(
-                            content: Text('Membre ajouté avec succès'),
-                            backgroundColor: Colors.green,
+                          SnackBar(
+                            content: Text(l10n.memberAdded),
+                            backgroundColor: AppColors.success,
                           ),
                         );
                       } catch (e) {
                         if (!context.mounted) return;
                         if (e == ErrorCatchable.USER_ALREADY_EXISTS) {
                           ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
+                            SnackBar(
                               content: Text(
-                                  'Un utilisateur avec ce nom existe déjà'),
-                              backgroundColor: Colors.orange,
+                                  l10n.aUserWithThisNameAlreadyExists),
+                              backgroundColor: AppColors.warning,
                             ),
                           );
                         } else {
                           ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
+                            SnackBar(
                               content:
-                                  Text('Erreur lors de l\'ajout du membre'),
-                              backgroundColor: Colors.red,
+                                  Text(l10n.unableToAddTheMember),
+                              backgroundColor: AppColors.error,
                             ),
                           );
                         }
@@ -128,8 +130,8 @@ class _AddMembersViewState extends State<AddMembersView> {
                   ),
                 ),
                 const SizedBox(height: 24),
-                const Text(
-                  'Membres actuels',
+                Text(
+                  l10n.currentMembers,
                   style: TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
@@ -164,10 +166,10 @@ class _AddMembersViewState extends State<AddMembersView> {
                     }
                   : null,
               style: FilledButton.styleFrom(
-                backgroundColor: Colors.orange,
-                disabledBackgroundColor: Colors.grey,
+                backgroundColor: AppColors.warning,
+                disabledBackgroundColor: AppColors.textSecondary,
               ),
-              child: const Text('Continuer vers le tableau de bord'),
+              child: Text(l10n.continueToTheDashboard),
             ),
           ),
         );

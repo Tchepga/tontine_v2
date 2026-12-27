@@ -1,3 +1,4 @@
+import '../../localization/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:logging/logging.dart';
 import 'package:open_file/open_file.dart';
@@ -6,13 +7,15 @@ import 'package:flutter_quill/flutter_quill.dart';
 import '../../providers/models/rapport_meeting.dart';
 import '../../providers/tontine_provider.dart';
 import '../../widgets/menu_widget.dart';
+import '../../widgets/annual_movements_chart.dart';
+import '../../widgets/app_card.dart';
+import '../../widgets/app_header.dart';
 import '../../widgets/modern_card.dart';
 import '../../widgets/status_badge.dart';
 import '../../widgets/responsive_padding.dart';
 import '../../utils/responsive_helper.dart';
 import '../../theme/app_theme.dart';
 import '../services/dto/rapport_dto.dart';
-import 'package:intl/intl.dart';
 import 'package:file_picker/file_picker.dart';
 import 'dart:io';
 import '../../providers/auth_provider.dart';
@@ -42,7 +45,7 @@ class _RapportViewState extends State<RapportView>
   @override
   void initState() {
     super.initState();
-    _tabController = TabController(length: 2, vsync: this);
+    _tabController = TabController(length: 3, vsync: this);
     Future.microtask(() {
       if (!mounted) return;
       final tontineProvider =
@@ -52,6 +55,8 @@ class _RapportViewState extends State<RapportView>
             .getRapportsForTontine(tontineProvider.currentTontine!.id);
         tontineProvider
             .getSanctionsForTontine(tontineProvider.currentTontine!.id);
+        tontineProvider.loadDepositsForYear(
+            tontineProvider.currentTontine!.id, DateTime.now().year);
       }
     });
   }
@@ -65,7 +70,7 @@ class _RapportViewState extends State<RapportView>
       MaterialPageRoute(
         builder: (context) => Scaffold(
           appBar: AppBar(
-            title: const Text('Nouveau rapport'),
+            title: Text(l10n.newReport),
             backgroundColor: AppColors.primary,
             foregroundColor: Colors.white,
             elevation: 0,
@@ -84,7 +89,7 @@ class _RapportViewState extends State<RapportView>
                   TextFormField(
                     controller: titleController,
                     decoration: InputDecoration(
-                      labelText: 'Titre',
+                      labelText: l10n.title,
                       prefixIcon: const Icon(Icons.title),
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12),
@@ -97,7 +102,7 @@ class _RapportViewState extends State<RapportView>
                     ),
                     validator: (value) {
                       if (value == null || value.isEmpty) {
-                        return 'Le titre est requis';
+                        return l10n.titleIsRequired;
                       }
                       return null;
                     },
@@ -118,8 +123,8 @@ class _RapportViewState extends State<RapportView>
                         ),
                       ),
                       const SizedBox(width: 12),
-                      const Text(
-                        'Contenu',
+                      Text(
+                        l10n.content,
                         style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.bold,
@@ -172,9 +177,9 @@ class _RapportViewState extends State<RapportView>
                               focusNode: _editorFocusNode,
                               scrollController: _editorScrollController,
                               controller: _controller,
-                              config: const QuillEditorConfig(
+                              config: QuillEditorConfig(
                                 placeholder:
-                                    'Saisissez le contenu du rapport...',
+                                    l10n.enterTheReportContent,
                               ),
                             ),
                           ),
@@ -228,7 +233,7 @@ class _RapportViewState extends State<RapportView>
                     if (!context.mounted) return;
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
-                        content: const Text('Rapport créé avec succès'),
+                        content: Text(l10n.reportSaved),
                         backgroundColor: AppColors.success,
                         behavior: SnackBarBehavior.fixed,
                         shape: RoundedRectangleBorder(
@@ -241,8 +246,8 @@ class _RapportViewState extends State<RapportView>
                     _logger.log(Level.SEVERE, 'Error creating rapport: $e');
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
-                        content: const Text(
-                            'Erreur lors de la création du rapport.'),
+                        content: Text(
+                            l10n.unableToCreateTheReport),
                         backgroundColor: AppColors.error,
                         behavior: SnackBarBehavior.fixed,
                         shape: RoundedRectangleBorder(
@@ -254,7 +259,7 @@ class _RapportViewState extends State<RapportView>
                 }
               },
               icon: const Icon(Icons.save),
-              label: const Text('Enregistrer le rapport'),
+              label: Text(l10n.saveTheReport),
             ),
           ),
         ),
@@ -281,8 +286,8 @@ class _RapportViewState extends State<RapportView>
               ),
             ),
             const SizedBox(width: 12),
-            const Text(
-              'Pièce jointe',
+            Text(
+              l10n.attachment,
               style: TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.bold,
@@ -313,7 +318,7 @@ class _RapportViewState extends State<RapportView>
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
-                        _selectedFile?.name ?? 'Aucun fichier sélectionné',
+                        _selectedFile?.name ?? l10n.noFileSelected,
                         overflow: TextOverflow.ellipsis,
                       ),
                     ),
@@ -330,7 +335,7 @@ class _RapportViewState extends State<RapportView>
             OutlinedButton.icon(
               onPressed: _pickFile,
               icon: const Icon(Icons.folder_open),
-              label: const Text('Choisir'),
+              label: Text(l10n.choose),
               style: OutlinedButton.styleFrom(
                 foregroundColor: AppColors.primary,
                 side: const BorderSide(color: AppColors.primary),
@@ -362,7 +367,7 @@ class _RapportViewState extends State<RapportView>
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: const Text('Erreur lors de la sélection du fichier'),
+            content: Text(l10n.unableToSelectTheFile),
             backgroundColor: AppColors.error,
             behavior: SnackBarBehavior.fixed,
             shape: RoundedRectangleBorder(
@@ -388,25 +393,24 @@ class _RapportViewState extends State<RapportView>
         final sanctions = tontineProvider.currentTontine?.sanctions ?? [];
 
         return Scaffold(
-          appBar: AppBar(
-            title: const Text('Rapports & Sanctions'),
-            backgroundColor: AppColors.primary,
-            foregroundColor: Colors.white,
-            elevation: 0,
+          appBar: AppHeader(
+            title: l10n.reportsPenalties,
+            showBack: true,
             bottom: TabBar(
               controller: _tabController,
               indicatorColor: Colors.white,
               labelColor: Colors.white,
-              unselectedLabelColor: Colors.white.withAlpha(150),
-              tabs: const [
+              unselectedLabelColor: Colors.white,
+              tabs: [
                 Tab(
                   icon: Icon(Icons.description),
-                  text: 'Rapports',
+                  text: l10n.reports,
                 ),
                 Tab(
                   icon: Icon(Icons.gavel),
-                  text: 'Sanctions',
+                  text: l10n.penalties,
                 ),
+                Tab(icon: const Icon(Icons.bar_chart), text: l10n.yearTab),
               ],
             ),
           ),
@@ -421,15 +425,15 @@ class _RapportViewState extends State<RapportView>
               // Tab Rapports
               rapports.isEmpty
                   ? _buildEmptyState(
-                      title: 'Aucun rapport',
+                      title: l10n.noReports,
                       message:
-                          'Il n\'y a pas encore de rapport de réunion.\nSeuls les membres du bureau peuvent créer des rapports.',
+                          l10n.thereIsNoMeetingReportYetOnly,
                       icon: Icons.description_outlined,
                       onActionPressed: canEdit
                           ? () =>
                               _showCreateRapportDialog(context, tontineProvider)
                           : null,
-                      actionLabel: canEdit ? 'Créer un rapport' : null,
+                      actionLabel: canEdit ? l10n.createAReport : null,
                     )
                   : ListView.builder(
                       itemCount: rapports.length,
@@ -442,15 +446,15 @@ class _RapportViewState extends State<RapportView>
               // Tab Sanctions
               sanctions.isEmpty
                   ? _buildEmptyState(
-                      title: 'Aucune sanction',
+                      title: l10n.noPenalties,
                       message:
-                          'Il n\'y a pas encore de sanction enregistrée.\nSeuls les membres du bureau peuvent créer des sanctions.',
+                          l10n.thereIsNoPenaltyRecordedYetOnly,
                       icon: Icons.gavel_outlined,
                       onActionPressed: canEdit
                           ? () => _showCreateSanctionDialog(
                               context, tontineProvider)
                           : null,
-                      actionLabel: canEdit ? 'Créer une sanction' : null,
+                      actionLabel: canEdit ? l10n.createAPenalty : null,
                     )
                   : ListView.builder(
                       itemCount: sanctions.length,
@@ -460,6 +464,24 @@ class _RapportViewState extends State<RapportView>
                         return _buildSanctionCard(sanction, tontineProvider);
                       },
                     ),
+              // Graphique de l'année
+              ListView(
+                padding: const EdgeInsets.all(16),
+                children: [
+                  if (tontineProvider.chartError)
+                    RetryCard(
+                      message: l10n.unableToLoadThePaymentsCheckYour,
+                      onRetry: () => tontineProvider.loadDepositsForYear(
+                        tontineProvider.currentTontine!.id,
+                        DateTime.now().year,
+                      ),
+                    )
+                  else
+                    AnnualMovementsChart(
+                      deposits: tontineProvider.chartDeposits,
+                    ),
+                ],
+              ),
                   ],
                 ),
               ),
@@ -518,8 +540,8 @@ class _RapportViewState extends State<RapportView>
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      const Text(
-                        'Nouvelle sanction',
+                      Text(
+                        l10n.newPenalty,
                         style: TextStyle(
                           fontSize: 20,
                           fontWeight: FontWeight.bold,
@@ -527,8 +549,8 @@ class _RapportViewState extends State<RapportView>
                       ),
                       ResponsiveSpacing(height: 16),
                       DropdownButtonFormField<int>(
-                        decoration: const InputDecoration(
-                          labelText: 'Membre',
+                        decoration: InputDecoration(
+                          labelText: l10n.member2,
                           border: OutlineInputBorder(
                             borderSide: BorderSide(color: AppColors.primary),
                           ),
@@ -543,14 +565,14 @@ class _RapportViewState extends State<RapportView>
                         }).toList(),
                         onChanged: (value) => selectedMemberId = value,
                         validator: (value) {
-                          if (value == null) return 'Sélectionnez un membre';
+                          if (value == null) return l10n.selectAMember;
                           return null;
                         },
                       ),
                       ResponsiveSpacing(height: 16),
                       DropdownButtonFormField<TypeSanction>(
-                        decoration: const InputDecoration(
-                          labelText: 'Type de sanction',
+                        decoration: InputDecoration(
+                          labelText: l10n.penaltyType,
                           border: OutlineInputBorder(
                             borderSide: BorderSide(color: AppColors.primary),
                           ),
@@ -571,14 +593,14 @@ class _RapportViewState extends State<RapportView>
                             child: TextFormField(
                               readOnly: true,
                               decoration: InputDecoration(
-                                labelText: 'Date de début',
+                                labelText: l10n.startDate,
                                 prefixIcon: const Icon(Icons.calendar_today),
                                 border: const OutlineInputBorder(
                                   borderSide:
                                       BorderSide(color: AppColors.primary),
                                 ),
                                 suffixText:
-                                    DateFormat('dd/MM/yyyy').format(startDate),
+                                    formatDate(startDate),
                               ),
                               onTap: () async {
                                 final DateTime? picked = await showDatePicker(
@@ -602,15 +624,15 @@ class _RapportViewState extends State<RapportView>
                             child: TextFormField(
                               readOnly: true,
                               decoration: InputDecoration(
-                                labelText: 'Date de fin (optionnel)',
+                                labelText: l10n.endDateOptional,
                                 prefixIcon: const Icon(Icons.calendar_today),
                                 border: const OutlineInputBorder(
                                   borderSide:
                                       BorderSide(color: AppColors.primary),
                                 ),
                                 suffixText: endDate != null
-                                    ? DateFormat('dd/MM/yyyy').format(endDate!)
-                                    : 'Non définie',
+                                    ? formatDate(endDate!)
+                                    : l10n.notSet,
                               ),
                               onTap: () async {
                                 final DateTime? picked = await showDatePicker(
@@ -634,8 +656,8 @@ class _RapportViewState extends State<RapportView>
                       ResponsiveSpacing(height: 16),
                       TextFormField(
                         controller: descriptionController,
-                        decoration: const InputDecoration(
-                          labelText: 'Description',
+                        decoration: InputDecoration(
+                          labelText: l10n.description,
                           border: OutlineInputBorder(
                             borderSide: BorderSide(color: AppColors.primary),
                           ),
@@ -643,7 +665,7 @@ class _RapportViewState extends State<RapportView>
                         maxLines: 3,
                         validator: (value) {
                           if (value == null || value.isEmpty) {
-                            return 'La description est requise';
+                            return l10n.descriptionIsRequired;
                           }
                           return null;
                         },
@@ -654,8 +676,8 @@ class _RapportViewState extends State<RapportView>
                         children: [
                           TextButton(
                             onPressed: () => Navigator.pop(context),
-                            child: const Text(
-                              'Annuler',
+                            child: Text(
+                              l10n.cancel,
                               style: TextStyle(color: AppColors.primary),
                             ),
                           ),
@@ -686,8 +708,8 @@ class _RapportViewState extends State<RapportView>
                                   Navigator.pop(context);
                                   messenger.showSnackBar(
                                     SnackBar(
-                                      content: const Text(
-                                          'Sanction créée avec succès'),
+                                      content: Text(
+                                          l10n.penaltySaved),
                                       backgroundColor: AppColors.success,
                                       behavior: SnackBarBehavior.fixed,
                                       shape: RoundedRectangleBorder(
@@ -699,13 +721,13 @@ class _RapportViewState extends State<RapportView>
                                   if (!context.mounted) return;
                                   showAppSnackBar(
                                     context,
-                                    message: 'Erreur lors de la création',
+                                    message: l10n.creationFailed,
                                     backgroundColor: AppColors.error,
                                   );
                                 }
                               }
                             },
-                            child: const Text('Créer'),
+                            child: Text(l10n.create),
                           ),
                         ],
                       ),
@@ -859,8 +881,7 @@ class _RapportViewState extends State<RapportView>
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      DateFormat('dd/MM/yyyy à HH:mm')
-                          .format(rapport.createdAt),
+                      formatDateTime(rapport.createdAt),
                       style: const TextStyle(
                         fontSize: 12,
                         color: AppColors.textSecondary,
@@ -893,7 +914,7 @@ class _RapportViewState extends State<RapportView>
                 IconButton(
                   onPressed: () => _downloadAttachment(rapport.id, context),
                   icon: const Icon(Icons.download),
-                  tooltip: 'Télécharger',
+                  tooltip: l10n.download,
                 ),
             ],
           ),
@@ -929,8 +950,7 @@ class _RapportViewState extends State<RapportView>
               _getSanctionBadge(sanction.type),
               const Spacer(),
               Text(
-                DateFormat('dd/MM/yyyy')
-                    .format(sanction.startDate ?? DateTime.now()),
+                formatDate(sanction.startDate ?? DateTime.now()),
                 style: const TextStyle(
                   fontSize: 12,
                   color: AppColors.textSecondary,
@@ -940,18 +960,18 @@ class _RapportViewState extends State<RapportView>
                 const SizedBox(width: 8),
                 Container(
                   decoration: BoxDecoration(
-                    color: Colors.red.withAlpha(20),
+                    color: AppColors.error.withAlpha(20),
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: IconButton(
                     icon: Icon(
                       Icons.delete_outline,
-                      color: Colors.red.shade600,
+                      color: AppColors.error,
                       size: 20,
                     ),
                     onPressed: () => _showDeleteSanctionConfirmation(
                         context, sanction, tontineProvider),
-                    tooltip: 'Supprimer la sanction',
+                    tooltip: l10n.deleteThePenalty,
                   ),
                 ),
               ],
@@ -991,39 +1011,39 @@ class _RapportViewState extends State<RapportView>
   String _getSanctionTypeName(TypeSanction type) {
     switch (type) {
       case TypeSanction.WARNING:
-        return 'Avertissement';
+        return l10n.warning;
       case TypeSanction.FINANCIAL:
-        return 'Sanction financière';
+        return l10n.financialPenalty;
       case TypeSanction.SUSPENSION:
-        return 'Suspension';
+        return l10n.suspension;
       case TypeSanction.EXCLUSION:
-        return 'Exclusion';
+        return l10n.exclusion;
     }
   }
 
   Widget _getSanctionBadge(TypeSanction type) {
     switch (type) {
       case TypeSanction.WARNING:
-        return const StatusBadge(
-          text: 'Avertissement',
+        return StatusBadge(
+          text: l10n.warning,
           color: AppColors.warning,
           icon: Icons.warning,
         );
       case TypeSanction.FINANCIAL:
-        return const StatusBadge(
-          text: 'Sanction financière',
+        return StatusBadge(
+          text: l10n.financialPenalty,
           color: AppColors.error,
           icon: Icons.monetization_on,
         );
       case TypeSanction.SUSPENSION:
-        return const StatusBadge(
-          text: 'Suspension',
+        return StatusBadge(
+          text: l10n.suspension,
           color: AppColors.error,
           icon: Icons.pause_circle,
         );
       case TypeSanction.EXCLUSION:
-        return const StatusBadge(
-          text: 'Exclusion',
+        return StatusBadge(
+          text: l10n.exclusion,
           color: AppColors.error,
           icon: Icons.block,
         );
@@ -1104,11 +1124,11 @@ class _RapportViewState extends State<RapportView>
           children: [
             Icon(
               Icons.warning,
-              color: Colors.red.shade600,
+              color: AppColors.error,
               size: 24,
             ),
             const SizedBox(width: 8),
-            const Text('Confirmation de suppression'),
+            Text(l10n.deletionConfirmation),
           ],
         ),
         content: Column(
@@ -1116,7 +1136,7 @@ class _RapportViewState extends State<RapportView>
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Êtes-vous sûr de vouloir supprimer cette sanction ?',
+              l10n.areYouSureYouWantToDelete,
               style: const TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.w500,
@@ -1134,19 +1154,19 @@ class _RapportViewState extends State<RapportView>
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Sanction à supprimer :',
+                    l10n.penaltyToDelete,
                     style: TextStyle(
                       fontWeight: FontWeight.w600,
-                      color: Colors.red.shade700,
+                      color: AppColors.error,
                     ),
                   ),
                   ResponsiveSpacing(height: 8),
                   Text(
-                      '• Membre : ${sanction.gulty.firstname} ${sanction.gulty.lastname}'),
-                  Text('• Type : ${_getSanctionTypeName(sanction.type)}'),
-                  Text('• Description : ${sanction.description}'),
+                      l10n.member3(sanction.gulty.firstname, sanction.gulty.lastname)),
+                  Text(l10n.type2(_getSanctionTypeName(sanction.type))),
+                  Text(l10n.description2(sanction.description)),
                   Text(
-                      '• Date : ${DateFormat('dd/MM/yyyy').format(sanction.startDate ?? DateTime.now())}'),
+                      l10n.date2(formatDate(sanction.startDate ?? DateTime.now()))),
                 ],
               ),
             ),
@@ -1155,8 +1175,8 @@ class _RapportViewState extends State<RapportView>
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(),
-            child: const Text(
-              'Annuler',
+            child: Text(
+              l10n.cancel,
               style: TextStyle(color: AppColors.textSecondary),
             ),
           ),
@@ -1164,10 +1184,10 @@ class _RapportViewState extends State<RapportView>
             onPressed: () =>
                 _handleDeleteSanction(context, sanction, tontineProvider),
             style: ElevatedButton.styleFrom(
-              backgroundColor: Colors.red.shade600,
+              backgroundColor: AppColors.error,
               foregroundColor: Colors.white,
             ),
-            child: const Text('Supprimer'),
+            child: Text(l10n.deleteLabel),
           ),
         ],
       ),
@@ -1184,12 +1204,12 @@ class _RapportViewState extends State<RapportView>
       showAppDialog(
         context: context,
         barrierDismissible: false,
-        builder: (BuildContext context) => const AlertDialog(
+        builder: (BuildContext context) => AlertDialog(
           content: Row(
             children: [
               CircularProgressIndicator(),
               SizedBox(width: 16),
-              Text('Suppression en cours...'),
+              Text(l10n.deleting2),
             ],
           ),
         ),
@@ -1203,7 +1223,7 @@ class _RapportViewState extends State<RapportView>
 
       messenger.showSnackBar(
         SnackBar(
-          content: const Text('Sanction supprimée avec succès'),
+          content: Text(l10n.penaltyDeleted),
           backgroundColor: AppColors.success,
           behavior: SnackBarBehavior.fixed,
           shape: RoundedRectangleBorder(
@@ -1217,7 +1237,7 @@ class _RapportViewState extends State<RapportView>
 
       messenger.showSnackBar(
         SnackBar(
-          content: Text('Erreur lors de la suppression : ${e.toString()}'),
+          content: Text(l10n.deletionFailed3(errorText(e))),
           backgroundColor: AppColors.error,
           behavior: SnackBarBehavior.fixed,
           shape: RoundedRectangleBorder(
@@ -1236,7 +1256,7 @@ class _RapportViewState extends State<RapportView>
           tontineProvider.currentTontine!.id, rapportId);
       if (!context.mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Téléchargement réussi')),
+        SnackBar(content: Text(l10n.downloadComplete)),
       );
       if (file != null) {
         OpenFile.open(file.path);
@@ -1245,7 +1265,7 @@ class _RapportViewState extends State<RapportView>
       if (!context.mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: const Text('Erreur lors du téléchargement'),
+          content: Text(l10n.downloadFailed),
           backgroundColor: AppColors.error,
           behavior: SnackBarBehavior.fixed,
           shape: RoundedRectangleBorder(

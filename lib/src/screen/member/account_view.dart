@@ -1,17 +1,13 @@
+import '../../localization/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:tontine_v2/src/providers/event_provider.dart';
-import 'package:tontine_v2/src/providers/loan_provider.dart';
 import 'package:tontine_v2/src/providers/models/enum/role.dart';
 import 'package:tontine_v2/src/providers/models/enum/tontine_status.dart';
 import 'package:tontine_v2/src/providers/models/member.dart';
-import 'package:tontine_v2/src/providers/models/tontine.dart';
 import 'package:tontine_v2/src/providers/auth_provider.dart';
-import 'package:tontine_v2/src/providers/notification_provider.dart';
 import 'package:tontine_v2/src/providers/tontine_provider.dart';
 import 'package:tontine_v2/src/widgets/menu_widget.dart';
 import 'package:tontine_v2/src/widgets/status_badge.dart';
-import '../tontine/select_tontine_view.dart';
 import '../../widgets/responsive_padding.dart';
 import '../../utils/responsive_helper.dart';
 import '../../theme/app_theme.dart';
@@ -19,6 +15,11 @@ import '../services/dto/member_dto.dart';
 import '../services/dto/password_dto.dart';
 import '../services/member_service.dart';
 import '../../utils/dialog_utils.dart';
+import '../../widgets/app_header.dart';
+import '../../widgets/change_tontine.dart';
+import '../../widgets/logout_dialog.dart';
+import '../tontine/setting_tontine_view.dart';
+import 'language_section.dart';
 import 'privacy_section.dart';
 
 class AccountView extends StatefulWidget {
@@ -44,8 +45,10 @@ class _AccountViewState extends State<AccountView> {
   }
 
   void _initializeControllers() {
-    final member =
-        Provider.of<AuthProvider>(context, listen: false).currentUser;
+    final member = Provider.of<AuthProvider>(
+      context,
+      listen: false,
+    ).currentUser;
     _firstnameController = TextEditingController(text: member?.firstname ?? '');
     _lastnameController = TextEditingController(text: member?.lastname ?? '');
     _emailController = TextEditingController(text: member?.email ?? '');
@@ -70,9 +73,7 @@ class _AccountViewState extends State<AccountView> {
         if (authProvider.isLoading) {
           return Scaffold(
             backgroundColor: AppColors.background,
-            body: const Center(
-              child: CircularProgressIndicator(),
-            ),
+            body: const Center(child: CircularProgressIndicator()),
           );
         }
 
@@ -82,12 +83,7 @@ class _AccountViewState extends State<AccountView> {
 
         return Scaffold(
           backgroundColor: AppColors.background,
-          appBar: AppBar(
-            title: const Text('Mon compte'),
-            backgroundColor: AppColors.primary,
-            elevation: 0,
-            iconTheme: const IconThemeData(color: Colors.white),
-          ),
+          appBar: AppHeader(title: l10n.account),
           body: SingleChildScrollView(
             padding: ResponsiveHelper.getAdaptivePadding(context, all: 16.0),
             child: Column(
@@ -98,6 +94,8 @@ class _AccountViewState extends State<AccountView> {
                 _buildActiveTontineSection(context),
                 ResponsiveSpacing(height: 16),
                 _buildPasswordSection(context),
+                ResponsiveSpacing(height: 16),
+                const LanguageSection(),
                 ResponsiveSpacing(height: 16),
                 const PrivacySection(),
                 ResponsiveSpacing(height: 16),
@@ -112,7 +110,10 @@ class _AccountViewState extends State<AccountView> {
   }
 
   Widget _buildUserInfoSection(
-      BuildContext context, Member? member, bool isPresident) {
+    BuildContext context,
+    Member? member,
+    bool isPresident,
+  ) {
     final cardPadding = ResponsiveHelper.getAdaptivePadding(context, all: 20.0);
     final iconPadding = ResponsiveHelper.getAdaptivePadding(context, all: 8.0);
     final iconSize = ResponsiveHelper.getAdaptiveIconSize(context, base: 20.0);
@@ -125,19 +126,9 @@ class _AccountViewState extends State<AccountView> {
     );
 
     return Card(
-      elevation: 3,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       child: Container(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(16),
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [
-              Colors.white,
-              Colors.grey.shade50,
-            ],
-          ),
         ),
         child: Stack(
           children: [
@@ -161,14 +152,14 @@ class _AccountViewState extends State<AccountView> {
                         ),
                       ),
                       SizedBox(width: spacing),
-                      Text(
-                        'Informations personnelles',
+                      Expanded(child: Text(
+                        l10n.personalInformation,
                         style: TextStyle(
                           fontSize: fontSize,
                           fontWeight: FontWeight.bold,
                           color: AppColors.textPrimary,
                         ),
-                      ),
+                      )),
                     ],
                   ),
                   const SizedBox(height: 20),
@@ -205,7 +196,9 @@ class _AccountViewState extends State<AccountView> {
                             const SizedBox(height: 4),
                             Container(
                               padding: const EdgeInsets.symmetric(
-                                  horizontal: 8, vertical: 4),
+                                horizontal: 8,
+                                vertical: 4,
+                              ),
                               decoration: BoxDecoration(
                                 color: isPresident
                                     ? AppColors.primary.withAlpha(20)
@@ -213,7 +206,7 @@ class _AccountViewState extends State<AccountView> {
                                 borderRadius: BorderRadius.circular(12),
                               ),
                               child: Text(
-                                isPresident ? 'Président' : 'Membre',
+                                isPresident ? l10n.president : l10n.member2,
                                 style: TextStyle(
                                   fontSize: 12,
                                   fontWeight: FontWeight.w600,
@@ -231,13 +224,22 @@ class _AccountViewState extends State<AccountView> {
                   const SizedBox(height: 20),
                   // Informations détaillées
                   _buildInfoRow(
-                      Icons.email, 'Email', member?.email ?? 'Non renseigné'),
+                    Icons.email,
+                    l10n.email,
+                    member?.email ?? l10n.notProvided2,
+                  ),
                   const SizedBox(height: 12),
-                  _buildInfoRow(Icons.phone, 'Téléphone',
-                      member?.phone ?? 'Non renseigné'),
+                  _buildInfoRow(
+                    Icons.phone,
+                    l10n.phone,
+                    member?.phone ?? l10n.notProvided2,
+                  ),
                   const SizedBox(height: 12),
-                  _buildInfoRow(Icons.location_on, 'Pays',
-                      member?.country ?? 'Non renseigné'),
+                  _buildInfoRow(
+                    Icons.location_on,
+                    l10n.country,
+                    member?.country ?? l10n.notProvided2,
+                  ),
                 ],
               ),
             ),
@@ -270,11 +272,7 @@ class _AccountViewState extends State<AccountView> {
             color: AppColors.tertiary.withAlpha(20),
             borderRadius: BorderRadius.circular(6),
           ),
-          child: Icon(
-            icon,
-            color: AppColors.tertiary,
-            size: 16,
-          ),
+          child: Icon(icon, color: AppColors.tertiary, size: 16),
         ),
         const SizedBox(width: 12),
         Expanded(
@@ -320,22 +318,12 @@ class _AccountViewState extends State<AccountView> {
     return Consumer<TontineProvider>(
       builder: (context, tontineProvider, child) {
         final currentTontine = tontineProvider.currentTontine;
+        final userId = context.read<AuthProvider>().currentUser?.id;
 
         return Card(
-          elevation: 3,
-          shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
           child: Container(
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(16),
-              gradient: LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [
-                  Colors.white,
-                  Colors.grey.shade50,
-                ],
-              ),
             ),
             child: Padding(
               padding: cardPadding,
@@ -357,14 +345,14 @@ class _AccountViewState extends State<AccountView> {
                         ),
                       ),
                       SizedBox(width: spacing),
-                      Text(
-                        'Tontine active',
+                      Expanded(child: Text(
+                        l10n.activeTontine,
                         style: TextStyle(
                           fontSize: fontSize,
                           fontWeight: FontWeight.bold,
                           color: AppColors.textPrimary,
                         ),
-                      ),
+                      )),
                     ],
                   ),
                   ResponsiveSpacing(height: 16),
@@ -382,8 +370,8 @@ class _AccountViewState extends State<AccountView> {
                       children: [
                         StatusBadge(
                           text: currentTontine.status == TontineStatus.CLOSED
-                              ? 'Clôturée'
-                              : 'Active',
+                              ? l10n.closed
+                              : l10n.active,
                           color: currentTontine.status == TontineStatus.CLOSED
                               ? AppColors.textSecondary
                               : AppColors.success,
@@ -393,7 +381,7 @@ class _AccountViewState extends State<AccountView> {
                         ),
                         const SizedBox(width: 12),
                         Text(
-                          '${currentTontine.members.length} membres',
+                          l10n.members2(currentTontine.members.length),
                           style: const TextStyle(
                             fontSize: 14,
                             color: AppColors.textSecondary,
@@ -403,7 +391,7 @@ class _AccountViewState extends State<AccountView> {
                     ),
                   ] else
                     Text(
-                      'Aucune tontine sélectionnée',
+                      l10n.noTontineSelected,
                       style: TextStyle(
                         fontSize: 14,
                         color: AppColors.textSecondary,
@@ -414,23 +402,14 @@ class _AccountViewState extends State<AccountView> {
                   SizedBox(
                     width: double.infinity,
                     child: OutlinedButton.icon(
-                      onPressed: () {
-                        if (currentTontine != null) {
-                          _showChangeTontineConfirmation(
-                            context,
-                            tontineProvider,
-                            currentTontine,
-                          );
-                        } else {
-                          _handleChangeTontine(context, tontineProvider);
-                        }
-                      },
+                      onPressed: () => changeTontine(context),
                       icon: Icon(Icons.swap_horiz, color: AppColors.primary),
-                      label: const Text('Changer de tontine'),
+                      label: Text(l10n.switchTontine),
                       style: OutlinedButton.styleFrom(
                         foregroundColor: AppColors.primary,
-                        side:
-                            BorderSide(color: AppColors.primary.withAlpha(180)),
+                        side: BorderSide(
+                          color: AppColors.primary.withAlpha(180),
+                        ),
                         padding: const EdgeInsets.symmetric(vertical: 14),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(12),
@@ -438,73 +417,30 @@ class _AccountViewState extends State<AccountView> {
                       ),
                     ),
                   ),
+                  if (currentTontine != null &&
+                      canOpenSettings(tontineProvider, userId)) ...[
+                    const SizedBox(height: 8),
+                    SizedBox(
+                      width: double.infinity,
+                      child: OutlinedButton.icon(
+                        onPressed: () => Navigator.pushNamed(
+                          context,
+                          SettingTontineView.routeName,
+                        ),
+                        icon: const Icon(Icons.settings_outlined),
+                        label: Text(l10n.tontineSettings),
+                        style: OutlinedButton.styleFrom(
+                          minimumSize: const Size.fromHeight(48),
+                        ),
+                      ),
+                    ),
+                  ],
                 ],
               ),
             ),
           ),
         );
       },
-    );
-  }
-
-  void _showChangeTontineConfirmation(
-    BuildContext context,
-    TontineProvider tontineProvider,
-    Tontine currentTontine,
-  ) {
-    showDialog<void>(
-      context: context,
-      builder: (BuildContext dialogContext) => AlertDialog(
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-        ),
-        title: Row(
-          children: [
-            Icon(Icons.help_outline, color: AppColors.primary, size: 26),
-            const SizedBox(width: 8),
-            const Expanded(
-              child: Text('Changer de tontine ?'),
-            ),
-          ],
-        ),
-        content: Text(
-          'Vous allez quitter « ${currentTontine.title} » et choisir une autre tontine. '
-          'Confirmez-vous ?',
-          style: const TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.w500,
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(dialogContext).pop(),
-            child: const Text(
-              'Annuler',
-              style: TextStyle(color: AppColors.textSecondary),
-            ),
-          ),
-          FilledButton(
-            onPressed: () {
-              Navigator.of(dialogContext).pop();
-              _handleChangeTontine(context, tontineProvider);
-            },
-            child: const Text('Confirmer'),
-          ),
-        ],
-      ),
-    );
-  }
-
-  void _handleChangeTontine(
-      BuildContext context, TontineProvider tontineProvider) {
-    tontineProvider.clearCurrentTontineSelection(
-      eventProvider: context.read<EventProvider>(),
-      loanProvider: context.read<LoanProvider>(),
-      notificationProvider: context.read<NotificationProvider>(),
-    );
-    Navigator.of(context).pushNamedAndRemoveUntil(
-      SelectTontineView.routeName,
-      (route) => false,
     );
   }
 
@@ -526,19 +462,9 @@ class _AccountViewState extends State<AccountView> {
     );
 
     return Card(
-      elevation: 3,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       child: Container(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(16),
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [
-              Colors.white,
-              Colors.grey.shade50,
-            ],
-          ),
         ),
         child: Padding(
           padding: cardPadding,
@@ -560,14 +486,14 @@ class _AccountViewState extends State<AccountView> {
                     ),
                   ),
                   SizedBox(width: spacing),
-                  Text(
-                    'Sécurité',
+                  Expanded(child: Text(
+                    l10n.security,
                     style: TextStyle(
                       fontSize: fontSize,
                       fontWeight: FontWeight.bold,
                       color: AppColors.textPrimary,
                     ),
-                  ),
+                  )),
                 ],
               ),
               ResponsiveSpacing(height: 16),
@@ -581,32 +507,32 @@ class _AccountViewState extends State<AccountView> {
                     width: 1,
                   ),
                 ),
-                child: ListTile(
-                  contentPadding: listTilePadding,
-                  leading: Icon(
-                    Icons.key,
-                    color: AppColors.primary,
-                  ),
-                  title: const Text(
-                    'Modifier le mot de passe',
-                    style: TextStyle(
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.textPrimary,
+                child: Material(
+                  type: MaterialType.transparency,
+                  child: ListTile(
+                    contentPadding: listTilePadding,
+                    leading: Icon(Icons.key, color: AppColors.primary),
+                    title: Text(
+                      l10n.changeThePassword,
+                      style: TextStyle(
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.textPrimary,
+                      ),
                     ),
-                  ),
-                  subtitle: const Text(
-                    'Changer votre mot de passe de connexion',
-                    style: TextStyle(
-                      color: AppColors.textSecondary,
-                      fontSize: 12,
+                    subtitle: Text(
+                      l10n.changeThePasswordYouUseToSign,
+                      style: TextStyle(
+                        color: AppColors.textSecondary,
+                        fontSize: 12,
+                      ),
                     ),
+                    trailing: Icon(
+                      Icons.arrow_forward_ios,
+                      color: AppColors.primary,
+                      size: 16,
+                    ),
+                    onTap: () => _showChangePasswordDialog(),
                   ),
-                  trailing: Icon(
-                    Icons.arrow_forward_ios,
-                    color: AppColors.primary,
-                    size: 16,
-                  ),
-                  onTap: () => _showChangePasswordDialog(),
                 ),
               ),
             ],
@@ -629,19 +555,9 @@ class _AccountViewState extends State<AccountView> {
     );
 
     return Card(
-      elevation: 3,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       child: Container(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(16),
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [
-              Colors.white,
-              Colors.grey.shade50,
-            ],
-          ),
         ),
         child: Padding(
           padding: cardPadding,
@@ -663,14 +579,14 @@ class _AccountViewState extends State<AccountView> {
                     ),
                   ),
                   SizedBox(width: spacing),
-                  Text(
-                    'Déconnexion',
+                  Expanded(child: Text(
+                    l10n.signOut,
                     style: TextStyle(
                       fontSize: fontSize,
                       fontWeight: FontWeight.bold,
                       color: AppColors.textPrimary,
                     ),
-                  ),
+                  )),
                 ],
               ),
               ResponsiveSpacing(height: 16),
@@ -684,36 +600,36 @@ class _AccountViewState extends State<AccountView> {
                     width: 1,
                   ),
                 ),
-                child: ListTile(
-                  contentPadding: ResponsiveHelper.getAdaptivePadding(
-                    context,
-                    horizontal: 16.0,
-                    vertical: 8.0,
-                  ),
-                  leading: Icon(
-                    Icons.exit_to_app,
-                    color: AppColors.error,
-                  ),
-                  title: const Text(
-                    'Se déconnecter',
-                    style: TextStyle(
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.textPrimary,
+                child: Material(
+                  type: MaterialType.transparency,
+                  child: ListTile(
+                    contentPadding: ResponsiveHelper.getAdaptivePadding(
+                      context,
+                      horizontal: 16.0,
+                      vertical: 8.0,
                     ),
-                  ),
-                  subtitle: const Text(
-                    'Fermer votre session et retourner à l\'écran de connexion',
-                    style: TextStyle(
-                      color: AppColors.textSecondary,
-                      fontSize: 12,
+                    leading: Icon(Icons.exit_to_app, color: AppColors.error),
+                    title: Text(
+                      l10n.signOut2,
+                      style: TextStyle(
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.textPrimary,
+                      ),
                     ),
+                    subtitle: Text(
+                      l10n.closeYourSessionAndReturnToThe,
+                      style: TextStyle(
+                        color: AppColors.textSecondary,
+                        fontSize: 12,
+                      ),
+                    ),
+                    trailing: Icon(
+                      Icons.arrow_forward_ios,
+                      color: AppColors.error,
+                      size: 16,
+                    ),
+                    onTap: () => confirmLogout(context),
                   ),
-                  trailing: Icon(
-                    Icons.arrow_forward_ios,
-                    color: AppColors.error,
-                    size: 16,
-                  ),
-                  onTap: () => _showLogoutConfirmation(),
                 ),
               ),
             ],
@@ -738,7 +654,7 @@ class _AccountViewState extends State<AccountView> {
       context: context,
       builder: (BuildContext dialogContext) {
         return AlertDialog(
-          title: const Text('Éditer les informations personnelles'),
+          title: Text(l10n.editPersonalInformation),
           content: Form(
             key: _formKey,
             child: SingleChildScrollView(
@@ -747,11 +663,11 @@ class _AccountViewState extends State<AccountView> {
                 children: [
                   _buildStyledTextField(
                     controller: _firstnameController,
-                    labelText: 'Prénom',
+                    labelText: l10n.firstName,
                     icon: Icons.person,
                     validator: (value) {
                       if (value == null || value.isEmpty) {
-                        return 'Le prénom est requis';
+                        return l10n.firstNameIsRequired;
                       }
                       return null;
                     },
@@ -759,11 +675,11 @@ class _AccountViewState extends State<AccountView> {
                   const SizedBox(height: 16),
                   _buildStyledTextField(
                     controller: _lastnameController,
-                    labelText: 'Nom',
+                    labelText: l10n.lastName,
                     icon: Icons.person_outline,
                     validator: (value) {
                       if (value == null || value.isEmpty) {
-                        return 'Le nom est requis';
+                        return l10n.lastNameIsRequired;
                       }
                       return null;
                     },
@@ -771,16 +687,17 @@ class _AccountViewState extends State<AccountView> {
                   const SizedBox(height: 16),
                   _buildStyledTextField(
                     controller: _emailController,
-                    labelText: 'Email',
+                    labelText: l10n.email,
                     icon: Icons.email,
                     keyboardType: TextInputType.emailAddress,
                     validator: (value) {
                       if (value == null || value.isEmpty) {
-                        return 'L\'email est requis';
+                        return l10n.emailIsRequired;
                       }
-                      if (!RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$')
-                          .hasMatch(value)) {
-                        return 'Veuillez entrer un email valide';
+                      if (!RegExp(
+                        r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$',
+                      ).hasMatch(value)) {
+                        return l10n.pleaseEnterAValidEmail;
                       }
                       return null;
                     },
@@ -788,14 +705,14 @@ class _AccountViewState extends State<AccountView> {
                   const SizedBox(height: 16),
                   _buildStyledTextField(
                     controller: _phoneController,
-                    labelText: 'Téléphone',
+                    labelText: l10n.phone,
                     icon: Icons.phone,
                     keyboardType: TextInputType.phone,
                   ),
                   const SizedBox(height: 16),
                   _buildStyledTextField(
                     controller: _countryController,
-                    labelText: 'Pays',
+                    labelText: l10n.country,
                     icon: Icons.location_on,
                   ),
                 ],
@@ -805,14 +722,14 @@ class _AccountViewState extends State<AccountView> {
           actions: [
             TextButton(
               onPressed: () => Navigator.of(dialogContext).pop(),
-              child: const Text('Annuler'),
+              child: Text(l10n.cancel),
             ),
             FilledButton(
               onPressed: () => _saveProfile(
                 dialogContext: dialogContext,
                 messenger: messenger,
               ),
-              child: const Text('Sauvegarder'),
+              child: Text(l10n.save),
             ),
           ],
         );
@@ -851,11 +768,7 @@ class _AccountViewState extends State<AccountView> {
               color: AppColors.secondary.withAlpha(20),
               borderRadius: BorderRadius.circular(8),
             ),
-            child: Icon(
-              icon,
-              color: AppColors.secondary,
-              size: 20,
-            ),
+            child: Icon(icon, color: AppColors.secondary, size: 20),
           ),
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(12),
@@ -871,8 +784,10 @@ class _AccountViewState extends State<AccountView> {
           ),
           filled: true,
           fillColor: Colors.white,
-          contentPadding:
-              const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+          contentPadding: const EdgeInsets.symmetric(
+            horizontal: 16,
+            vertical: 16,
+          ),
         ),
       ),
     );
@@ -902,8 +817,8 @@ class _AccountViewState extends State<AccountView> {
         Navigator.of(dialogContext).pop();
         await authProvider.loadProfile();
         messenger.showSnackBar(
-          const SnackBar(
-            content: Text('Informations mises à jour avec succès'),
+          SnackBar(
+            content: Text(l10n.informationUpdated),
             backgroundColor: AppColors.success,
           ),
         );
@@ -911,46 +826,11 @@ class _AccountViewState extends State<AccountView> {
         if (!dialogContext.mounted) return;
         showAppSnackBar(
           dialogContext,
-          message: 'Erreur lors de la mise à jour',
+          message: l10n.updateFailed,
           backgroundColor: AppColors.error,
         );
       }
     }
-  }
-
-  void _showLogoutConfirmation() {
-    showDialog(
-      context: context,
-      builder: (BuildContext context) => AlertDialog(
-        title: const Text('Confirmation de déconnexion'),
-        content: const Text('Êtes-vous sûr de vouloir vous déconnecter ?'),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(),
-            child: const Text('Annuler'),
-          ),
-          FilledButton(
-            onPressed: () {
-              Navigator.of(context).pop();
-              final tontineProvider =
-                  Provider.of<TontineProvider>(context, listen: false);
-              tontineProvider.clearCurrentTontineSelection(
-                eventProvider: context.read<EventProvider>(),
-                loanProvider: context.read<LoanProvider>(),
-                notificationProvider: context.read<NotificationProvider>(),
-              );
-              Provider.of<AuthProvider>(context, listen: false).logout();
-              Navigator.of(context).pushNamedAndRemoveUntil(
-                '/login',
-                (route) => false,
-              );
-            },
-            style: FilledButton.styleFrom(backgroundColor: AppColors.error),
-            child: const Text('Déconnexion'),
-          ),
-        ],
-      ),
-    );
   }
 
   void _showChangePasswordDialog() {
@@ -1006,9 +886,9 @@ class _AccountViewState extends State<AccountView> {
                             ),
                           ),
                           const SizedBox(width: 12),
-                          const Expanded(
+                          Expanded(
                             child: Text(
-                              'Changer le mot de passe',
+                              l10n.changeYourPassword,
                               style: TextStyle(
                                 color: Colors.white,
                                 fontSize: 20,
@@ -1035,8 +915,8 @@ class _AccountViewState extends State<AccountView> {
                               // Mot de passe actuel
                               _buildPasswordField(
                                 controller: currentPasswordController,
-                                label: 'Mot de passe actuel',
-                                hint: 'Entrez votre mot de passe actuel',
+                                label: l10n.currentPassword,
+                                hint: l10n.enterYourCurrentPassword,
                                 icon: Icons.lock_outline,
                                 showPassword: showCurrentPassword,
                                 onToggleVisibility: () {
@@ -1046,7 +926,7 @@ class _AccountViewState extends State<AccountView> {
                                 },
                                 validator: (value) {
                                   if (value == null || value.isEmpty) {
-                                    return 'Le mot de passe actuel est requis';
+                                    return l10n.theCurrentPasswordIsRequired;
                                   }
                                   return null;
                                 },
@@ -1056,8 +936,8 @@ class _AccountViewState extends State<AccountView> {
                               // Nouveau mot de passe
                               _buildPasswordField(
                                 controller: newPasswordController,
-                                label: 'Nouveau mot de passe',
-                                hint: 'Entrez votre nouveau mot de passe',
+                                label: l10n.newPassword,
+                                hint: l10n.enterYourNewPassword,
                                 icon: Icons.lock,
                                 showPassword: showNewPassword,
                                 onToggleVisibility: () {
@@ -1067,10 +947,10 @@ class _AccountViewState extends State<AccountView> {
                                 },
                                 validator: (value) {
                                   if (value == null || value.isEmpty) {
-                                    return 'Le nouveau mot de passe est requis';
+                                    return l10n.theNewPasswordIsRequired;
                                   }
                                   if (value.length < 6) {
-                                    return 'Le mot de passe doit contenir au moins 6 caractères';
+                                    return l10n.thePasswordMustContainAtLeast6;
                                   }
                                   return null;
                                 },
@@ -1080,8 +960,8 @@ class _AccountViewState extends State<AccountView> {
                               // Confirmation du nouveau mot de passe
                               _buildPasswordField(
                                 controller: confirmPasswordController,
-                                label: 'Confirmer le nouveau mot de passe',
-                                hint: 'Confirmez votre nouveau mot de passe',
+                                label: l10n.confirmTheNewPassword,
+                                hint: l10n.confirmYourNewPassword,
                                 icon: Icons.lock_reset,
                                 showPassword: showConfirmPassword,
                                 onToggleVisibility: () {
@@ -1091,10 +971,10 @@ class _AccountViewState extends State<AccountView> {
                                 },
                                 validator: (value) {
                                   if (value == null || value.isEmpty) {
-                                    return 'La confirmation du mot de passe est requise';
+                                    return l10n.passwordConfirmationIsRequired;
                                   }
                                   if (value != newPasswordController.text) {
-                                    return 'Les mots de passe ne correspondent pas';
+                                    return l10n.thePasswordsDoNotMatch;
                                   }
                                   return null;
                                 },
@@ -1123,10 +1003,11 @@ class _AccountViewState extends State<AccountView> {
                                   : () => Navigator.pop(context),
                               style: OutlinedButton.styleFrom(
                                 side: const BorderSide(color: AppColors.border),
-                                padding:
-                                    const EdgeInsets.symmetric(vertical: 12),
+                                padding: const EdgeInsets.symmetric(
+                                  vertical: 12,
+                                ),
                               ),
-                              child: const Text('Annuler'),
+                              child: Text(l10n.cancel),
                             ),
                           ),
                           const SizedBox(width: 12),
@@ -1151,16 +1032,17 @@ class _AccountViewState extends State<AccountView> {
                                           );
 
                                           await Provider.of<AuthProvider>(
-                                                  context,
-                                                  listen: false)
-                                              .changePassword(passwordDto);
+                                            context,
+                                            listen: false,
+                                          ).changePassword(passwordDto);
 
                                           if (!context.mounted) return;
                                           Navigator.pop(context);
                                           messenger.showSnackBar(
-                                            const SnackBar(
+                                            SnackBar(
                                               content: Text(
-                                                  'Mot de passe modifié avec succès'),
+                                                l10n.passwordChanged,
+                                              ),
                                               backgroundColor:
                                                   AppColors.success,
                                             ),
@@ -1169,7 +1051,7 @@ class _AccountViewState extends State<AccountView> {
                                           if (!context.mounted) return;
                                           showAppSnackBar(
                                             context,
-                                            message: 'Erreur: ${e.toString()}',
+                                            message: l10n.error(errorText(e)),
                                             backgroundColor: AppColors.error,
                                           );
                                         } finally {
@@ -1184,11 +1066,12 @@ class _AccountViewState extends State<AccountView> {
                               style: FilledButton.styleFrom(
                                 backgroundColor: AppColors.primary,
                                 foregroundColor: Colors.white,
-                                padding:
-                                    const EdgeInsets.symmetric(vertical: 12),
+                                padding: const EdgeInsets.symmetric(
+                                  vertical: 12,
+                                ),
                               ),
                               child: isLoading
-                                  ? const Row(
+                                  ? Row(
                                       mainAxisAlignment:
                                           MainAxisAlignment.center,
                                       children: [
@@ -1201,10 +1084,10 @@ class _AccountViewState extends State<AccountView> {
                                           ),
                                         ),
                                         SizedBox(width: 8),
-                                        Text('Modification...'),
+                                        Text(l10n.updating),
                                       ],
                                     )
-                                  : const Text('Modifier le mot de passe'),
+                                  : Text(l10n.changeThePassword),
                             ),
                           ),
                         ],

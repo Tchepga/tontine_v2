@@ -1,3 +1,4 @@
+import '../../../localization/l10n.dart';
 import 'package:flutter/material.dart';
 import '../../../config/feature_flags.dart';
 import '../../../theme/app_theme.dart';
@@ -33,38 +34,38 @@ extension RoleExtension on Role {
   String get displayName {
     switch (this) {
       case Role.PRESIDENT:
-        return 'Président';
+        return l10n.president;
       case Role.VICE_PRESIDENT:
-        return 'Vice-président';
+        return l10n.vicePresident;
       case Role.ACCOUNT_MANAGER:
-        return 'Trésorier';
+        return l10n.treasurer;
       case Role.OFFICE_MANAGER:
-        return 'Gestionnaire';
+        return l10n.manager;
       case Role.SECRETARY:
-        return 'Secrétaire';
+        return l10n.secretary;
       case Role.TONTINARD:
-        return 'Membre';
+        return l10n.member2;
     }
   }
 
   String get description {
     switch (this) {
       case Role.PRESIDENT:
-        return 'Tous les droits - Gestion complète';
+        return l10n.allRightsFullManagement;
       case Role.VICE_PRESIDENT:
-        return 'Droits étendus (hors actions réservées au président)';
+        return l10n.extendedRightsExceptActionsReservedForThe;
       case Role.ACCOUNT_MANAGER:
-        return 'Gestion de la trésorerie';
+        return l10n.treasuryManagement;
       case Role.OFFICE_MANAGER:
         return kLoansEnabled
-            ? 'Validation des prêts'
-            : 'Gestion du bureau et des sanctions';
+            ? l10n.loanApproval
+            : l10n.committeeAndPenaltyManagement;
       case Role.SECRETARY:
-        return 'Gestion des rapports';
+        return l10n.reportManagement;
       case Role.TONTINARD:
         return kLoansEnabled
-            ? 'Consultation et demande de prêts'
-            : 'Consultation';
+            ? l10n.viewAndRequestLoans
+            : l10n.viewOnly;
     }
   }
 
@@ -90,7 +91,7 @@ extension RoleExtension on Role {
       case Role.PRESIDENT:
         return AppColors.primary;
       case Role.VICE_PRESIDENT:
-        return AppColors.primary.withValues(alpha: 0.75);
+        return AppColors.primaryDark;
       case Role.ACCOUNT_MANAGER:
         return AppColors.success;
       case Role.OFFICE_MANAGER:

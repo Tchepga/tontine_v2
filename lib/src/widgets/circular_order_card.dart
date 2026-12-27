@@ -1,5 +1,5 @@
+import '../localization/l10n.dart';
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 import '../providers/models/member.dart';
 import '../providers/models/tontine.dart';
 import '../theme/app_theme.dart';
@@ -37,7 +37,7 @@ String memberDisplayName(Member member) {
   if (name.isNotEmpty) return name;
   final username = member.user?.username?.trim();
   if (username != null && username.isNotEmpty) return username;
-  return 'Membre #${member.id ?? '?'}';
+  return l10n.member(member.id ?? '?');
 }
 
 String memberInitials(Member member) {
@@ -100,7 +100,7 @@ class CircularOrderCard extends StatelessWidget {
                 const Spacer(),
                 if (isCurrent || isNext)
                   _StatusChip(
-                    label: isCurrent ? 'Actuel' : 'Suivant',
+                    label: isCurrent ? l10n.current : l10n.next,
                     color: accent,
                   ),
               ],
@@ -141,14 +141,14 @@ class CircularOrderCard extends StatelessWidget {
               const SizedBox(height: 10),
               Row(
                 children: [
-                  Icon(Icons.event, size: 14, color: Colors.grey.shade600),
+                  Icon(Icons.event, size: 14, color: AppColors.textSecondary),
                   const SizedBox(width: 6),
                   Expanded(
                     child: Text(
-                      DateFormat('dd/MM/yyyy').format(partOrder.period!),
+                      formatDate(partOrder.period!),
                       style: TextStyle(
                         fontSize: 12,
-                        color: Colors.grey.shade600,
+                        color: AppColors.textSecondary,
                       ),
                     ),
                   ),
@@ -186,8 +186,6 @@ class CircularOrderGrid extends StatelessWidget {
 
     if (displayParts.isEmpty) {
       return Card(
-        elevation: 2,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 28),
           child: Column(
@@ -195,8 +193,8 @@ class CircularOrderGrid extends StatelessWidget {
               Icon(Icons.route_outlined,
                   size: 40, color: AppColors.textLight),
               const SizedBox(height: 12),
-              const Text(
-                'Aucun ordre de passage',
+              Text(
+                l10n.noPayoutOrder,
                 style: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.w600,
@@ -205,11 +203,11 @@ class CircularOrderGrid extends StatelessWidget {
               ),
               const SizedBox(height: 6),
               Text(
-                'Ajoutez une part pour définir qui reçoit le pot et quand.',
+                l10n.addAShareToSetWhoReceives,
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 13,
-                  color: Colors.grey.shade600,
+                  color: AppColors.textSecondary,
                 ),
               ),
             ],
@@ -219,8 +217,6 @@ class CircularOrderGrid extends StatelessWidget {
     }
 
     return Card(
-      elevation: 2,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       child: Padding(
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
         child: Column(
@@ -241,9 +237,9 @@ class CircularOrderGrid extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: 10),
-                const Expanded(
+                Expanded(
                   child: Text(
-                    'Calendrier des passages',
+                    l10n.payoutCalendar,
                     style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
@@ -252,21 +248,21 @@ class CircularOrderGrid extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  '${displayParts.length} part${displayParts.length > 1 ? 's' : ''}',
+                  l10n.shares(displayParts.length),
                   style: TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
-                    color: Colors.grey.shade600,
+                    color: AppColors.textSecondary,
                   ),
                 ),
               ],
             ),
             const SizedBox(height: 8),
             Text(
-              'Chaque ligne indique qui reçoit le pot et à quelle date.',
+              l10n.eachLineShowsWhoReceivesThePot,
               style: TextStyle(
                 fontSize: 12,
-                color: Colors.grey.shade600,
+                color: AppColors.textSecondary,
               ),
             ),
             const SizedBox(height: 12),
@@ -401,18 +397,17 @@ class _PartTimelineTile extends StatelessWidget {
                             Icon(
                               Icons.calendar_today_outlined,
                               size: 13,
-                              color: Colors.grey.shade600,
+                              color: AppColors.textSecondary,
                             ),
                             const SizedBox(width: 4),
                             Expanded(
                               child: Text(
                                 part.period != null
-                                    ? DateFormat('dd/MM/yyyy')
-                                        .format(part.period!)
-                                    : 'Date non définie',
+                                    ? formatDate(part.period!)
+                                    : l10n.dateNotSet,
                                 style: TextStyle(
                                   fontSize: 12,
-                                  color: Colors.grey.shade600,
+                                  color: AppColors.textSecondary,
                                 ),
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
@@ -427,10 +422,10 @@ class _PartTimelineTile extends StatelessWidget {
                     const SizedBox(width: 8),
                     _StatusChip(
                       label: isCurrent
-                          ? 'Actuel'
+                          ? l10n.current
                           : isNext
-                              ? 'Suivant'
-                              : 'Passé',
+                              ? l10n.next
+                              : l10n.done,
                       color: accent,
                     ),
                   ],

@@ -12,6 +12,7 @@ import 'src/services/sentry_context_service.dart';
 import 'src/services/token_storage.dart';
 
 import 'src/app.dart';
+import 'src/localization/l10n.dart';
 import 'src/providers/auth_provider.dart';
 import 'src/settings/settings_controller.dart';
 import 'src/settings/settings_service.dart';
@@ -41,6 +42,7 @@ Future<void> main() async {
   }
 
   await GetStorage.init();
+  AppLanguage.load();
   await TokenStorage.instance.init();
 
   Logger.root.level = kReleaseMode ? Level.WARNING : Level.ALL;

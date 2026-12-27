@@ -1,5 +1,6 @@
+import '../localization/l10n.dart';
+import '../theme/app_theme.dart';
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 import '../providers/models/part.dart';
 
 class PartsSchedule extends StatelessWidget {
@@ -14,10 +15,10 @@ class PartsSchedule extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Padding(
+          Padding(
             padding: EdgeInsets.all(16),
             child: Text(
-              'Calendrier des parts',
+              l10n.shareCalendar,
               style: TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
@@ -37,11 +38,11 @@ class PartsSchedule extends StatelessWidget {
                   title: Text(part.memberName),
                   subtitle: Text(
                     part.passageDate != null
-                        ? 'Passage le ${DateFormat('dd/MM/yyyy').format(part.passageDate!)}'
-                        : 'Date non définie',
+                        ? l10n.payoutOn(formatDate(part.passageDate!))
+                        : l10n.dateNotSet,
                   ),
                   trailing: part.isPassed
-                      ? const Icon(Icons.check_circle, color: Colors.green)
+                      ? const Icon(Icons.check_circle, color: AppColors.success)
                       : null,
                 );
               },

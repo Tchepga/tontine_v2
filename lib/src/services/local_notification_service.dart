@@ -1,3 +1,4 @@
+import '../localization/l10n.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:logging/logging.dart';
 import 'dart:async';
@@ -76,10 +77,10 @@ class LocalNotificationService {
   /// Créer les canaux de notification pour Android
   Future<void> _createNotificationChannels() async {
     // Canal principal pour les notifications de tontine
-    const androidChannel = AndroidNotificationChannel(
+    final androidChannel = AndroidNotificationChannel(
       'tontine_notifications',
-      'Tontine Notifications',
-      description: 'Notifications pour les événements de la tontine',
+      l10n.tontineNotifications,
+      description: l10n.notificationsAboutTontineEvents,
       importance: Importance.high,
       playSound: true,
       enableVibration: true,
@@ -141,10 +142,10 @@ class LocalNotificationService {
       final notificationId = _notificationId++;
 
       // Configuration Android avec canal de notification
-      const androidDetails = AndroidNotificationDetails(
+      final androidDetails = AndroidNotificationDetails(
         'tontine_notifications',
-        'Tontine Notifications',
-        channelDescription: 'Notifications pour les événements de la tontine',
+        l10n.tontineNotifications,
+        channelDescription: l10n.notificationsAboutTontineEvents,
         importance: Importance.high,
         priority: Priority.high,
         showWhen: true,
@@ -170,7 +171,7 @@ class LocalNotificationService {
         sound: 'default',
       );
 
-      const notificationDetails = NotificationDetails(
+      final notificationDetails = NotificationDetails(
         android: androidDetails,
         iOS: iosDetails,
         macOS: macosDetails,
@@ -202,8 +203,8 @@ class LocalNotificationService {
 
       final androidDetails = AndroidNotificationDetails(
         'tontine_notifications',
-        'Tontine Notifications',
-        channelDescription: 'Notifications pour les événements de la tontine',
+        l10n.tontineNotifications,
+        channelDescription: l10n.notificationsAboutTontineEvents,
         importance: Importance.high,
         priority: Priority.high,
         showWhen: true,

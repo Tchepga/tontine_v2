@@ -1,3 +1,4 @@
+import '../../localization/l10n.dart';
 import 'package:tontine_v2/src/providers/models/enum/type_sanction.dart';
 
 import 'member.dart';
@@ -29,7 +30,7 @@ class Sanction {
       endDate: json['endDate'] != null ? DateTime.parse(json['endDate']) : null,
       // Les anciennes sanctions ont été enregistrées sans leur membre.
       gulty: Member.fromJson(json['gulty'] ??
-          const {'firstname': 'Membre', 'lastname': 'non renseigné'}),
+          {'firstname': l10n.member2, 'lastname': l10n.notProvided}),
     );
   }
 }

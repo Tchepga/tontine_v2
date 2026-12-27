@@ -1,3 +1,4 @@
+import '../../../localization/l10n.dart';
 enum DepositType {
   COTISATION,
   FOND,
@@ -20,9 +21,9 @@ extension DepositTypeExtension on DepositType {
   String get displayName {
     switch (this) {
       case DepositType.COTISATION:
-        return 'Cotisation';
+        return l10n.contribution;
       case DepositType.FOND:
-        return 'Fond';
+        return l10n.fund;
     }
   }
 }

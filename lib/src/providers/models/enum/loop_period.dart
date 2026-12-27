@@ -1,14 +1,15 @@
+import '../../../localization/l10n.dart';
 enum LoopPeriod { DAILY, WEEKLY, MONTHLY }
 
 extension LoopPeriodExtension on LoopPeriod {
   String get displayName {
     switch (this) {
       case LoopPeriod.DAILY:
-        return 'Journalier';
+        return l10n.daily;
       case LoopPeriod.WEEKLY:
-        return 'Hebdo';
+        return l10n.weekly;
       case LoopPeriod.MONTHLY:
-        return 'Mensuel';
+        return l10n.monthly;
     }
   }
 }

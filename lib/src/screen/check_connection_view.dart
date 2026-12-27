@@ -1,3 +1,5 @@
+import '../localization/l10n.dart';
+import '../theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:logging/logging.dart';
 import 'services/app_service.dart';
@@ -70,22 +72,22 @@ class _CheckConnectionViewState extends State<CheckConnectionView> {
               if (_isLoading) ...[
                 const CircularProgressIndicator(),
                 const SizedBox(height: 20),
-                const Text('Vérification de la connexion...'),
+                Text(l10n.checkingTheConnection),
               ] else if (_hasError) ...[
                 const Icon(
                   Icons.error_outline,
-                  color: Colors.red,
+                  color: AppColors.error,
                   size: 60,
                 ),
                 const SizedBox(height: 20),
-                const Text(
-                  'Problème de connexion ou service indisponible',
+                Text(
+                  l10n.connectionProblemOrServiceUnavailable,
                   textAlign: TextAlign.center,
                   style: TextStyle(fontSize: 18),
                 ),
                 const SizedBox(height: 10),
-                const Text(
-                  'Veuillez vérifier votre connexion et réessayer plus tard',
+                Text(
+                  l10n.pleaseCheckYourConnectionAndTryAgain,
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 30),
@@ -97,7 +99,7 @@ class _CheckConnectionViewState extends State<CheckConnectionView> {
                     });
                     _checkConnection();
                   },
-                  child: const Text('Réessayer'),
+                  child: Text(l10n.tryAgain),
                 ),
               ],
             ],

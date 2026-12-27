@@ -1,12 +1,13 @@
+import '../../../localization/l10n.dart';
 enum MovementType { ROTATIVE, CUMULATIVE }
 
 extension MovementTypeExtension on MovementType {
   String get displayName {
     switch (this) {
       case MovementType.ROTATIVE:
-        return 'Rotative';
+        return l10n.rotating;
       case MovementType.CUMULATIVE:
-        return 'Cumulative';
+        return l10n.cumulative;
     }
   }
 }

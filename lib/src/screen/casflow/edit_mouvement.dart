@@ -1,3 +1,4 @@
+import '../../localization/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
@@ -97,7 +98,7 @@ class _EditMouvementState extends State<EditMouvement> {
     final name =
         '${member.firstname ?? ''} ${member.lastname ?? ''}'.trim();
     if (name.isNotEmpty) return name;
-    return member.user?.username ?? 'Membre #${member.id ?? '?'}';
+    return member.user?.username ?? l10n.member(member.id ?? '?');
   }
 
   String _initials(Member member) {
@@ -228,10 +229,10 @@ class _EditMouvementState extends State<EditMouvement> {
           backgroundColor: AppColors.background,
           appBar: AppBar(
             title: Text(_isEditing
-                ? 'Modifier le mouvement'
+                ? l10n.editTheTransaction
                 : (canManage && _selectedReason != DepositReason.VERSEMENT
-                    ? 'Nouveau mouvement'
-                    : 'Nouveau versement')),
+                    ? l10n.newTransaction
+                    : l10n.newPayment)),
             backgroundColor: AppColors.primary,
             foregroundColor: Colors.white,
           ),
@@ -244,7 +245,7 @@ class _EditMouvementState extends State<EditMouvement> {
                 const SizedBox(height: 16),
                 if (canManage && !_isEditing) ...[
                   _SectionCard(
-                    title: 'Qui verse ?',
+                    title: l10n.whoIsPaying,
                     child: Column(
                       children: [
                         SegmentedButton<_DepositTargetMode>(
@@ -256,18 +257,18 @@ class _EditMouvementState extends State<EditMouvement> {
                               EdgeInsets.symmetric(horizontal: 8),
                             ),
                           ),
-                          segments: const [
+                          segments: [
                             ButtonSegment(
                               value: _DepositTargetMode.myself,
-                              label: Text('Moi'),
+                              label: Text(l10n.me),
                             ),
                             ButtonSegment(
                               value: _DepositTargetMode.oneMember,
-                              label: Text('1 membre'),
+                              label: Text(l10n.text1Member),
                             ),
                             ButtonSegment(
                               value: _DepositTargetMode.severalMembers,
-                              label: Text('Plusieurs'),
+                              label: Text(l10n.several),
                             ),
                           ],
                           selected: {_targetMode},
@@ -315,7 +316,7 @@ class _EditMouvementState extends State<EditMouvement> {
                           TextField(
                             controller: _memberSearchController,
                             decoration: InputDecoration(
-                              labelText: 'Rechercher un membre',
+                              labelText: l10n.searchForAMember,
                               prefixIcon: const Icon(Icons.search),
                               border: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(12),
@@ -330,10 +331,10 @@ class _EditMouvementState extends State<EditMouvement> {
                             Padding(
                               padding: const EdgeInsets.only(bottom: 8),
                               child: Text(
-                                'Cochez les membres qui ont versé le même montant.',
+                                l10n.tickTheMembersWhoPaidTheSame,
                                 style: TextStyle(
                                   fontSize: 12,
-                                  color: Colors.grey.shade600,
+                                  color: AppColors.textSecondary,
                                 ),
                               ),
                             ),
@@ -397,7 +398,7 @@ class _EditMouvementState extends State<EditMouvement> {
                   const SizedBox(height: 16),
                 ] else ...[
                   _SectionCard(
-                    title: 'Bénéficiaire',
+                    title: l10n.beneficiary,
                     child: _MemberTile(
                       member: (_isEditing
                               ? _selectedAuthor
@@ -425,15 +426,15 @@ class _EditMouvementState extends State<EditMouvement> {
                   const SizedBox(height: 16),
                 ],
                 _SectionCard(
-                  title: 'Montant',
+                  title: l10n.amount,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       TextFormField(
                         controller: _amountController,
                         decoration: InputDecoration(
-                          labelText: 'Montant versé',
-                          hintText: 'Ex. 10000',
+                          labelText: l10n.amountPaid,
+                          hintText: l10n.eG10000,
                           prefixIcon: const Icon(Icons.payments_outlined),
                           suffixText: currency.displayName,
                           border: OutlineInputBorder(
@@ -451,10 +452,10 @@ class _EditMouvementState extends State<EditMouvement> {
                       if (suggested != null) ...[
                         const SizedBox(height: 8),
                         Text(
-                          'Dernière cotisation : ${CurrencyUtils.formatAmountForCard(suggested, currency)}',
+                          l10n.lastContribution(CurrencyUtils.formatAmountForCard(suggested, currency)),
                           style: TextStyle(
                             fontSize: 12,
-                            color: Colors.grey.shade600,
+                            color: AppColors.textSecondary,
                           ),
                         ),
                       ],
@@ -495,14 +496,14 @@ class _EditMouvementState extends State<EditMouvement> {
                         borderRadius: BorderRadius.circular(12),
                         child: InputDecorator(
                           decoration: InputDecoration(
-                            labelText: 'Date du versement',
+                            labelText: l10n.paymentDate,
                             prefixIcon: const Icon(Icons.event),
                             border: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(12),
                             ),
                           ),
                           child: Text(
-                            DateFormat('dd/MM/yyyy').format(_selectedDate),
+                            formatDate(_selectedDate),
                             style: const TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.w600,
@@ -517,7 +518,7 @@ class _EditMouvementState extends State<EditMouvement> {
                 if (canManage) ...[
                   const SizedBox(height: 16),
                   _SectionCard(
-                    title: 'Type de mouvement',
+                    title: l10n.transactionType,
                     child: Wrap(
                       spacing: 8,
                       runSpacing: 8,
@@ -587,13 +588,13 @@ class _EditMouvementState extends State<EditMouvement> {
   }
 
   String _submitLabel(bool canManage) {
-    if (_isEditing) return 'Enregistrer les modifications';
+    if (_isEditing) return l10n.saveChanges;
     if (canManage &&
         _targetMode == _DepositTargetMode.severalMembers &&
         _selectedMemberIds.length > 1) {
-      return 'Enregistrer ${_selectedMemberIds.length} versements';
+      return l10n.savePayments(_selectedMemberIds.length);
     }
-    return 'Enregistrer le versement';
+    return l10n.saveThePayment;
   }
 
   Future<void> _pickDate(BuildContext context) async {
@@ -603,8 +604,8 @@ class _EditMouvementState extends State<EditMouvement> {
       initialDate: _selectedDate,
       firstDate: DateTime(now.year - 2),
       lastDate: DateTime(now.year + 1, now.month, now.day),
-      helpText: 'Date du versement',
-      cancelText: 'Annuler',
+      helpText: l10n.paymentDate,
+      cancelText: l10n.cancel,
       confirmText: 'OK',
     );
     if (picked != null && mounted) {
@@ -630,8 +631,8 @@ class _EditMouvementState extends State<EditMouvement> {
       if (amount == null) {
         if (!context.mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Montant invalide'),
+          SnackBar(
+            content: Text(l10n.invalidAmount),
             backgroundColor: AppColors.error,
           ),
         );
@@ -652,8 +653,8 @@ class _EditMouvementState extends State<EditMouvement> {
         if (id == null) {
           if (!context.mounted) return;
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('Sélectionnez un membre'),
+            SnackBar(
+              content: Text(l10n.selectAMember),
               backgroundColor: AppColors.warning,
             ),
           );
@@ -664,8 +665,8 @@ class _EditMouvementState extends State<EditMouvement> {
         if (_selectedMemberIds.isEmpty) {
           if (!context.mounted) return;
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('Sélectionnez au moins un membre'),
+            SnackBar(
+              content: Text(l10n.selectAtLeastOneMember),
               backgroundColor: AppColors.warning,
             ),
           );
@@ -713,10 +714,10 @@ class _EditMouvementState extends State<EditMouvement> {
           SnackBar(
             backgroundColor: AppColors.success,
             content: Text(_isEditing
-                ? 'Mouvement modifié avec succès'
+                ? l10n.transactionUpdated
                 : memberIds.length > 1
-                    ? '${memberIds.length} versements enregistrés'
-                    : 'Versement enregistré avec succès'),
+                    ? l10n.paymentsSaved(memberIds.length)
+                    : l10n.paymentSaved),
             behavior: SnackBarBehavior.floating,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(12),
@@ -728,7 +729,7 @@ class _EditMouvementState extends State<EditMouvement> {
         if (!context.mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('Erreur: $e'),
+            content: Text(l10n.error(errorText(e))),
             backgroundColor: AppColors.error,
           ),
         );
@@ -766,8 +767,8 @@ class _MonthBanner extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  'Cotisation du mois',
+                Text(
+                  l10n.contributionOfTheMonth,
                   style: TextStyle(
                     fontWeight: FontWeight.w700,
                     color: AppColors.textPrimary,
@@ -777,7 +778,7 @@ class _MonthBanner extends StatelessWidget {
                   monthLabel,
                   style: TextStyle(
                     fontSize: 13,
-                    color: Colors.grey.shade700,
+                    color: AppColors.textSecondary,
                   ),
                 ),
               ],
@@ -798,8 +799,6 @@ class _SectionCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
-      elevation: 2,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -868,7 +867,7 @@ class _MemberTile extends StatelessWidget {
                   selected
                       ? Icons.check_box
                       : Icons.check_box_outline_blank,
-                  color: selected ? AppColors.primary : Colors.grey,
+                  color: selected ? AppColors.primary : AppColors.textSecondary,
                 ),
                 const SizedBox(width: 8),
               ],
@@ -899,10 +898,10 @@ class _MemberTile extends StatelessWidget {
                     ),
                     if (paidThisMonth)
                       Text(
-                        'Déjà un versement ce mois-ci',
+                        l10n.alreadyAPaymentThisMonth,
                         style: TextStyle(
                           fontSize: 11,
-                          color: Colors.green.shade700,
+                          color: AppColors.success,
                         ),
                       ),
                   ],

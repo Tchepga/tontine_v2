@@ -1,3 +1,4 @@
+import '../../localization/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
@@ -12,6 +13,7 @@ import '../../providers/models/enum/system_type.dart';
 import '../../providers/models/member.dart';
 import '../../providers/models/tontine.dart';
 import '../../widgets/menu_widget.dart';
+import '../../widgets/app_header.dart';
 import '../../widgets/role_badge.dart';
 import '../../widgets/responsive_padding.dart';
 import '../../utils/responsive_helper.dart';
@@ -93,8 +95,8 @@ class _MemberViewState extends State<MemberView>
           SnackBar(
             content: Text(
               copyToClipboardOnError
-                  ? 'Partage impossible. Le message a été copié dans le presse-papiers.'
-                  : 'Partage impossible: ${e.message ?? e.code}',
+                  ? l10n.unableToShareTheMessageHasBeen
+                  : l10n.unableToShare(e.message ?? e.code),
             ),
             backgroundColor: AppColors.error,
           ),
@@ -110,8 +112,8 @@ class _MemberViewState extends State<MemberView>
           SnackBar(
             content: Text(
               copyToClipboardOnError
-                  ? 'Erreur lors du partage. Le message a été copié dans le presse-papiers.'
-                  : 'Erreur lors du partage: ${e.toString()}',
+                  ? l10n.sharingFailedTheMessageHasBeenCopied
+                  : l10n.sharingFailed(errorText(e)),
             ),
             backgroundColor: AppColors.error,
           ),
@@ -175,9 +177,9 @@ class _MemberViewState extends State<MemberView>
         if (currentTontine == null) {
           return Scaffold(
             backgroundColor: AppColors.background,
-            body: const Center(
+            body: Center(
               child: Text(
-                'Aucune tontine sélectionnée',
+                l10n.noTontineSelected,
                 style: TextStyle(
                   fontSize: 18,
                   color: AppColors.textSecondary,
@@ -189,19 +191,15 @@ class _MemberViewState extends State<MemberView>
 
         return Scaffold(
           backgroundColor: AppColors.background,
-          drawer: const AppDrawer(),
-          appBar: AppBar(
-            title: Text('Membres', style: TextStyle(color: Colors.white)),
-            backgroundColor: AppColors.primary,
-            elevation: 0,
-            iconTheme: const IconThemeData(color: Colors.white),
+          appBar: AppHeader(
+            title: l10n.members,
             actions: [
               if (isPresident && tontineProvider.canWriteToCurrentTontine)
                 IconButton(
                   onPressed: () =>
                       _shareInvitationLink(context, currentTontine),
                   icon: const Icon(Icons.share, color: Colors.white),
-                  tooltip: 'Partager le lien d\'invitation',
+                  tooltip: l10n.shareTheInvitationLink,
                 ),
             ],
             bottom: TabBar(
@@ -209,7 +207,7 @@ class _MemberViewState extends State<MemberView>
               indicatorColor: Colors.white,
               indicatorWeight: 3,
               labelColor: Colors.white,
-              unselectedLabelColor: Colors.white70,
+              unselectedLabelColor: Colors.white,
               labelStyle: const TextStyle(
                 fontWeight: FontWeight.bold,
                 fontSize: 14,
@@ -218,14 +216,14 @@ class _MemberViewState extends State<MemberView>
                 fontWeight: FontWeight.normal,
                 fontSize: 14,
               ),
-              tabs: const [
+              tabs: [
                 Tab(
                   icon: Icon(Icons.business),
-                  text: 'Bureau',
+                  text: l10n.committee,
                 ),
                 Tab(
                   icon: Icon(Icons.people),
-                  text: 'Membres',
+                  text: l10n.members,
                 ),
               ],
             ),
@@ -317,19 +315,9 @@ class _MemberViewState extends State<MemberView>
 
     return Card(
       margin: cardMargin,
-      elevation: 3,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       child: Container(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(16),
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [
-              Colors.white,
-              Colors.grey.shade50,
-            ],
-          ),
         ),
         child: Padding(
           padding: cardPadding,
@@ -352,7 +340,7 @@ class _MemberViewState extends State<MemberView>
                   ),
                   SizedBox(width: spacing),
                   Text(
-                    'Bureau de la tontine',
+                    l10n.tontineCommittee,
                     style: TextStyle(
                       fontSize: ResponsiveHelper.getAdaptiveValue(
                         context,
@@ -428,7 +416,7 @@ class _MemberViewState extends State<MemberView>
                 Text(
                   member != null
                       ? '${member.firstname} ${member.lastname}'
-                      : 'Non attribué',
+                      : l10n.notAssigned,
                   style: TextStyle(
                     fontSize: 12,
                     color: member != null
@@ -453,19 +441,9 @@ class _MemberViewState extends State<MemberView>
 
     return Card(
       margin: cardMargin,
-      elevation: 3,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       child: Container(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(16),
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [
-              Colors.white,
-              Colors.grey.shade50,
-            ],
-          ),
         ),
         child: Padding(
           padding: cardPadding,
@@ -474,14 +452,14 @@ class _MemberViewState extends State<MemberView>
             children: [
               _buildStatistic(
                 context,
-                'Total membres',
+                l10n.totalMembers,
                 tontine.members.length.toString(),
                 Icons.people,
                 AppColors.primary,
               ),
               _buildStatistic(
                 context,
-                'Places restantes',
+                l10n.placesLeft,
                 (tontine.config.countMaxMember - tontine.members.length)
                     .toString(),
                 Icons.person_add,
@@ -567,19 +545,9 @@ class _MemberViewState extends State<MemberView>
 
     return Card(
       margin: EdgeInsets.only(bottom: cardMargin),
-      elevation: 3,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       child: Container(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(16),
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [
-              Colors.white,
-              Colors.grey.shade50,
-            ],
-          ),
         ),
         child: Padding(
           padding: cardPadding,
@@ -624,7 +592,7 @@ class _MemberViewState extends State<MemberView>
                     ),
                     ResponsiveSpacing(height: 4),
                     Text(
-                      member.user?.username ?? 'Pas de nom d\'utilisateur',
+                      member.user?.username ?? l10n.noUsername,
                       style: TextStyle(
                         fontSize: ResponsiveHelper.getAdaptiveValue(
                           context,
@@ -637,7 +605,7 @@ class _MemberViewState extends State<MemberView>
                     ),
                     ResponsiveSpacing(height: 4),
                     Text(
-                      member.phone ?? 'Pas de numéro de téléphone',
+                      member.phone ?? l10n.noPhoneNumber,
                       style: TextStyle(
                         fontSize: ResponsiveHelper.getAdaptiveValue(
                           context,
@@ -706,7 +674,7 @@ class _MemberViewState extends State<MemberView>
                     ),
                     onPressed: () => _shareIndividualInvitation(
                         context, member, tontineProvider.currentTontine!),
-                    tooltip: 'Partager l\'invitation',
+                    tooltip: l10n.shareTheInvitation,
                   ),
                 ),
                 const SizedBox(width: 4),
@@ -799,8 +767,8 @@ class _MemberViewState extends State<MemberView>
                         ),
                       ),
                       const SizedBox(width: 12),
-                      const Text(
-                        'Ajouter un membre',
+                      Text(
+                        l10n.addAMember,
                         style: TextStyle(
                           fontSize: 20,
                           fontWeight: FontWeight.bold,
@@ -829,9 +797,9 @@ class _MemberViewState extends State<MemberView>
                               : memberDto,
                         );
                         await _notificationService.showNotification(
-                          title: 'Nouveau membre',
+                          title: l10n.newMember,
                           body:
-                              'Un nouveau membre a été ajouté à la tontine',
+                              l10n.aNewMemberHasBeenAddedTo,
                           payload: '/members',
                         );
                         if (!context.mounted) return;
@@ -847,8 +815,8 @@ class _MemberViewState extends State<MemberView>
                         messenger.showSnackBar(
                           SnackBar(
                             content: Text(added.rolesSaved
-                                ? 'Membre ajouté avec succès'
-                                : 'Membre ajouté, mais son rôle n\'a pas été enregistré'),
+                                ? l10n.memberAdded
+                                : l10n.memberAddedButTheirRoleWasNot),
                             backgroundColor: added.rolesSaved
                                 ? AppColors.success
                                 : AppColors.error,
@@ -858,7 +826,7 @@ class _MemberViewState extends State<MemberView>
                         if (!context.mounted) return;
                         showAppSnackBar(
                           context,
-                          message: 'Erreur lors de l\'ajout du membre',
+                          message: l10n.unableToAddTheMember,
                           backgroundColor: AppColors.error,
                         );
                       } finally {
@@ -913,7 +881,7 @@ class _MemberViewState extends State<MemberView>
                   const SizedBox(width: 12),
                   Expanded(
                     child: Text(
-                      'Gérer les rôles de ${member.firstname}',
+                      l10n.manageSRoles(member.firstname ?? ''),
                       style: const TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
@@ -958,15 +926,15 @@ class _MemberViewState extends State<MemberView>
                                 padding: const EdgeInsets.symmetric(
                                     horizontal: 6, vertical: 2),
                                 decoration: BoxDecoration(
-                                  color: Colors.orange.withAlpha(20),
+                                  color: AppColors.warning.withAlpha(20),
                                   borderRadius: BorderRadius.circular(8),
                                 ),
                                 child: Text(
-                                  'Occupé par ${holder.firstname ?? holder.user?.username ?? '?'}',
+                                  l10n.heldBy(holder.firstname ?? holder.user?.username ?? '?'),
                                   overflow: TextOverflow.ellipsis,
                                   style: const TextStyle(
                                     fontSize: 10,
-                                    color: Colors.orange,
+                                    color: AppColors.warning,
                                     fontWeight: FontWeight.w600,
                                   ),
                                 ),
@@ -988,10 +956,10 @@ class _MemberViewState extends State<MemberView>
                           if (isRoleOccupied && !hasRole) ...[
                             const SizedBox(height: 4),
                             Text(
-                              'Déjà attribué — le cocher le transfère à ce membre',
+                              l10n.alreadyAssignedTickingItTransfersItTo,
                               style: TextStyle(
                                 fontSize: 10,
-                                color: Colors.orange.shade700,
+                                color: AppColors.warning,
                                 fontStyle: FontStyle.italic,
                               ),
                             ),
@@ -1021,7 +989,7 @@ class _MemberViewState extends State<MemberView>
                                 showAppSnackBar(
                                   context,
                                   message:
-                                      'Il doit y avoir au moins un président',
+                                      l10n.thereMustBeAtLeastOnePresident,
                                   backgroundColor: AppColors.warning,
                                 );
                                 return;
@@ -1039,14 +1007,14 @@ class _MemberViewState extends State<MemberView>
               actions: [
                 TextButton(
                   onPressed: () => Navigator.of(context).pop(),
-                  child: const Text('Annuler'),
+                  child: Text(l10n.cancel),
                 ),
                 FilledButton(
                   onPressed: () async {
                     if (selectedRoles.isEmpty) {
                       showAppSnackBar(
                         context,
-                        message: 'Un membre doit avoir au moins un rôle',
+                        message: l10n.aMemberMustHaveAtLeastOne,
                         backgroundColor: AppColors.warning,
                       );
                       return;
@@ -1068,8 +1036,8 @@ class _MemberViewState extends State<MemberView>
                       if (!context.mounted) return;
                       Navigator.of(context).pop();
                       messenger.showSnackBar(
-                        const SnackBar(
-                          content: Text('Rôles mis à jour avec succès'),
+                        SnackBar(
+                          content: Text(l10n.rolesUpdated),
                           backgroundColor: AppColors.success,
                         ),
                       );
@@ -1086,7 +1054,7 @@ class _MemberViewState extends State<MemberView>
                       );
                     }
                   },
-                  child: const Text('Sauvegarder'),
+                  child: Text(l10n.save),
                 ),
               ],
             );
@@ -1107,14 +1075,15 @@ class _MemberViewState extends State<MemberView>
     showAppDialog(
       context: context,
       builder: (BuildContext context) => AlertDialog(
-        title: const Text('Confirmation'),
+        title: Text(l10n.confirmation),
         content: Text(
-          'Voulez-vous vraiment supprimer ${member.firstname} ${member.lastname} ?',
+          l10n.doYouReallyWantToRemove(
+              member.firstname ?? '', member.lastname ?? ''),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(),
-            child: const Text('Annuler'),
+            child: Text(l10n.cancel),
           ),
           FilledButton(
             onPressed: () async {
@@ -1123,15 +1092,15 @@ class _MemberViewState extends State<MemberView>
                   await tontineProvider.removeMemberFromTontine(
                       tontineId, member.id!);
                   await _notificationService.showNotification(
-                    title: 'Membre supprimé',
-                    body: 'Un membre a été retiré de la tontine',
+                    title: l10n.memberRemoved,
+                    body: l10n.aMemberHasBeenRemovedFromThe,
                     payload: '/members',
                   );
                   if (!context.mounted) return;
                   Navigator.of(context).pop();
                   messenger.showSnackBar(
-                    const SnackBar(
-                      content: Text('Membre supprimé avec succès'),
+                    SnackBar(
+                      content: Text(l10n.memberRemovedSuccessfully),
                       backgroundColor: AppColors.success,
                     ),
                   );
@@ -1139,14 +1108,14 @@ class _MemberViewState extends State<MemberView>
                   if (!context.mounted) return;
                   showAppSnackBar(
                     context,
-                    message: 'Erreur lors de la suppression',
+                    message: l10n.deletionFailed,
                     backgroundColor: AppColors.error,
                   );
                 }
               }
             },
             style: FilledButton.styleFrom(backgroundColor: AppColors.error),
-            child: const Text('Supprimer'),
+            child: Text(l10n.deleteLabel),
           ),
         ],
       ),
@@ -1196,36 +1165,11 @@ class _MemberViewState extends State<MemberView>
   void _shareInvitationLink(BuildContext context, Tontine tontine) {
     final downloadLink = _appDownloadLink();
     final step1 = downloadLink.isNotEmpty
-        ? '1. Téléchargez l\'application Tontine : $downloadLink'
-        : '1. Téléchargez l\'application Tontine';
+        ? l10n.text1DownloadTheTontineApp(downloadLink)
+        : l10n.text1DownloadTheTontineApp2;
 
     // Message personnalisé pour WhatsApp
-    final message = '''
-🏦 *Invitation à rejoindre la tontine "${tontine.title}"*
-
-Bonjour ! Vous êtes invité(e) à rejoindre notre tontine "${tontine.title}".
-
-📱 *Pour vous connecter :*
-$step1
-2. Utilisez les identifiants temporaires communiqués par le président
-3. Changez votre mot de passe dès la première connexion
-
-🔐 *IMPORTANT - Sécurité :*
-⚠️ *Changez votre mot de passe dès votre première connexion !*
-• Allez dans "Mon compte" → "Modifier le mot de passe"
-• Choisissez un mot de passe fort (8+ caractères, majuscules, chiffres)
-• Ne partagez jamais vos identifiants
-
-💰 *Détails de la tontine :*
-• Nom : ${tontine.title}
-• Membres actuels : ${tontine.members.length}
-• Système : ${tontine.config.systemType.displayName}
-
-Rejoignez-nous pour participer à cette aventure financière collective ! 🚀
-
----
-*Message envoyé depuis l'application Thoua*
-''';
+    final message = l10n.invitationToJoinTheTontineHelloYou(tontine.title, tontine.title, step1, tontine.title, tontine.members.length, tontine.config.systemType.displayName);
 
     // Afficher les options de partage
     _showShareOptionsDialog(context, message);
@@ -1308,7 +1252,7 @@ Rejoignez-nous pour participer à cette aventure financière collective ! 🚀
   void _shareViaOtherApps(String message) async {
     await _safeShareText(
       message,
-      subject: 'Invitation à rejoindre la tontine',
+      subject: l10n.invitationToJoinTheTontine,
     );
   }
 
@@ -1317,38 +1261,10 @@ Rejoignez-nous pour participer à cette aventure financière collective ! 🚀
     final username = member.user?.username ?? 'non_defini';
     final downloadLink = _appDownloadLink();
     final downloadLine = downloadLink.isNotEmpty
-        ? '• Téléchargez l\'application Tontine : $downloadLink'
-        : '• Téléchargez l\'application Tontine';
+        ? l10n.downloadTheTontineApp(downloadLink)
+        : l10n.downloadTheTontineApp2;
 
-    final message = '''
-🏦 *Invitation personnelle - Tontine "${tontine.title}"*
-
-Bonjour ${member.firstname} ${member.lastname} !
-
-Vous êtes invité(e) à rejoindre notre tontine "${tontine.title}".
-
-📱 *Vos identifiants de connexion :*
-   👤 *Nom d'utilisateur :* $username
-   🔑 *Mot de passe temporaire :* celui communiqué lors de votre inscription
-   (sinon utilisez « Mot de passe oublié » dans l'app)
-
-🔐 *IMPORTANT - Sécurité :*
-⚠️ *Changez votre mot de passe dès votre première connexion !*
-$downloadLine
-• Connectez-vous avec les identifiants ci-dessus
-• Allez dans "Mon compte" → "Modifier le mot de passe"
-• Choisissez un mot de passe fort (8+ caractères, majuscules, chiffres)
-
-💰 *Détails de la tontine :*
-• Nom : ${tontine.title}
-• Membres actuels : ${tontine.members.length}
-• Système : ${tontine.config.systemType.displayName}
-
-Bienvenue dans notre tontine ! 🚀
-
----
-*Message envoyé depuis l'application Thoua*
-''';
+    final message = l10n.personalInvitationTontineHelloYouAreInvited(tontine.title, member.firstname ?? '', member.lastname ?? '', tontine.title, username, downloadLine, tontine.title, tontine.members.length, tontine.config.systemType.displayName);
 
     // Afficher les options de partage
     _showShareOptionsDialog(context, message);
@@ -1377,29 +1293,29 @@ Bienvenue dans notre tontine ! 🚀
                 ),
               ),
               const SizedBox(width: 12),
-              const Text('Partager l\'invitation'),
+              Text(l10n.shareTheInvitation),
             ],
           ),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
-                'Choisissez comment partager :',
+              Text(
+                l10n.chooseHowToShare,
                 style: TextStyle(fontSize: 16),
               ),
               const SizedBox(height: 16),
               _buildShareOption(
                 context,
-                'WhatsApp',
+                l10n.whatsapp,
                 Icons.message,
-                Colors.green,
+                AppColors.success,
                 () => _shareViaWhatsApp(message),
               ),
               const SizedBox(height: 12),
               _buildShareOption(
                 context,
-                'Autres applications',
+                l10n.otherApps,
                 Icons.share,
                 AppColors.primary,
                 () => _shareViaOtherApps(message),
@@ -1409,7 +1325,7 @@ Bienvenue dans notre tontine ! 🚀
           actions: [
             TextButton(
               onPressed: () => Navigator.of(context).pop(),
-              child: const Text('Annuler'),
+              child: Text(l10n.cancel),
             ),
           ],
         );

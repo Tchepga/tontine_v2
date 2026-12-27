@@ -1,3 +1,4 @@
+import '../../localization/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -57,16 +58,9 @@ class _ClosureSummarySectionState extends State<ClosureSummarySection> {
   @override
   Widget build(BuildContext context) {
     return Card(
-      elevation: 3,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       child: Container(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(16),
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [Colors.white, Colors.grey.shade50],
-          ),
         ),
         child: Padding(
           padding: const EdgeInsets.all(20),
@@ -89,9 +83,9 @@ class _ClosureSummarySectionState extends State<ClosureSummarySection> {
                       ),
                     ),
                     const SizedBox(width: 12),
-                    const Expanded(
+                    Expanded(
                       child: Text(
-                        'Récapitulatif de clôture',
+                        l10n.closingSummary,
                         style: TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.bold,
@@ -127,14 +121,14 @@ class _ClosureSummarySectionState extends State<ClosureSummarySection> {
         Icon(Icons.error_outline, color: AppColors.error, size: 32),
         const SizedBox(height: 8),
         Text(
-          'Impossible de charger le récapitulatif',
+          l10n.unableToLoadTheSummary,
           style: TextStyle(color: AppColors.textSecondary),
         ),
         const SizedBox(height: 12),
         OutlinedButton.icon(
           onPressed: _loadSummary,
           icon: const Icon(Icons.refresh),
-          label: const Text('Réessayer'),
+          label: Text(l10n.tryAgain),
         ),
       ],
     );
@@ -157,7 +151,7 @@ class _ClosureSummarySectionState extends State<ClosureSummarySection> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Reliquat restant',
+                l10n.remainingBalance,
                 style: TextStyle(
                   fontSize: 14,
                   color: AppColors.textSecondary,
@@ -178,7 +172,7 @@ class _ClosureSummarySectionState extends State<ClosureSummarySection> {
         ),
         const SizedBox(height: 16),
         Text(
-          'Parts par membre',
+          l10n.sharesByMember,
           style: TextStyle(
             fontSize: 15,
             fontWeight: FontWeight.w600,
@@ -190,7 +184,7 @@ class _ClosureSummarySectionState extends State<ClosureSummarySection> {
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 12),
             child: Text(
-              'Aucune part calculée',
+              l10n.noSharesCalculated,
               style: TextStyle(color: AppColors.textSecondary),
             ),
           )

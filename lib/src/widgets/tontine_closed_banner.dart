@@ -1,3 +1,4 @@
+import '../localization/l10n.dart';
 import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
 
@@ -23,7 +24,7 @@ class TontineClosedBanner extends StatelessWidget {
             const SizedBox(width: 10),
             Expanded(
               child: Text(
-                'Tontine clôturée — consultation seule',
+                l10n.tontineClosedReadOnly,
                 style: TextStyle(
                   color: AppColors.textPrimary,
                   fontWeight: FontWeight.w600,

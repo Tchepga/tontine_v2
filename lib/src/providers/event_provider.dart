@@ -1,3 +1,4 @@
+import '../localization/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:logging/logging.dart';
 import '../screen/services/dto/event_dto.dart';
@@ -44,8 +45,8 @@ class EventProvider extends ChangeNotifier {
       // Envoyer la notification avant de recharger les événements
       try {
         await _notificationService.showNotification(
-          title: 'Nouvel événement',
-          body: 'Un nouvel événement "${eventDto.title}" a été créé',
+          title: l10n.newEvent,
+          body: l10n.aNewEventHasBeenCreated(eventDto.title),
           payload: '/event',
         );
       } catch (notifError) {
@@ -64,8 +65,8 @@ class EventProvider extends ChangeNotifier {
     try {
       await _eventService.updateEvent(eventId, eventDto);
       await _notificationService.showNotification(
-        title: 'Événement mis à jour',
-        body: 'L\'événement "${eventDto.title}" a été mis à jour',
+        title: l10n.eventUpdated,
+        body: l10n.theEventHasBeenUpdated(eventDto.title),
         payload: '/event',
       );
       await loadEvents(eventDto.tontineId);
@@ -79,8 +80,8 @@ class EventProvider extends ChangeNotifier {
     try {
       await _eventService.deleteEvent(eventId);
       await _notificationService.showNotification(
-        title: 'Événement supprimé',
-        body: 'L\'événement "$eventId" a été supprimé',
+        title: l10n.eventDeleted,
+        body: l10n.theEventHasBeenDeleted(eventId),
         payload: '/event',
       );
       await loadEvents(tontineId);

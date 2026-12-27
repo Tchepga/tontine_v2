@@ -1,3 +1,5 @@
+import '../../localization/l10n.dart';
+import '../../theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:intl_phone_field/intl_phone_field.dart';
 import '../../providers/models/member.dart';
@@ -46,7 +48,7 @@ class _AddMemberFormState extends State<AddMemberForm> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           SwitchListTile(
-            title: const Text('Rechercher un utilisateur existant'),
+            title: Text(l10n.searchForAnExistingUser),
             value: _isSearchMode,
             onChanged: (bool value) {
               setState(() {
@@ -67,9 +69,9 @@ class _AddMemberFormState extends State<AddMemberForm> {
                   child: TextFormField(
                     controller: _searchUsernameController,
                     decoration: InputDecoration(
-                      labelText: 'Pseudo d\'utilisateur',
+                      labelText: l10n.usersUsername,
                       border: const OutlineInputBorder(),
-                      hintText: 'Entrez le pseudo d\'utilisateur',
+                      hintText: l10n.enterTheUsername,
                       suffixIcon: _searchUsernameController.text.isNotEmpty
                           ? IconButton(
                               icon: const Icon(Icons.clear),
@@ -105,8 +107,8 @@ class _AddMemberFormState extends State<AddMemberForm> {
                       } else {
                         showAppSnackBar(
                           context,
-                          message: 'Utilisateur non trouvé',
-                          backgroundColor: Colors.orange,
+                          message: l10n.userNotFound,
+                          backgroundColor: AppColors.warning,
                         );
                       }
                     });
@@ -131,17 +133,17 @@ class _AddMemberFormState extends State<AddMemberForm> {
             if (widget.showPassword) ...[
               TextFormField(
                 controller: _passwordController,
-                decoration: const InputDecoration(
-                  labelText: 'Mot de passe*',
+                decoration: InputDecoration(
+                  labelText: l10n.password2,
                   border: OutlineInputBorder(),
                 ),
                 obscureText: true,
                 validator: (value) {
                   if (value == null || value.isEmpty) {
-                    return 'Ce champ est requis';
+                    return l10n.thisFieldIsRequired;
                   }
                   if (value.length < 8) {
-                    return 'Le mot de passe doit contenir au moins 8 caractères';
+                    return l10n.thePasswordMustContainAtLeast82;
                   }
                   return null;
                 },
@@ -150,13 +152,13 @@ class _AddMemberFormState extends State<AddMemberForm> {
             ],
             TextFormField(
               controller: _firstnameController,
-              decoration: const InputDecoration(
-                labelText: 'Prénom*',
+              decoration: InputDecoration(
+                labelText: l10n.firstName2,
                 border: OutlineInputBorder(),
               ),
               validator: (value) {
                 if (value == null || value.isEmpty) {
-                  return 'Ce champ est requis';
+                  return l10n.thisFieldIsRequired;
                 }
                 return null;
               },
@@ -164,13 +166,13 @@ class _AddMemberFormState extends State<AddMemberForm> {
             const SizedBox(height: 16),
             TextFormField(
               controller: _lastnameController,
-              decoration: const InputDecoration(
-                labelText: 'Nom*',
+              decoration: InputDecoration(
+                labelText: l10n.lastName2,
                 border: OutlineInputBorder(),
               ),
               validator: (value) {
                 if (value == null || value.isEmpty) {
-                  return 'Ce champ est requis';
+                  return l10n.thisFieldIsRequired;
                 }
                 return null;
               },
@@ -178,8 +180,8 @@ class _AddMemberFormState extends State<AddMemberForm> {
             const SizedBox(height: 16),
             TextFormField(
               controller: _emailController,
-              decoration: const InputDecoration(
-                labelText: 'Email',
+              decoration: InputDecoration(
+                labelText: l10n.email,
                 border: OutlineInputBorder(),
               ),
               keyboardType: TextInputType.emailAddress,
@@ -189,7 +191,7 @@ class _AddMemberFormState extends State<AddMemberForm> {
                     r'^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$',
                   );
                   if (!emailRegExp.hasMatch(value)) {
-                    return 'Email invalide';
+                    return l10n.invalidEmail;
                   }
                 }
                 return null;
@@ -198,8 +200,8 @@ class _AddMemberFormState extends State<AddMemberForm> {
             const SizedBox(height: 16),
             IntlPhoneField(
               controller: _phoneController,
-              decoration: const InputDecoration(
-                labelText: 'Téléphone*',
+              decoration: InputDecoration(
+                labelText: l10n.phone2,
                 border: OutlineInputBorder(),
               ),
               initialCountryCode: 'FR',
@@ -210,8 +212,8 @@ class _AddMemberFormState extends State<AddMemberForm> {
             const SizedBox(height: 16),
             TextFormField(
               controller: _countryController,
-              decoration: const InputDecoration(
-                labelText: 'Pays',
+              decoration: InputDecoration(
+                labelText: l10n.country,
                 border: OutlineInputBorder(),
               ),
             ),
@@ -222,11 +224,11 @@ class _AddMemberFormState extends State<AddMemberForm> {
           const SizedBox(height: 24),
           FilledButton(
             style: FilledButton.styleFrom(
-              backgroundColor: Colors.orange,
+              backgroundColor: AppColors.warning,
             ),
             onPressed: _handleSubmit,
             child:
-                Text(_isSearchMode ? 'Ajouter le membre' : 'Créer et ajouter'),
+                Text(_isSearchMode ? l10n.addTheMember : l10n.createAndAdd),
           ),
         ],
       ),
@@ -237,8 +239,8 @@ class _AddMemberFormState extends State<AddMemberForm> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
-          'Rôles (optionnel)',
+        Text(
+          l10n.rolesOptional,
           style: TextStyle(
             fontSize: 16,
             fontWeight: FontWeight.w600,
@@ -264,14 +266,14 @@ class _AddMemberFormState extends State<AddMemberForm> {
                       padding: const EdgeInsets.symmetric(
                           horizontal: 4, vertical: 1),
                       decoration: BoxDecoration(
-                        color: Colors.orange.withAlpha(20),
+                        color: AppColors.warning.withAlpha(20),
                         borderRadius: BorderRadius.circular(6),
                       ),
-                      child: const Text(
-                        'Occupé',
+                      child: Text(
+                        l10n.taken,
                         style: TextStyle(
                           fontSize: 8,
-                          color: Colors.orange,
+                          color: AppColors.warning,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
@@ -300,8 +302,8 @@ class _AddMemberFormState extends State<AddMemberForm> {
               checkmarkColor: role.color,
               labelStyle: TextStyle(
                 color: canSelect
-                    ? (isSelected ? role.color : Colors.grey[600])
-                    : Colors.grey[400],
+                    ? (isSelected ? role.color : AppColors.textSecondary)
+                    : AppColors.textSecondary,
                 fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
               ),
             );
@@ -309,10 +311,10 @@ class _AddMemberFormState extends State<AddMemberForm> {
         ),
         const SizedBox(height: 8),
         Text(
-          'Par défaut : ${Role.TONTINARD.displayName}',
+          l10n.defaultLabel(Role.TONTINARD.displayName),
           style: TextStyle(
             fontSize: 12,
-            color: Colors.grey[600],
+            color: AppColors.textSecondary,
             fontStyle: FontStyle.italic,
           ),
         ),
@@ -345,8 +347,8 @@ class _AddMemberFormState extends State<AddMemberForm> {
         if (_selectedMember == null) {
           showAppSnackBar(
             context,
-            message: 'Recherchez d\'abord un utilisateur',
-            backgroundColor: Colors.orange,
+            message: l10n.searchForAUserFirst,
+            backgroundColor: AppColors.warning,
           );
           return;
         }
@@ -370,8 +372,8 @@ class _AddMemberFormState extends State<AddMemberForm> {
             if (!mounted) return;
             showAppSnackBar(
               context,
-              message: 'Un utilisateur avec ce nom existe déjà',
-              backgroundColor: Colors.red,
+              message: l10n.aUserWithThisNameAlreadyExists,
+              backgroundColor: AppColors.error,
             );
             return;
           }
@@ -396,14 +398,14 @@ class _AddMemberFormState extends State<AddMemberForm> {
           if (e == ErrorCatchable.USER_ALREADY_EXISTS) {
             showAppSnackBar(
               context,
-              message: 'Un utilisateur avec ce nom existe déjà',
-              backgroundColor: Colors.red,
+              message: l10n.aUserWithThisNameAlreadyExists,
+              backgroundColor: AppColors.error,
             );
           } else {
             showAppSnackBar(
               context,
-              message: 'Erreur lors de la vérification de l\'utilisateur',
-              backgroundColor: Colors.red,
+              message: l10n.unableToCheckTheUser,
+              backgroundColor: AppColors.error,
             );
           }
 

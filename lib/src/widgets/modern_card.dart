@@ -17,9 +17,7 @@ class ModernCard extends StatelessWidget {
   final String? title;
   final EdgeInsetsGeometry? padding;
   final EdgeInsetsGeometry? margin;
-  final double? elevation;
   final VoidCallback? onTap;
-  final bool showGradient;
 
   const ModernCard({
     super.key,
@@ -29,9 +27,7 @@ class ModernCard extends StatelessWidget {
     this.title,
     this.padding,
     this.margin,
-    this.elevation,
     this.onTap,
-    this.showGradient = true,
   });
 
   @override
@@ -42,15 +38,8 @@ class ModernCard extends StatelessWidget {
       margin: margin ?? const EdgeInsets.symmetric(vertical: 4),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(16),
-        gradient: showGradient ? cardColors.gradient : null,
-        color: showGradient ? null : cardColors.backgroundColor,
-        boxShadow: [
-          BoxShadow(
-            color: cardColors.shadowColor,
-            blurRadius: elevation ?? 4,
-            offset: const Offset(0, 2),
-          ),
-        ],
+        color: cardColors.backgroundColor,
+        border: Border.all(color: AppColors.border),
       ),
       child: Material(
         color: Colors.transparent,
@@ -110,119 +99,65 @@ class ModernCard extends StatelessWidget {
     switch (type) {
       case ModernCardType.info:
         return _CardColors(
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [
-              AppColors.info.withAlpha(20),
-              AppColors.info.withAlpha(10),
-            ],
-          ),
-          backgroundColor: AppColors.info.withAlpha(10),
+          backgroundColor: _tint(AppColors.info, 10),
           iconBackgroundColor: AppColors.info.withAlpha(20),
           iconColor: AppColors.info,
           textColor: AppColors.textPrimary,
-          shadowColor: AppColors.info.withAlpha(30),
         );
       case ModernCardType.success:
         return _CardColors(
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [
-              AppColors.success.withAlpha(20),
-              AppColors.success.withAlpha(10),
-            ],
-          ),
-          backgroundColor: AppColors.success.withAlpha(10),
+          backgroundColor: _tint(AppColors.success, 10),
           iconBackgroundColor: AppColors.success.withAlpha(20),
           iconColor: AppColors.success,
           textColor: AppColors.textPrimary,
-          shadowColor: AppColors.success.withAlpha(30),
         );
       case ModernCardType.warning:
         return _CardColors(
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [
-              AppColors.warning.withAlpha(20),
-              AppColors.warning.withAlpha(10),
-            ],
-          ),
-          backgroundColor: AppColors.warning.withAlpha(10),
+          backgroundColor: _tint(AppColors.warning, 10),
           iconBackgroundColor: AppColors.warning.withAlpha(20),
           iconColor: AppColors.warning,
           textColor: AppColors.textPrimary,
-          shadowColor: AppColors.warning.withAlpha(30),
         );
       case ModernCardType.error:
         return _CardColors(
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [
-              AppColors.error.withAlpha(20),
-              AppColors.error.withAlpha(10),
-            ],
-          ),
-          backgroundColor: AppColors.error.withAlpha(10),
+          backgroundColor: _tint(AppColors.error, 10),
           iconBackgroundColor: AppColors.error.withAlpha(20),
           iconColor: AppColors.error,
           textColor: AppColors.textPrimary,
-          shadowColor: AppColors.error.withAlpha(30),
         );
       case ModernCardType.primary:
         return _CardColors(
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [
-              AppColors.primary.withAlpha(20),
-              AppColors.primary.withAlpha(10),
-            ],
-          ),
-          backgroundColor: AppColors.primary.withAlpha(10),
+          backgroundColor: _tint(AppColors.primary, 10),
           iconBackgroundColor: AppColors.primary.withAlpha(20),
           iconColor: AppColors.primary,
           textColor: AppColors.textPrimary,
-          shadowColor: AppColors.primary.withAlpha(30),
         );
       case ModernCardType.secondary:
         return _CardColors(
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [
-              AppColors.secondary.withAlpha(20),
-              AppColors.secondary.withAlpha(10),
-            ],
-          ),
-          backgroundColor: AppColors.secondary.withAlpha(10),
+          backgroundColor: _tint(AppColors.secondary, 10),
           iconBackgroundColor: AppColors.secondary.withAlpha(20),
           iconColor: AppColors.secondary,
           textColor: AppColors.textPrimary,
-          shadowColor: AppColors.secondary.withAlpha(30),
         );
     }
   }
 }
 
+/// Teinte opaque : le contraste du texte ne dépend pas du fond derrière.
+Color _tint(Color color, int alpha) =>
+    Color.alphaBlend(color.withAlpha(alpha), Colors.white);
+
 class _CardColors {
-  final LinearGradient gradient;
   final Color backgroundColor;
   final Color iconBackgroundColor;
   final Color iconColor;
   final Color textColor;
-  final Color shadowColor;
 
   _CardColors({
-    required this.gradient,
     required this.backgroundColor,
     required this.iconBackgroundColor,
     required this.iconColor,
     required this.textColor,
-    required this.shadowColor,
   });
 }
 

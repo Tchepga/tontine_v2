@@ -1,3 +1,4 @@
+import '../../../localization/l10n.dart';
 enum SystemType {
   PART,
   AUCTION,
@@ -7,18 +8,18 @@ extension SystemTypeExtension on SystemType {
   String get displayName {
     switch (this) {
       case SystemType.PART:
-        return 'Système de part';
+        return l10n.shareSystem;
       case SystemType.AUCTION:
-        return 'Système d\'enchère';
+        return l10n.auctionSystem;
     }
   }
 
   String get description {
     switch (this) {
       case SystemType.PART:
-        return 'Les membres reçoivent leur part selon un ordre prédéfini';
+        return l10n.membersReceiveTheirShareInASet;
       case SystemType.AUCTION:
-        return 'Les membres enchérissent pour obtenir les fonds disponibles';
+        return l10n.membersBidToGetTheAvailableFunds;
     }
   }
 
