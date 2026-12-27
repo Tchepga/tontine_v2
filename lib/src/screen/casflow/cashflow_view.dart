@@ -248,12 +248,12 @@ class _CashflowViewState extends State<CashflowView> {
               Container(
                 padding: iconPadding,
                 decoration: BoxDecoration(
-                  color: Colors.white.withAlpha(30),
+                  color: AppColors.primary.withAlpha(30),
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Icon(
                   Icons.monetization_on,
-                  color: Colors.white,
+                  color: AppColors.primary,
                   size: iconSize,
                 ),
               ),
@@ -269,7 +269,7 @@ class _CashflowViewState extends State<CashflowView> {
                       style: TextStyle(
                         fontSize: fontSize,
                         fontWeight: FontWeight.bold,
-                        color: Colors.white,
+                        color: AppColors.primary,
                       ),
                     ),
                     SizedBox(height: spacing * 0.25),
@@ -282,7 +282,7 @@ class _CashflowViewState extends State<CashflowView> {
                           medium: 13.0,
                           large: 14.0,
                         ),
-                        color: Colors.white.withAlpha(200),
+                        color: AppColors.textSecondary,
                       ),
                     ),
                   ],
@@ -648,9 +648,18 @@ class _CashflowViewState extends State<CashflowView> {
         tontineProvider.loadContributions(tontineId);
       });
     } else {
+      final tontine = tontineProvider.currentTontine;
+      final count = tontine?.members.length ?? 0;
+      final max = tontine?.config.countMaxMember ?? 0;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text("Veuillez ajouter des membres à la tontine."),
+        SnackBar(
+          content: Text(
+            count != max
+                ? 'Les versements s\'ouvrent quand la tontine est complète '
+                    '($count membres sur $max). Ajoutez des membres ou modifiez '
+                    'le maximum dans les réglages.'
+                : 'Définissez d\'abord l\'ordre de passage dans les réglages.',
+          ),
           backgroundColor: Colors.orange,
         ),
       );

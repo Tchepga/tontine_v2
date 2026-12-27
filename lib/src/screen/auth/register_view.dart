@@ -164,7 +164,7 @@ class _RegisterViewState extends State<RegisterView> {
                   Text(
                     'Rejoignez notre communauté de tontines',
                     style: theme.textTheme.bodyLarge?.copyWith(
-                      color: colorScheme.onSurface.withAlpha(60),
+                      color: colorScheme.onSurface.withAlpha(160),
                     ),
                     textAlign: TextAlign.center,
                   ),
@@ -243,7 +243,7 @@ class _RegisterViewState extends State<RegisterView> {
                         contentPadding: const EdgeInsets.symmetric(
                             horizontal: 16, vertical: 16),
                         labelStyle: TextStyle(
-                            color: colorScheme.onSurface.withAlpha(60)),
+                            color: colorScheme.onSurface.withAlpha(160)),
                       ),
                       initialCountryCode: 'FR',
                       onChanged: (phone) {
@@ -432,7 +432,7 @@ class _RegisterViewState extends State<RegisterView> {
                       text: TextSpan(
                         text: 'Déjà un compte ? ',
                         style: theme.textTheme.bodyLarge?.copyWith(
-                          color: colorScheme.onSurface.withAlpha(60),
+                          color: colorScheme.onSurface.withAlpha(160),
                         ),
                         children: [
                           TextSpan(
@@ -543,7 +543,7 @@ class _RegisterViewState extends State<RegisterView> {
           border: InputBorder.none,
           contentPadding:
               const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-          labelStyle: TextStyle(color: colorScheme.onSurface.withAlpha(60)),
+          labelStyle: TextStyle(color: colorScheme.onSurface.withAlpha(160)),
         ),
         items: sortedCountries.map((entry) {
           return DropdownMenuItem<String>(
@@ -628,7 +628,7 @@ class _RegisterViewState extends State<RegisterView> {
           border: InputBorder.none,
           contentPadding:
               const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-          labelStyle: TextStyle(color: colorScheme.onSurface.withAlpha(60)),
+          labelStyle: TextStyle(color: colorScheme.onSurface.withAlpha(160)),
         ),
         validator: validator ??
             (value) {

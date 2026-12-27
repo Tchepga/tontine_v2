@@ -1,9 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 
 import '../config/feature_flags.dart';
-import '../providers/auth_provider.dart';
-import '../providers/models/enum/role.dart';
 import '../screen/casflow/cashflow_view.dart';
 import '../screen/event/event_view.dart';
 import '../screen/loan/loan_view.dart';
@@ -15,11 +12,11 @@ import '../theme/app_theme.dart';
 
 /// Routes de la barre de navigation principale (5 onglets, 4 sans les prêts).
 const _routes = [
-  CashflowView.routeName,  // 0 - Banque
-  MemberView.routeName,    // 1 - Membres
+  CashflowView.routeName, // 0 - Banque
+  MemberView.routeName, // 1 - Membres
   DashboardView.routeName, // 2 - Dashboard (centre)
   if (kLoansEnabled) LoanView.routeName, // Emprunts
-  AccountView.routeName,   // Compte (dernier)
+  AccountView.routeName, // Compte (dernier)
 ];
 
 int _routeToIndex(String? route) {
@@ -55,7 +52,10 @@ class MenuWidget extends StatelessWidget {
       destinations: [
         NavigationDestination(
           icon: const Icon(Icons.account_balance_wallet_outlined),
-          selectedIcon: Icon(Icons.account_balance_wallet, color: AppColors.primary),
+          selectedIcon: Icon(
+            Icons.account_balance_wallet,
+            color: AppColors.primary,
+          ),
           label: 'Banque',
         ),
         NavigationDestination(
@@ -91,9 +91,6 @@ class AppDrawer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final authProvider = Provider.of<AuthProvider>(context, listen: false);
-    final isPresident =
-        authProvider.currentUser?.user?.roles?.contains(Role.PRESIDENT) ?? false;
     final currentRoute = ModalRoute.of(context)?.settings.name;
 
     return Drawer(
@@ -108,7 +105,11 @@ class AppDrawer extends StatelessWidget {
                 CircleAvatar(
                   radius: 28,
                   backgroundColor: Colors.white.withValues(alpha: 0.2),
-                  child: const Icon(Icons.savings, size: 28, color: Colors.white),
+                  child: const Icon(
+                    Icons.savings,
+                    size: 28,
+                    color: Colors.white,
+                  ),
                 ),
                 const SizedBox(height: 12),
                 const Text(
@@ -138,23 +139,6 @@ class AppDrawer extends StatelessWidget {
                   route: RapportView.routeName,
                   currentRoute: currentRoute,
                 ),
-                if (isPresident) ...[
-                  const Divider(),
-                  _DrawerItem(
-                    icon: Icons.download_outlined,
-                    label: 'Exporter CSV',
-                    route: null,
-                    currentRoute: null,
-                    onTap: () {
-                      Navigator.pop(context);
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text('Utilisez le menu de la tontine pour exporter'),
-                        ),
-                      );
-                    },
-                  ),
-                ],
               ],
             ),
           ),
@@ -169,14 +153,12 @@ class _DrawerItem extends StatelessWidget {
   final String label;
   final String? route;
   final String? currentRoute;
-  final VoidCallback? onTap;
 
   const _DrawerItem({
     required this.icon,
     required this.label,
     required this.route,
     required this.currentRoute,
-    this.onTap,
   });
 
   @override
@@ -200,13 +182,12 @@ class _DrawerItem extends StatelessWidget {
         selected: isSelected,
         selectedTileColor: AppColors.primary.withValues(alpha: 0.08),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-        onTap: onTap ??
-            () {
-              Navigator.pop(context);
-              if (route != null && route != currentRoute) {
-                Navigator.pushNamed(context, route!);
-              }
-            },
+        onTap: () {
+          Navigator.pop(context);
+          if (route != null && route != currentRoute) {
+            Navigator.pushNamed(context, route!);
+          }
+        },
       ),
     );
   }

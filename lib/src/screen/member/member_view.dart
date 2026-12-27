@@ -17,6 +17,8 @@ import '../../widgets/responsive_padding.dart';
 import '../../utils/responsive_helper.dart';
 import '../../theme/app_theme.dart';
 import '../tontine/add_member_form.dart';
+import '../tontine/member_credentials_dialog.dart';
+import '../../utils/temp_password.dart';
 import '../../services/local_notification_service.dart';
 import '../../utils/dialog_utils.dart';
 import '../../widgets/tontine_closed_banner.dart';
@@ -817,9 +819,14 @@ class _MemberViewState extends State<MemberView>
                       });
 
                       try {
-                        await tontineProvider.addMemberToTontine(
+                        final isNew = memberDto.existingMemberId == null;
+                        final tempPassword = TempPassword.generate();
+                        final added =
+                            await tontineProvider.addMemberToTontine(
                           tontineProvider.currentTontine!.id,
-                          memberDto,
+                          isNew
+                              ? memberDto.copyWith(password: tempPassword)
+                              : memberDto,
                         );
                         await _notificationService.showNotification(
                           title: 'Nouveau membre',
@@ -828,11 +835,23 @@ class _MemberViewState extends State<MemberView>
                           payload: '/members',
                         );
                         if (!context.mounted) return;
+                        if (isNew) {
+                          await showMemberCredentialsDialog(
+                            context,
+                            username: added.username,
+                            password: tempPassword,
+                          );
+                          if (!context.mounted) return;
+                        }
                         Navigator.pop(context);
                         messenger.showSnackBar(
-                          const SnackBar(
-                            content: Text('Membre ajouté avec succès'),
-                            backgroundColor: AppColors.success,
+                          SnackBar(
+                            content: Text(added.rolesSaved
+                                ? 'Membre ajouté avec succès'
+                                : 'Membre ajouté, mais son rôle n\'a pas été enregistré'),
+                            backgroundColor: added.rolesSaved
+                                ? AppColors.success
+                                : AppColors.error,
                           ),
                         );
                       } catch (e) {

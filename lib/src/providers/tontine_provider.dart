@@ -352,12 +352,14 @@ class TontineProvider extends ChangeNotifier {
     }
   }
 
-  Future<void> addMemberToTontine(
+  Future<AddedMember> addMemberToTontine(
       int tontineId, CreateMemberDto memberDto) async {
     try {
-      await _tontineService.addMemberToTontine(tontineId, memberDto);
+      final added =
+          await _tontineService.addMemberToTontine(tontineId, memberDto);
       await loadTontines(); // Recharger les données depuis l'API
       notifyListeners();
+      return added;
     } catch (e) {
       _logger.severe('Error adding member to tontine: $e');
       rethrow;

@@ -1,6 +1,10 @@
 import '../../../providers/models/enum/role.dart';
 
 class CreateMemberDto {
+  /// Personne déjà inscrite : à rattacher, sans créer de nouveau compte.
+  final int? existingMemberId;
+
+  /// Aperçu local : l'API génère le nom d'utilisateur et refuse ce champ.
   final String? username;
   final String? password;
   final String firstname;
@@ -11,6 +15,7 @@ class CreateMemberDto {
   final List<Role>? roles;
 
   CreateMemberDto({
+    this.existingMemberId,
     this.username,
     this.password,
     required this.firstname,
@@ -23,7 +28,6 @@ class CreateMemberDto {
 
   Map<String, dynamic> toJson() {
     return {
-      if (username != null) 'username': username,
       if (password != null) 'password': password,
       'firstname': firstname,
       'lastname': lastname,
@@ -46,6 +50,7 @@ class CreateMemberDto {
     List<Role>? roles,
   }) {
     return CreateMemberDto(
+      existingMemberId: existingMemberId,
       username: username ?? this.username,
       password: password ?? this.password,
       firstname: firstname ?? this.firstname,
