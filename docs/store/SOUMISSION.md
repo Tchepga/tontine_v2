@@ -66,6 +66,8 @@ Pour les refaire : `STORE_DIR=<dossier> FONT_DIR=<polices Flutter> flutter test 
 
 `entete-play-fr.png` et `entete-play-en.png` (1024 × 500) sont les images de présentation Google Play.
 
+Pour l'App Store : `apple-entete-3840x1646-*.png` (case « En-tête ») et `apple-recherche-3840x2560-*.png` (case « Résultats de recherche »). Garder la calebasse et le texte au centre : Apple coupe les bords.
+
 ## Déclaration des données
 
 À reporter dans « Confidentialité de l'app » (Apple) et « Sécurité des données » (Google).
