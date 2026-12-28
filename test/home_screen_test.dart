@@ -596,6 +596,7 @@ void main() {
       final screens = <String, Widget>{
         'accueil': const DashboardView(),
         'tresorerie': const CashflowView(),
+        'evenements': const EventView(),
       };
       screens.forEach((screenName, screen) {
         testWidgets('$screenName tient : $name, ${language.name}', (
@@ -611,6 +612,18 @@ void main() {
             capture:
                 '$screenName-${name.replaceAll(' ', '-')}-${language.name}',
           );
+          // Le bas de la page aussi : hors écran, rien n'est dessiné.
+          if (screenName == 'evenements') {
+            await tester.drag(
+              find.byType(ListView).first,
+              const Offset(0, -2000),
+            );
+            await tester.pump(const Duration(seconds: 1));
+            expect(find.text(l10n.addAnEvent).hitTestable(), findsOneWidget);
+            await save(
+              'evenements-bas-${name.replaceAll(' ', '-')}-${language.name}',
+            );
+          }
           expect(tester.takeException(), isNull);
         });
       });

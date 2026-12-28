@@ -39,8 +39,10 @@ class _EventViewState extends State<EventView> {
     Future.microtask(() {
       if (!mounted) return;
       final eventProvider = Provider.of<EventProvider>(context, listen: false);
-      final tontineProvider =
-          Provider.of<TontineProvider>(context, listen: false);
+      final tontineProvider = Provider.of<TontineProvider>(
+        context,
+        listen: false,
+      );
       if (tontineProvider.currentTontine != null) {
         eventProvider.loadEvents(tontineProvider.currentTontine!.id);
         _logger.info('eventProvider.events: ${eventProvider.events}');
@@ -137,10 +139,12 @@ class _EventViewState extends State<EventView> {
         final filteredEvents = _selectedTypeFilter == null
             ? eventsForDay
             : eventsForDay
-                .where((event) => event.type == _selectedTypeFilter)
-                .toList();
-        final availableTypes =
-            eventProvider.events.map((event) => event.type).toSet().toList();
+                  .where((event) => event.type == _selectedTypeFilter)
+                  .toList();
+        final availableTypes = eventProvider.events
+            .map((event) => event.type)
+            .toSet()
+            .toList();
 
         final canCreate = tontineProvider.canWriteToCurrentTontine;
 
@@ -151,43 +155,53 @@ class _EventViewState extends State<EventView> {
             children: [
               if (tontineProvider.isCurrentTontineClosed)
                 const TontineClosedBanner(),
+              // Toute la page défile : le calendrier seul remplit un petit écran.
               Expanded(
-                child: Column(
+                child: ListView(
+                  // Le bouton « + » ne cache pas le dernier événement.
+                  padding: const EdgeInsets.only(bottom: 88),
                   children: [
                     _buildCalendarSection(context, eventProvider),
-              _buildDayHeader(context, filteredEvents.length),
-              if (availableTypes.isNotEmpty) ...[
-                ResponsiveSpacing(height: 8),
-                _buildTypeFilterChips(context, availableTypes),
-              ],
-              ResponsiveSpacing(height: 8),
-
-              // Liste des événements
-              Expanded(
-                child: eventProvider.isLoading
-                    ? const Center(
-                        child: CircularProgressIndicator(
-                          color: AppColors.primary,
+                    _buildDayHeader(context, filteredEvents.length),
+                    if (availableTypes.isNotEmpty) ...[
+                      ResponsiveSpacing(height: 8),
+                      _buildTypeFilterChips(context, availableTypes),
+                    ],
+                    ResponsiveSpacing(height: 8),
+                    if (eventProvider.isLoading)
+                      const Padding(
+                        padding: EdgeInsets.all(24),
+                        child: Center(
+                          child: CircularProgressIndicator(
+                            color: AppColors.primary,
+                          ),
                         ),
                       )
-                    : filteredEvents.isEmpty
-                        ? _buildEmptyDayState(
-                            context, tontineProvider, eventProvider)
-                        : ListView.builder(
-                            itemCount: filteredEvents.length,
-                            padding: ResponsiveHelper.getAdaptivePadding(
-                              context,
-                              horizontal: 16.0,
-                              vertical: 4.0,
-                            ),
-                            itemBuilder: (context, index) => _buildEventCard(
-                              context,
-                              filteredEvents[index],
-                              tontineProvider,
-                              eventProvider,
-                            ),
-                          ),
-                    ),
+                    else if (filteredEvents.isEmpty)
+                      _buildEmptyDayState(
+                        context,
+                        tontineProvider,
+                        eventProvider,
+                      )
+                    else
+                      Padding(
+                        padding: ResponsiveHelper.getAdaptivePadding(
+                          context,
+                          horizontal: 16.0,
+                          vertical: 4.0,
+                        ),
+                        child: Column(
+                          children: [
+                            for (final event in filteredEvents)
+                              _buildEventCard(
+                                context,
+                                event,
+                                tontineProvider,
+                                eventProvider,
+                              ),
+                          ],
+                        ),
+                      ),
                   ],
                 ),
               ),
@@ -200,7 +214,10 @@ class _EventViewState extends State<EventView> {
                   onPressed: _isCreatingEvent
                       ? null
                       : () => _showCreateEventDialog(
-                          context, tontineProvider, eventProvider),
+                          context,
+                          tontineProvider,
+                          eventProvider,
+                        ),
                   child: _isCreatingEvent
                       ? const SizedBox(
                           width: 20,
@@ -221,7 +238,9 @@ class _EventViewState extends State<EventView> {
 
   /// Carte du calendrier avec en-tête section et style TableCalendar épuré.
   Widget _buildCalendarSection(
-      BuildContext context, EventProvider eventProvider) {
+    BuildContext context,
+    EventProvider eventProvider,
+  ) {
     final margin = ResponsiveHelper.getAdaptivePadding(
       context,
       horizontal: 16.0,
@@ -233,9 +252,7 @@ class _EventViewState extends State<EventView> {
     return Card(
       margin: margin,
       child: Container(
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(16),
-        ),
+        decoration: BoxDecoration(borderRadius: BorderRadius.circular(16)),
         padding: const EdgeInsets.fromLTRB(12, 16, 12, 4),
         child: Column(
           children: [
@@ -265,94 +282,107 @@ class _EventViewState extends State<EventView> {
               ],
             ),
             const SizedBox(height: 4),
-            TableCalendar<Event>(
-              locale: Localizations.localeOf(context).toString(),
-              startingDayOfWeek: StartingDayOfWeek.monday,
-              calendarBuilders: CalendarBuilders<Event>(
-                defaultBuilder: (context, date, events) {
-                  final hasEvent =
-                      isAnyEventThisDay(date, eventProvider.events);
-                  return Container(
-                    margin: const EdgeInsets.all(3),
-                    alignment: Alignment.center,
-                    decoration: hasEvent
-                        ? BoxDecoration(
-                            color: AppColors.primary.withAlpha(30),
-                            shape: BoxShape.circle,
-                          )
-                        : null,
-                    child: Text(
-                      date.day.toString(),
-                      style: const TextStyle(color: AppColors.textPrimary),
-                    ),
-                  );
+            // Sept colonnes : au-delà, les jours se chevauchent.
+            MediaQuery.withClampedTextScaling(
+              maxScaleFactor: 1.3,
+              child: TableCalendar<Event>(
+                daysOfWeekHeight: 24,
+                // Le glissement vertical fait défiler la page.
+                availableGestures: AvailableGestures.horizontalSwipe,
+                locale: Localizations.localeOf(context).toString(),
+                startingDayOfWeek: StartingDayOfWeek.monday,
+                calendarBuilders: CalendarBuilders<Event>(
+                  defaultBuilder: (context, date, events) {
+                    final hasEvent = isAnyEventThisDay(
+                      date,
+                      eventProvider.events,
+                    );
+                    return Container(
+                      margin: const EdgeInsets.all(3),
+                      alignment: Alignment.center,
+                      decoration: hasEvent
+                          ? BoxDecoration(
+                              color: AppColors.primary.withAlpha(30),
+                              shape: BoxShape.circle,
+                            )
+                          : null,
+                      child: Text(
+                        date.day.toString(),
+                        style: const TextStyle(color: AppColors.textPrimary),
+                      ),
+                    );
+                  },
+                ),
+                firstDay: DateTime.utc(2010, 10, 16),
+                lastDay: DateTime.utc(2030, 3, 14),
+                focusedDay: selectedDate,
+                selectedDayPredicate: (day) => isSameDay(day, selectedDate),
+                eventLoader: (day) {
+                  return _groupEventsByDay(eventProvider.events)[day] ?? [];
                 },
-              ),
-              firstDay: DateTime.utc(2010, 10, 16),
-              lastDay: DateTime.utc(2030, 3, 14),
-              focusedDay: selectedDate,
-              selectedDayPredicate: (day) => isSameDay(day, selectedDate),
-              eventLoader: (day) {
-                return _groupEventsByDay(eventProvider.events)[day] ?? [];
-              },
-              onDaySelected: (selectedDay, focusedDay) {
-                setState(() {
-                  selectedDate = selectedDay;
-                });
-              },
-              calendarStyle: CalendarStyle(
-                outsideDaysVisible: false,
-                weekendTextStyle: const TextStyle(color: AppColors.textPrimary),
-                defaultTextStyle: const TextStyle(color: AppColors.textPrimary),
-                markerDecoration: const BoxDecoration(
-                  color: AppColors.primary,
-                  shape: BoxShape.circle,
+                onDaySelected: (selectedDay, focusedDay) {
+                  setState(() {
+                    selectedDate = selectedDay;
+                  });
+                },
+                calendarStyle: CalendarStyle(
+                  outsideDaysVisible: false,
+                  weekendTextStyle: const TextStyle(
+                    color: AppColors.textPrimary,
+                  ),
+                  defaultTextStyle: const TextStyle(
+                    color: AppColors.textPrimary,
+                  ),
+                  markerDecoration: const BoxDecoration(
+                    color: AppColors.primary,
+                    shape: BoxShape.circle,
+                  ),
+                  markersMaxCount: 1,
+                  markerSize: 6,
+                  selectedDecoration: const BoxDecoration(
+                    color: AppColors.primary,
+                    shape: BoxShape.circle,
+                  ),
+                  selectedTextStyle: const TextStyle(color: Colors.white),
+                  todayDecoration: BoxDecoration(
+                    color: AppColors.primary.withAlpha(40),
+                    shape: BoxShape.circle,
+                  ),
+                  todayTextStyle: const TextStyle(
+                    color: AppColors.primary,
+                    fontWeight: FontWeight.bold,
+                  ),
+                  markerMargin: const EdgeInsets.only(top: 1),
                 ),
-                markersMaxCount: 1,
-                markerSize: 6,
-                selectedDecoration: const BoxDecoration(
-                  color: AppColors.primary,
-                  shape: BoxShape.circle,
+                daysOfWeekStyle: DaysOfWeekStyle(
+                  weekdayStyle: TextStyle(
+                    color: AppColors.textSecondary,
+                    fontWeight: FontWeight.w600,
+                    fontSize: 12,
+                  ),
+                  weekendStyle: TextStyle(
+                    color: AppColors.textSecondary,
+                    fontWeight: FontWeight.w600,
+                    fontSize: 12,
+                  ),
                 ),
-                selectedTextStyle: const TextStyle(color: Colors.white),
-                todayDecoration: BoxDecoration(
-                  color: AppColors.primary.withAlpha(40),
-                  shape: BoxShape.circle,
-                ),
-                todayTextStyle: const TextStyle(
-                  color: AppColors.primary,
-                  fontWeight: FontWeight.bold,
-                ),
-                markerMargin: const EdgeInsets.only(top: 1),
-              ),
-              daysOfWeekStyle: DaysOfWeekStyle(
-                weekdayStyle: TextStyle(
-                  color: AppColors.textSecondary,
-                  fontWeight: FontWeight.w600,
-                  fontSize: 12,
-                ),
-                weekendStyle: TextStyle(
-                  color: AppColors.textSecondary,
-                  fontWeight: FontWeight.w600,
-                  fontSize: 12,
-                ),
-              ),
-              calendarFormat: CalendarFormat.month,
-              headerStyle: const HeaderStyle(
-                formatButtonVisible: false,
-                titleCentered: true,
-                titleTextStyle: TextStyle(
-                  fontSize: 15,
-                  fontWeight: FontWeight.w700,
-                  color: AppColors.textPrimary,
-                ),
-                leftChevronIcon: Icon(
-                  Icons.chevron_left,
-                  color: AppColors.primary,
-                ),
-                rightChevronIcon: Icon(
-                  Icons.chevron_right,
-                  color: AppColors.primary,
+                calendarFormat: CalendarFormat.month,
+                headerStyle: const HeaderStyle(
+                  formatButtonVisible: false,
+                  titleCentered: true,
+                  titleTextStyle: TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.textPrimary,
+                  ),
+                  leftChevronIcon: Icon(
+                    Icons.chevron_left,
+                    color: AppColors.primary,
+                  ),
+                  rightChevronIcon: Icon(
+                    Icons.chevron_right,
+                    color: AppColors.primary,
+                  ),
                 ),
               ),
             ),
@@ -405,7 +435,7 @@ class _EventViewState extends State<EventView> {
   /// Chips de filtre horizontal par type d'événement ("Tous" + types présents).
   Widget _buildTypeFilterChips(BuildContext context, List<EventType> types) {
     return SizedBox(
-      height: 36,
+      height: MediaQuery.textScalerOf(context).scale(36),
       child: ListView(
         scrollDirection: Axis.horizontal,
         padding: ResponsiveHelper.getAdaptivePadding(
@@ -452,9 +482,7 @@ class _EventViewState extends State<EventView> {
         decoration: BoxDecoration(
           color: selected ? color.withAlpha(20) : Colors.white,
           borderRadius: BorderRadius.circular(20),
-          border: Border.all(
-            color: selected ? color : AppColors.border,
-          ),
+          border: Border.all(color: selected ? color : AppColors.border),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
@@ -482,107 +510,98 @@ class _EventViewState extends State<EventView> {
   }
 
   /// État vide simplifié pour un jour sans événement.
-  Widget _buildEmptyDayState(BuildContext context,
-      TontineProvider tontineProvider, EventProvider eventProvider) {
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        return SingleChildScrollView(
-          padding: ResponsiveHelper.getAdaptivePadding(
-            context,
-            horizontal: 24.0,
-            vertical: 12.0,
+  Widget _buildEmptyDayState(
+    BuildContext context,
+    TontineProvider tontineProvider,
+    EventProvider eventProvider,
+  ) {
+    return Padding(
+      padding: ResponsiveHelper.getAdaptivePadding(
+        context,
+        horizontal: 24.0,
+        vertical: 12.0,
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            padding: const EdgeInsets.all(14),
+            decoration: BoxDecoration(
+              color: AppColors.primary.withAlpha(15),
+              shape: BoxShape.circle,
+            ),
+            child: Icon(
+              Icons.event_busy,
+              size: ResponsiveHelper.getAdaptiveIconSize(context, base: 32.0),
+              color: AppColors.primary,
+            ),
           ),
-          child: ConstrainedBox(
-            constraints: BoxConstraints(minHeight: constraints.maxHeight),
-            child: Center(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Container(
-                    padding: const EdgeInsets.all(14),
-                    decoration: BoxDecoration(
-                      color: AppColors.primary.withAlpha(15),
-                      shape: BoxShape.circle,
-                    ),
-                    child: Icon(
-                      Icons.event_busy,
-                      size: ResponsiveHelper.getAdaptiveIconSize(
-                        context,
-                        base: 32.0,
-                      ),
-                      color: AppColors.primary,
-                    ),
+          const SizedBox(height: 12),
+          Text(
+            l10n.noEvents,
+            style: TextStyle(
+              fontSize: 16,
+              fontWeight: FontWeight.w700,
+              color: AppColors.textPrimary,
+            ),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            l10n.on(formatDate(selectedDate)),
+            style: const TextStyle(
+              fontSize: 13,
+              color: AppColors.textSecondary,
+            ),
+          ),
+          const SizedBox(height: 16),
+          FilledButton.icon(
+            onPressed: _isCreatingEvent
+                ? null
+                : () => _showCreateEventDialog(
+                    context,
+                    tontineProvider,
+                    eventProvider,
                   ),
-                  const SizedBox(height: 12),
-                  Text(
-                    l10n.noEvents,
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w700,
-                      color: AppColors.textPrimary,
+            icon: _isCreatingEvent
+                ? const SizedBox(
+                    width: 16,
+                    height: 16,
+                    child: CircularProgressIndicator(
+                      color: Colors.white,
+                      strokeWidth: 2,
                     ),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    l10n.on(formatDate(selectedDate)),
-                    style: const TextStyle(
-                      fontSize: 13,
-                      color: AppColors.textSecondary,
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-                  FilledButton.icon(
-                    onPressed: _isCreatingEvent
-                        ? null
-                        : () => _showCreateEventDialog(
-                            context, tontineProvider, eventProvider),
-                    icon: _isCreatingEvent
-                        ? const SizedBox(
-                            width: 16,
-                            height: 16,
-                            child: CircularProgressIndicator(
-                              color: Colors.white,
-                              strokeWidth: 2,
-                            ),
-                          )
-                        : const Icon(Icons.add),
-                    label: Text(_isCreatingEvent
-                        ? l10n.creating
-                        : l10n.addAnEvent),
-                    style: FilledButton.styleFrom(
-                      backgroundColor: AppColors.primary,
-                      foregroundColor: Colors.white,
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 20,
-                        vertical: 10,
-                      ),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                    ),
-                  ),
-                ],
+                  )
+                : const Icon(Icons.add),
+            label: Text(_isCreatingEvent ? l10n.creating : l10n.addAnEvent),
+            style: FilledButton.styleFrom(
+              backgroundColor: AppColors.primary,
+              foregroundColor: Colors.white,
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12),
               ),
             ),
           ),
-        );
-      },
+        ],
+      ),
     );
   }
 
   /// Carte d'un événement : icône par type, titre, horaires, description,
   /// chip de type et nombre de participants.
-  Widget _buildEventCard(BuildContext context, Event event,
-      TontineProvider tontineProvider, EventProvider eventProvider) {
+  Widget _buildEventCard(
+    BuildContext context,
+    Event event,
+    TontineProvider tontineProvider,
+    EventProvider eventProvider,
+  ) {
     final color = _getChipColor(event.type);
     final timeFormat = DateFormat('HH:mm');
 
     return Card(
       margin: const EdgeInsets.only(bottom: 12),
       child: Container(
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(16),
-        ),
+        decoration: BoxDecoration(borderRadius: BorderRadius.circular(16)),
         child: InkWell(
           borderRadius: BorderRadius.circular(16),
           onTap: () =>
@@ -847,9 +866,7 @@ class _EventViewState extends State<EventView> {
                 const SizedBox(width: 12),
                 Expanded(
                   child: Text(
-                    date != null
-                        ? formatDate(date)
-                        : l10n.notSet,
+                    date != null ? formatDate(date) : l10n.notSet,
                     style: TextStyle(
                       color: date != null
                           ? AppColors.textPrimary
@@ -857,8 +874,10 @@ class _EventViewState extends State<EventView> {
                     ),
                   ),
                 ),
-                const Icon(Icons.arrow_drop_down,
-                    color: AppColors.textSecondary),
+                const Icon(
+                  Icons.arrow_drop_down,
+                  color: AppColors.textSecondary,
+                ),
               ],
             ),
           ),
@@ -896,10 +915,7 @@ class _EventViewState extends State<EventView> {
             children: [
               Text(
                 l10n.selectTheParticipants,
-                style: TextStyle(
-                  color: AppColors.textSecondary,
-                  fontSize: 12,
-                ),
+                style: TextStyle(color: AppColors.textSecondary, fontSize: 12),
               ),
               const SizedBox(height: 8),
               Wrap(
@@ -911,8 +927,9 @@ class _EventViewState extends State<EventView> {
                     label: Text('${member.firstname} ${member.lastname}'),
                     selected: isSelected,
                     onSelected: (selected) {
-                      final newParticipants =
-                          List<int>.from(selectedParticipants);
+                      final newParticipants = List<int>.from(
+                        selectedParticipants,
+                      );
                       if (selected) {
                         newParticipants.add(member.id);
                       } else {
@@ -926,8 +943,9 @@ class _EventViewState extends State<EventView> {
                       color: isSelected
                           ? AppColors.primary
                           : AppColors.textPrimary,
-                      fontWeight:
-                          isSelected ? FontWeight.w600 : FontWeight.normal,
+                      fontWeight: isSelected
+                          ? FontWeight.w600
+                          : FontWeight.normal,
                     ),
                   );
                 }).toList(),
@@ -950,8 +968,11 @@ class _EventViewState extends State<EventView> {
     );
   }
 
-  void _showCreateEventDialog(BuildContext context,
-      TontineProvider tontineProvider, EventProvider eventProvider) {
+  void _showCreateEventDialog(
+    BuildContext context,
+    TontineProvider tontineProvider,
+    EventProvider eventProvider,
+  ) {
     if (_isCreatingEvent) return;
 
     final titleController = TextEditingController();
@@ -1024,7 +1045,10 @@ class _EventViewState extends State<EventView> {
                     // Content
                     Flexible(
                       child: SingleChildScrollView(
-                        padding: ResponsiveHelper.getAdaptivePadding(context, all: 20.0),
+                        padding: ResponsiveHelper.getAdaptivePadding(
+                          context,
+                          all: 20.0,
+                        ),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
@@ -1150,8 +1174,9 @@ class _EventViewState extends State<EventView> {
                               onPressed: () => Navigator.pop(context),
                               style: OutlinedButton.styleFrom(
                                 side: const BorderSide(color: AppColors.border),
-                                padding:
-                                    const EdgeInsets.symmetric(vertical: 12),
+                                padding: const EdgeInsets.symmetric(
+                                  vertical: 12,
+                                ),
                               ),
                               child: Text(l10n.cancel),
                             ),
@@ -1168,8 +1193,8 @@ class _EventViewState extends State<EventView> {
                                           descriptionController.text.isEmpty) {
                                         showAppSnackBar(
                                           context,
-                                          message:
-                                              l10n.pleaseFillInAllTheRequiredFields,
+                                          message: l10n
+                                              .pleaseFillInAllTheRequiredFields,
                                           backgroundColor: AppColors.warning,
                                         );
                                         return;
@@ -1180,22 +1205,24 @@ class _EventViewState extends State<EventView> {
                                             tontineProvider.currentTontine!.id,
                                         title: titleController.text.trim(),
                                         type: selectedType,
-                                        description:
-                                            descriptionController.text.trim(),
+                                        description: descriptionController.text
+                                            .trim(),
                                         startDate: startDate,
                                         endDate: endDate,
                                         participants:
                                             selectedParticipants.isNotEmpty
-                                                ? selectedParticipants
-                                                : null,
+                                            ? selectedParticipants
+                                            : null,
                                       );
 
                                       if (_isEventAlreadySubmitted(
-                                          eventProvider.events, eventDto)) {
+                                        eventProvider.events,
+                                        eventDto,
+                                      )) {
                                         showAppSnackBar(
                                           context,
-                                          message:
-                                              l10n.anEventWithThisTitleAlreadyExists,
+                                          message: l10n
+                                              .anEventWithThisTitleAlreadyExists,
                                           backgroundColor: AppColors.warning,
                                         );
                                         return;
@@ -1205,14 +1232,14 @@ class _EventViewState extends State<EventView> {
                                       setDialogState(() {});
 
                                       try {
-                                        await eventProvider
-                                            .createEvent(eventDto);
+                                        await eventProvider.createEvent(
+                                          eventDto,
+                                        );
                                         if (!context.mounted) return;
                                         Navigator.pop(context);
                                         messenger.showSnackBar(
                                           SnackBar(
-                                            content: Text(
-                                                l10n.eventCreated),
+                                            content: Text(l10n.eventCreated),
                                             backgroundColor: AppColors.success,
                                           ),
                                         );
@@ -1230,8 +1257,9 @@ class _EventViewState extends State<EventView> {
                               style: FilledButton.styleFrom(
                                 backgroundColor: AppColors.primary,
                                 foregroundColor: Colors.white,
-                                padding:
-                                    const EdgeInsets.symmetric(vertical: 12),
+                                padding: const EdgeInsets.symmetric(
+                                  vertical: 12,
+                                ),
                               ),
                               child: _isCreatingEvent
                                   ? Row(
@@ -1266,8 +1294,12 @@ class _EventViewState extends State<EventView> {
     );
   }
 
-  void _showEventDetails(BuildContext context, Event event,
-      TontineProvider tontineProvider, EventProvider eventProvider) {
+  void _showEventDetails(
+    BuildContext context,
+    Event event,
+    TontineProvider tontineProvider,
+    EventProvider eventProvider,
+  ) {
     showDialog(
       context: context,
       builder: (BuildContext context) {
@@ -1359,25 +1391,27 @@ class _EventViewState extends State<EventView> {
                             ),
                           ),
                           const SizedBox(height: 8),
-                          ...event.participants!.map((participant) => Padding(
-                                padding: const EdgeInsets.only(bottom: 4),
-                                child: Row(
-                                  children: [
-                                    Icon(
-                                      Icons.person,
-                                      size: 16,
+                          ...event.participants!.map(
+                            (participant) => Padding(
+                              padding: const EdgeInsets.only(bottom: 4),
+                              child: Row(
+                                children: [
+                                  Icon(
+                                    Icons.person,
+                                    size: 16,
+                                    color: AppColors.textSecondary,
+                                  ),
+                                  const SizedBox(width: 8),
+                                  Text(
+                                    '${participant.firstname} ${participant.lastname}',
+                                    style: const TextStyle(
                                       color: AppColors.textSecondary,
                                     ),
-                                    const SizedBox(width: 8),
-                                    Text(
-                                      '${participant.firstname} ${participant.lastname}',
-                                      style: const TextStyle(
-                                        color: AppColors.textSecondary,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              )),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
                         ],
                       ],
                     ),
@@ -1400,7 +1434,11 @@ class _EventViewState extends State<EventView> {
                           onPressed: () {
                             Navigator.pop(context);
                             _showEditEventDialog(
-                                context, event, tontineProvider, eventProvider);
+                              context,
+                              event,
+                              tontineProvider,
+                              eventProvider,
+                            );
                           },
                           icon: const Icon(Icons.edit),
                           label: Text(l10n.edit),
@@ -1416,7 +1454,11 @@ class _EventViewState extends State<EventView> {
                           onPressed: () {
                             Navigator.pop(context);
                             _showDeleteConfirmation(
-                                context, event, tontineProvider, eventProvider);
+                              context,
+                              event,
+                              tontineProvider,
+                              eventProvider,
+                            );
                           },
                           icon: const Icon(Icons.delete),
                           label: Text(l10n.deleteLabel),
@@ -1438,12 +1480,15 @@ class _EventViewState extends State<EventView> {
     );
   }
 
-  void _showEditEventDialog(BuildContext context, Event event,
-      TontineProvider tontineProvider, EventProvider eventProvider) {
+  void _showEditEventDialog(
+    BuildContext context,
+    Event event,
+    TontineProvider tontineProvider,
+    EventProvider eventProvider,
+  ) {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content:
-            Text(l10n.editingIsNotAvailableYet),
+        content: Text(l10n.editingIsNotAvailableYet),
         backgroundColor: AppColors.warning,
       ),
     );
@@ -1476,16 +1521,19 @@ class _EventViewState extends State<EventView> {
     );
   }
 
-  void _showDeleteConfirmation(BuildContext context, Event event,
-      TontineProvider tontineProvider, EventProvider eventProvider) {
+  void _showDeleteConfirmation(
+    BuildContext context,
+    Event event,
+    TontineProvider tontineProvider,
+    EventProvider eventProvider,
+  ) {
     final messenger = ScaffoldMessenger.of(context);
     showAppDialog(
       context: context,
       builder: (BuildContext context) {
         return AlertDialog(
           title: Text(l10n.confirmDeletion),
-          content: Text(
-              l10n.doYouReallyWantToDeleteThe(event.title)),
+          content: Text(l10n.doYouReallyWantToDeleteThe(event.title)),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context),
@@ -1496,7 +1544,9 @@ class _EventViewState extends State<EventView> {
                 try {
                   Navigator.pop(context);
                   await eventProvider.deleteEvent(
-                      tontineProvider.currentTontine!.id, event.id);
+                    tontineProvider.currentTontine!.id,
+                    event.id,
+                  );
                   messenger.showSnackBar(
                     SnackBar(
                       content: Text(l10n.eventDeletedSuccessfully),
@@ -1506,8 +1556,7 @@ class _EventViewState extends State<EventView> {
                 } catch (e) {
                   messenger.showSnackBar(
                     SnackBar(
-                      content: Text(
-                          l10n.deletionFailed2(errorText(e))),
+                      content: Text(l10n.deletionFailed2(errorText(e))),
                       backgroundColor: AppColors.error,
                     ),
                   );
