@@ -64,6 +64,8 @@ Pour les refaire : `STORE_DIR=<dossier> FONT_DIR=<polices Flutter> flutter test 
 
 `icone-play-512.png` est l'icône de la fiche Google Play.
 
+`entete-play-fr.png` et `entete-play-en.png` (1024 × 500) sont les images de présentation Google Play.
+
 ## Déclaration des données
 
 À reporter dans « Confidentialité de l'app » (Apple) et « Sécurité des données » (Google).
