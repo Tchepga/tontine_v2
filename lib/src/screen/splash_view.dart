@@ -21,12 +21,13 @@ class _SplashViewState extends State<SplashView> {
 
   @override
   Widget build(BuildContext context) {
+    // Même fond et même taille que l'écran de lancement natif.
     return Scaffold(
+      backgroundColor: const Color(0xFFFFF0E1),
       body: Center(
         child: Image.asset(
-          'assets/images/calebasse2.png',
-          width: 200,
-          height: 200,
+          'assets/images/calebasse.png',
+          height: 240,
           fit: BoxFit.contain,
         ),
       ),
