@@ -150,6 +150,9 @@ class _Bell extends StatelessWidget {
 class HeaderBalance extends StatelessWidget {
   final String amount;
   final double amountSize;
+
+  /// Petite ligne sous le montant.
+  final String? note;
   final Widget? trailing;
   final VoidCallback? onTap;
 
@@ -157,6 +160,7 @@ class HeaderBalance extends StatelessWidget {
     super.key,
     required this.amount,
     this.amountSize = 36,
+    this.note,
     this.trailing,
     this.onTap,
   });
@@ -180,6 +184,8 @@ class HeaderBalance extends StatelessWidget {
             ),
           ),
         ),
+        if (note != null)
+          Text(note!, style: const TextStyle(color: Colors.white, fontSize: 15)),
       ],
     );
     return Material(

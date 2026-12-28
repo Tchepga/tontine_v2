@@ -22,11 +22,13 @@ bool _sameMonth(DateTime a, DateTime b) =>
 
 /// Regroupe [loaded] par mois en gardant les lignes voulues par [keep].
 /// [complete] indique qu'il ne reste aucune page à charger : sinon, le mois le
-/// plus ancien peut être incomplet.
+/// plus ancien peut être incomplet. [amountOf] : montant à compter, si ce n'est
+/// pas celui du mouvement.
 List<DepositMonth> groupByMonth(
   List<Deposit> loaded, {
   required bool complete,
   bool Function(Deposit deposit)? keep,
+  double Function(Deposit deposit)? amountOf,
 }) {
   final months = <DepositMonth>[];
   for (final deposit in loaded) {
@@ -44,7 +46,7 @@ List<DepositMonth> groupByMonth(
     if (partial || currencies.length > 1) continue;
     month.total = month.deposits
         .where((d) => d.status == StatusDeposit.VALIDATED)
-        .fold<double>(0, (sum, d) => sum + d.amount);
+        .fold<double>(0, (sum, d) => sum + (amountOf?.call(d) ?? d.amount));
   }
   return months;
 }

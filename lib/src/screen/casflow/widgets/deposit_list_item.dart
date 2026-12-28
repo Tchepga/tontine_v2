@@ -4,6 +4,7 @@ import '../../../providers/models/deposit.dart';
 import '../../../providers/models/enum/status_deposit.dart';
 import '../../../utils/currency_utils.dart';
 import '../../../utils/deposit_kind.dart';
+import '../../../utils/fund_rule.dart';
 import '../../../widgets/app_card.dart';
 import '../../../providers/tontine_provider.dart';
 import '../../../theme/app_theme.dart';
@@ -15,11 +16,15 @@ class DepositListItem extends StatelessWidget {
   final TontineProvider tontineProvider;
   final int tontineId;
 
+  /// Montre seulement ce qui va au fonds.
+  final bool fundOnly;
+
   const DepositListItem({
     super.key,
     required this.deposit,
     required this.tontineProvider,
     required this.tontineId,
+    this.fundOnly = false,
   });
 
   @override
@@ -30,7 +35,8 @@ class DepositListItem extends StatelessWidget {
     final date = formatDayInText(deposit.creationDate);
     final validated = deposit.status == StatusDeposit.VALIDATED;
     final amount =
-        CurrencyUtils.formatAmountForCard(deposit.amount, deposit.currency);
+        CurrencyUtils.formatAmountForCard(
+            fundOnly ? fundPartOf(deposit) : deposit.amount, deposit.currency);
 
     return InkWell(
       onTap: () => _showDetails(context),
@@ -61,6 +67,15 @@ class DepositListItem extends StatelessWidget {
                         color: AppColors.textSecondary,
                       ),
                     ),
+                    if (deposit.fundAmount > 0 && !fundOnly)
+                      Text(
+                        l10n.includingFund(CurrencyUtils.formatAmountForCard(
+                            deposit.fundAmount, deposit.currency)),
+                        style: const TextStyle(
+                          fontSize: 14,
+                          color: AppColors.textSecondary,
+                        ),
+                      ),
                     if (!validated)
                       Padding(
                         padding: const EdgeInsets.only(top: 4),

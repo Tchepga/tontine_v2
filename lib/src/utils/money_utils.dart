@@ -35,8 +35,9 @@ class MoneyUtils {
     if (value == null || value.trim().isEmpty) {
       return l10n.pleaseEnterAnAmount;
     }
-    final parsed = parseToMinorUnits(value, allowDecimals: allowDecimals);
-    if (parsed == null) {
+    final parsed =
+        parseToMinorUnits(value, allowDecimals: allowDecimals, decimals: 2);
+    if (parsed == null || parsed == 0) {
       return allowDecimals
           ? l10n.invalidAmountPositiveNumberRequired
           : l10n.invalidAmountPositiveWholeNumberRequired;
@@ -49,7 +50,8 @@ class MoneyUtils {
     String? raw, {
     bool allowDecimals = false,
   }) {
-    final minor = parseToMinorUnits(raw, allowDecimals: allowDecimals);
+    final minor =
+        parseToMinorUnits(raw, allowDecimals: allowDecimals, decimals: 2);
     if (minor == null) return null;
     if (!allowDecimals) return minor.toDouble();
     return minor / 100.0;

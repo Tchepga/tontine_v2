@@ -53,7 +53,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get other => 'Autre';
 
   @override
-  String get fund => 'Fond';
+  String get fund => 'Fonds';
 
   @override
   String get meeting => 'Réunion';
@@ -2372,7 +2372,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String fundLeftToPay(Object amount) {
-    return 'Fond : $amount à verser';
+    return 'Fonds : $amount à verser';
   }
 
   @override
@@ -2477,4 +2477,35 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get yearTab => 'Année';
+
+  @override
+  String includingFund(Object amount) {
+    return 'dont $amount de fonds';
+  }
+
+  @override
+  String contributionAndFund(Object contribution, Object fund) {
+    return '$contribution de cotisation + $fund de fonds';
+  }
+
+  @override
+  String get contributionAndFundTitle => 'Cotisation et fonds';
+
+  @override
+  String get contributionPerShare => 'Cotisation par part';
+
+  @override
+  String get enableTheFund => 'Activer le fonds';
+
+  @override
+  String get theFundIsTakenFromEachPayment =>
+      'Il est retiré du versement des membres, une fois par période.';
+
+  @override
+  String get fundPerShare => 'Fonds par part';
+
+  @override
+  String eachSharePays(Object detail, Object total) {
+    return 'Chaque part verse $total : $detail.';
+  }
 }

@@ -1,4 +1,5 @@
 import '../../../localization/l10n.dart';
+import '../../../utils/fund_rule.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:tontine_v2/src/providers/models/enum/status_deposit.dart';
@@ -214,6 +215,16 @@ class DepositDetailsDialog extends StatelessWidget {
             label: l10n.date,
             value: formatDateTime(deposit.creationDate),
           ),
+          if (deposit.fundAmount > 0) ...[
+            _buildDivider(),
+            _buildInfoRow(
+              icon: Icons.savings_outlined,
+              label: l10n.amount,
+              value: contributionAndFund(amountWithoutFund(deposit),
+                  deposit.fundAmount, deposit.currency),
+              valueMaxLines: 2,
+            ),
+          ],
           _buildDivider(),
           _buildInfoRow(
             icon: Icons.account_balance_wallet_outlined,

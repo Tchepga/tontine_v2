@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 import '../../providers/models/deposit.dart';
+import '../../providers/models/home_summary.dart';
 import '../../providers/models/enum/currency.dart';
 import '../../providers/models/enum/deposit_reason.dart';
 import '../../providers/models/enum/status_deposit.dart';
@@ -13,6 +14,8 @@ import '../../providers/tontine_provider.dart';
 import '../../providers/models/member.dart';
 import '../../theme/app_theme.dart';
 import '../../utils/currency_utils.dart';
+import '../../utils/fund_rule.dart';
+import '../../utils/home_summary_utils.dart';
 import '../../utils/money_utils.dart';
 import '../../utils/submit_guard.dart';
 import '../../utils/role_permissions.dart';
@@ -44,6 +47,9 @@ class _EditMouvementState extends State<EditMouvement> {
   late DateTime _selectedDate;
   List<Deposit> _suggestionDeposits = [];
 
+  /// Dernier montant proposé, pour ne jamais écraser une saisie.
+  String _proposedText = '';
+
   bool get _isEditing => widget.deposit != null;
 
   @override
@@ -70,6 +76,10 @@ class _EditMouvementState extends State<EditMouvement> {
           await tontineProvider.getDepositsForSuggestions(tontineId);
       if (!mounted) return;
       setState(() => _suggestionDeposits = deposits);
+      // Le montant proposé dépend de ce qui est déjà versé.
+      if (!_isEditing && _amountController.text == _proposedText) {
+        setState(_proposeAmount);
+      }
     } catch (_) {
       // Les suggestions restent optionnelles.
     }
@@ -126,6 +136,62 @@ class _EditMouvementState extends State<EditMouvement> {
       return d.status == StatusDeposit.VALIDATED ||
           d.status == StatusDeposit.PENDING;
     });
+  }
+
+  Member? get _focusMember => switch (_targetMode) {
+        _DepositTargetMode.myself => context.read<AuthProvider>().currentUser,
+        _DepositTargetMode.oneMember => _selectedAuthor,
+        _DepositTargetMode.severalMembers => null,
+      };
+
+  /// Ce que [member] doit pour la période de la date choisie. `null` si la
+  /// cotisation n'est pas réglée dans la tontine.
+  ({double contribution, double fund})? _dueFor(Member? member) {
+    final tontine = context.read<TontineProvider>().currentTontine;
+    if (tontine == null || member?.id == null) return null;
+    final share = shareAmountsOf(tontine.config);
+    if (share?.contribution == null) return null;
+    final mine = buildHomeSummary(
+      tontine: tontine,
+      memberId: member!.id,
+      deposits: [
+        for (final d in _suggestionDeposits)
+          if (d.id != widget.deposit?.id) d,
+      ],
+      events: const [],
+      now: _selectedDate,
+    ).mine;
+    if (mine == null) return null;
+    return (
+      // La cotisation du bénéficiaire est comprise dans son pot.
+      contribution: mine.status == ContributionStatus.included
+          ? 0
+          : mine.contribution.missing ?? 0,
+      fund: mine.fund.missing ?? 0,
+    );
+  }
+
+  void _proposeAmount() {
+    final member = _focusMember;
+    final due = _dueFor(member);
+    final amount = due == null
+        ? _suggestedAmountFor(member, _suggestionDeposits)
+        : due.contribution + due.fund;
+    if (amount == null || amount <= 0) return;
+    _proposedText = _formatAmountForInput(amount);
+    _amountController.text = _proposedText;
+  }
+
+  /// Détail du montant saisi. L'API fait le calcul qui compte.
+  String? _fundDetail(Currency currency) {
+    if (_selectedReason != DepositReason.VERSEMENT) return null;
+    final amount = MoneyUtils.parseToApiAmount(_amountController.text,
+        allowDecimals: currency != Currency.FCFA);
+    // Un versement déjà enregistré garde son propre fonds.
+    final due = _isEditing ? null : _dueFor(_focusMember);
+    if (amount == null || due == null || due.fund <= 0) return null;
+    final fund = amount < due.fund ? amount : due.fund;
+    return contributionAndFund(amount - fund, fund, currency);
   }
 
   double? _suggestedAmountFor(
@@ -185,10 +251,7 @@ class _EditMouvementState extends State<EditMouvement> {
         _selectedAuthor = me;
         _targetMode = _DepositTargetMode.myself;
 
-        final suggested = _suggestedAmountFor(me, _suggestionDeposits);
-        if (suggested != null && _amountController.text.isEmpty) {
-          _amountController.text = _formatAmountForInput(suggested);
-        }
+        if (_amountController.text.isEmpty) _proposeAmount();
       });
     });
   }
@@ -224,6 +287,8 @@ class _EditMouvementState extends State<EditMouvement> {
           focusMember,
           _suggestionDeposits,
         );
+
+        final fundDetail = _fundDetail(currency);
 
         return Scaffold(
           backgroundColor: AppColors.background,
@@ -278,14 +343,7 @@ class _EditMouvementState extends State<EditMouvement> {
                               if (_targetMode == _DepositTargetMode.myself) {
                                 _selectedAuthor = authProvider.currentUser;
                                 _selectedMemberIds.clear();
-                                final s = _suggestedAmountFor(
-                                  authProvider.currentUser,
-                                  _suggestionDeposits,
-                                );
-                                if (s != null) {
-                                  _amountController.text =
-                                      _formatAmountForInput(s);
-                                }
+                                _proposeAmount();
                               } else if (_targetMode ==
                                   _DepositTargetMode.oneMember) {
                                 _selectedMemberIds.clear();
@@ -370,14 +428,7 @@ class _EditMouvementState extends State<EditMouvement> {
                                       if (_targetMode ==
                                           _DepositTargetMode.oneMember) {
                                         _selectedAuthor = member;
-                                        final s = _suggestedAmountFor(
-                                          member,
-                                          _suggestionDeposits,
-                                        );
-                                        if (s != null) {
-                                          _amountController.text =
-                                              _formatAmountForInput(s);
-                                        }
+                                        _proposeAmount();
                                       } else if (id != null) {
                                         if (_selectedMemberIds.contains(id)) {
                                           _selectedMemberIds.remove(id);
@@ -441,14 +492,30 @@ class _EditMouvementState extends State<EditMouvement> {
                             borderRadius: BorderRadius.circular(12),
                           ),
                         ),
-                        keyboardType: TextInputType.number,
+                        keyboardType: const TextInputType.numberWithOptions(
+                            decimal: true),
                         inputFormatters: [
                           FilteringTextInputFormatter.allow(
                             RegExp(r'[0-9.,\s]'),
                           ),
                         ],
-                        validator: MoneyUtils.validateAmountInput,
+                        onChanged: (_) => setState(() {}),
+                        validator: (value) => MoneyUtils.validateAmountInput(
+                          value,
+                          allowDecimals: currency != Currency.FCFA,
+                        ),
                       ),
+                      if (fundDetail != null) ...[
+                        const SizedBox(height: 8),
+                        Text(
+                          fundDetail,
+                          style: const TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w600,
+                            color: AppColors.textPrimary,
+                          ),
+                        ),
+                      ],
                       if (suggested != null) ...[
                         const SizedBox(height: 8),
                         Text(
@@ -627,7 +694,10 @@ class _EditMouvementState extends State<EditMouvement> {
       final currentTontine = tontineProvider.currentTontine;
       if (currentTontine == null) return;
 
-      final amount = MoneyUtils.parseToApiAmount(_amountController.text);
+      final amount = MoneyUtils.parseToApiAmount(
+        _amountController.text,
+        allowDecimals: currentTontine.cashFlow.currency != Currency.FCFA,
+      );
       if (amount == null) {
         if (!context.mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(

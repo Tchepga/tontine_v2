@@ -52,6 +52,9 @@ Tontine makeTontine({
   List<PartOrder>? parts,
   LoopPeriod loopPeriod = LoopPeriod.MONTHLY,
   double cashAmount = 1000,
+  double? contributionPerShare,
+  bool? fundEnabled,
+  double? fundPerShare,
 }) {
   return Tontine(
     id: id,
@@ -61,6 +64,9 @@ Tontine makeTontine({
       id: 1,
       loopPeriod: loopPeriod,
       parts: parts,
+      contributionPerShare: contributionPerShare,
+      fundEnabled: fundEnabled,
+      fundPerShare: fundPerShare,
     ),
     cashFlow: CashFlow(
       id: 1,
@@ -74,6 +80,7 @@ Tontine makeTontine({
 Deposit makeDeposit({
   int id = 1,
   double amount = 100,
+  double fundAmount = 0,
   DepositType type = DepositType.COTISATION,
   StatusDeposit status = StatusDeposit.VALIDATED,
   Member? author,
@@ -84,6 +91,7 @@ Deposit makeDeposit({
   return Deposit(
     id: id,
     amount: amount,
+    fundAmount: fundAmount,
     currency: Currency.EUR,
     status: status,
     creationDate: creationDate ?? DateTime(2026, 7, 15),

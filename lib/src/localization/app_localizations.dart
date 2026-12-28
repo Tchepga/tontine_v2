@@ -4306,6 +4306,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Year'**
   String get yearTab;
+
+  /// No description provided for @includingFund.
+  ///
+  /// In en, this message translates to:
+  /// **'including {amount} for the fund'**
+  String includingFund(Object amount);
+
+  /// No description provided for @contributionAndFund.
+  ///
+  /// In en, this message translates to:
+  /// **'{contribution} contribution + {fund} fund'**
+  String contributionAndFund(Object contribution, Object fund);
+
+  /// No description provided for @contributionAndFundTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Contribution and fund'**
+  String get contributionAndFundTitle;
+
+  /// No description provided for @contributionPerShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Contribution per share'**
+  String get contributionPerShare;
+
+  /// No description provided for @enableTheFund.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable the fund'**
+  String get enableTheFund;
+
+  /// No description provided for @theFundIsTakenFromEachPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'It is taken from the members’ payments, once per period.'**
+  String get theFundIsTakenFromEachPayment;
+
+  /// No description provided for @fundPerShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Fund per share'**
+  String get fundPerShare;
+
+  /// No description provided for @eachSharePays.
+  ///
+  /// In en, this message translates to:
+  /// **'Each share pays {total}: {detail}.'**
+  String eachSharePays(Object detail, Object total);
 }
 
 class _AppLocalizationsDelegate

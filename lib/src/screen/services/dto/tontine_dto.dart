@@ -36,6 +36,11 @@ class CreateConfigTontineDto {
   final List<PartOrderDto>? parts;
   final bool reminderMissingDepositsEnabled;
 
+  /// `null` : réglages du fonds non envoyés, une ancienne API les refuserait.
+  final bool? fundEnabled;
+  final double? contributionPerShare;
+  final double? fundPerShare;
+
   CreateConfigTontineDto({
     required this.defaultLoanRate,
     required this.defaultLoanDuration,
@@ -48,6 +53,9 @@ class CreateConfigTontineDto {
     this.systemType = SystemType.PART,
     this.parts,
     this.reminderMissingDepositsEnabled = false,
+    this.fundEnabled,
+    this.contributionPerShare,
+    this.fundPerShare,
   });
 
   Map<String, dynamic> toJson() {
@@ -62,6 +70,11 @@ class CreateConfigTontineDto {
         'rateMaps': rateMaps!.map((rateMap) => rateMap.toJson()).toList(),
       'countMaxMember': countMaxMember,
       'systemType': systemType.value,
+      if (fundEnabled != null) ...{
+        'fundEnabled': fundEnabled,
+        'contributionPerShare': contributionPerShare,
+        'fundPerShare': fundPerShare,
+      },
       if (parts != null) 'parts': parts!.map((part) => part.toJson()).toList(),
     };
   }

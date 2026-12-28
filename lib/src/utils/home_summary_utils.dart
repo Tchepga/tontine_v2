@@ -7,6 +7,7 @@ import '../providers/models/member.dart';
 import '../providers/models/tontine.dart';
 import '../screen/services/tontine_service.dart';
 import 'deposit_kind.dart';
+import 'fund_rule.dart';
 import 'role_permissions.dart';
 
 /// Nombre de périodes passées qui servent à déduire le montant d'une part.
@@ -102,16 +103,20 @@ HomeSummary buildHomeSummary({
       orders.isEmpty ? 1 : orders.where((p) => p.memberId == id).length;
   final totalParts = orders.isEmpty ? tontine.members.length : orders.length;
 
+  double partOf(Deposit d, DepositKind kind) {
+    if (kind == DepositKind.fund) return fundPartOf(d);
+    return depositKindOf(d) == kind ? amountWithoutFund(d) : 0;
+  }
+
   double sum(int? id, DepositKind kind, DateTime from, DateTime to,
           StatusDeposit status) =>
       deposits.where((d) {
         final date = _asWritten(d.creationDate);
         return d.author?.id == id &&
             d.status == status &&
-            depositKindOf(d) == kind &&
             !date.isBefore(from) &&
             date.isBefore(to);
-      }).fold(0.0, (total, d) => total + d.amount);
+      }).fold(0.0, (total, d) => total + partOf(d, kind));
 
   /// L'API ne connaît pas le montant d'une part. On prend le montant validé par
   /// part le plus fréquent des périodes passées, sinon de la période en cours.
@@ -143,8 +148,10 @@ HomeSummary buildHomeSummary({
         mostFrequent([0]);
   }
 
-  final contributionPerPart = amountPerPart(DepositKind.contribution);
-  final fundPerPart = amountPerPart(DepositKind.fund);
+  final configured = shareAmountsOf(tontine.config);
+  final contributionPerPart =
+      configured?.contribution ?? amountPerPart(DepositKind.contribution);
+  final fundPerPart = configured?.fund ?? amountPerPart(DepositKind.fund);
 
   Payout? payoutBetween(DateTime from, DateTime to) {
     final served = orders.where((p) {

@@ -1229,5 +1229,30 @@
       }
     }
   },
-  "yearTab": "Year"
+  "yearTab": "Year",
+  "includingFund": "including {amount} for the fund",
+  "@includingFund": {
+    "placeholders": {
+      "amount": {}
+    }
+  },
+  "contributionAndFund": "{contribution} contribution + {fund} fund",
+  "@contributionAndFund": {
+    "placeholders": {
+      "contribution": {},
+      "fund": {}
+    }
+  },
+  "contributionAndFundTitle": "Contribution and fund",
+  "contributionPerShare": "Contribution per share",
+  "enableTheFund": "Enable the fund",
+  "theFundIsTakenFromEachPayment": "It is taken from the members’ payments, once per period.",
+  "fundPerShare": "Fund per share",
+  "eachSharePays": "Each share pays {total}: {detail}.",
+  "@eachSharePays": {
+    "placeholders": {
+      "detail": {},
+      "total": {}
+    }
+  }
 }

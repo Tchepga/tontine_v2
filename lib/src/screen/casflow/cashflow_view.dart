@@ -12,6 +12,7 @@ import '../../theme/app_theme.dart';
 import '../../utils/currency_utils.dart';
 import '../../utils/deposit_grouping.dart';
 import '../../utils/deposit_kind.dart';
+import '../../utils/fund_rule.dart';
 import '../../utils/role_permissions.dart';
 import '../../widgets/app_card.dart';
 import '../../widgets/app_header.dart';
@@ -138,6 +139,11 @@ class _CashflowViewState extends State<CashflowView> {
                   tontine?.cashFlow.amount ?? 0,
                   tontine?.cashFlow.currency ?? Currency.EUR,
                 ),
+                note: (provider.fundTotal ?? 0) > 0
+                    ? l10n.includingFund(CurrencyUtils.formatAmountForCard(
+                        provider.fundTotal!,
+                        tontine?.cashFlow.currency ?? Currency.EUR))
+                    : null,
                 trailing: canWrite && tontine != null ? _addButton() : null,
               ),
             ),
@@ -382,7 +388,13 @@ class _CashflowViewState extends State<CashflowView> {
     final months = groupByMonth(
       loaded,
       complete: !provider.hasMoreDeposits,
-      keep: kind == null ? null : (d) => depositKindOf(d) == kind,
+      keep: switch (kind) {
+        null => null,
+        // Anciens versements « Fond » et parts retenues sur les cotisations.
+        DepositKind.fund => (d) => fundPartOf(d) > 0,
+        _ => (d) => depositKindOf(d) == kind,
+      },
+      amountOf: kind == DepositKind.fund ? fundPartOf : null,
     );
     final shown = months.fold(0, (sum, m) => sum + m.deposits.length);
 
@@ -484,6 +496,7 @@ class _CashflowViewState extends State<CashflowView> {
                   deposit: deposit,
                   tontineProvider: provider,
                   tontineId: tontineId,
+                  fundOnly: _kind == DepositKind.fund,
                 ),
               ],
             ],

@@ -57,6 +57,7 @@ class TontineProvider extends ChangeNotifier {
   List<Deposit> _pendingDeposits = [];
   List<Deposit> _chartDeposits = [];
   int _depositsPage = 0;
+  double? _fundTotal;
   bool _hasMoreDeposits = false;
   bool _loadingDeposits = false;
   bool _loadingMoreDeposits = false;
@@ -95,6 +96,9 @@ class TontineProvider extends ChangeNotifier {
 
   /// Versements complets pour les calculs de l'accueil. `null` tant qu'ils ne
   /// sont pas chargés.
+  /// Fonds validé, compris dans le solde. `null` s'il n'est pas connu.
+  double? get fundTotal => _fundTotal;
+
   List<Deposit>? get homeDeposits =>
       _homeTontineId == currentTontine?.id ? _homeDeposits : null;
   bool get homeError => _homeError;
@@ -241,6 +245,7 @@ class TontineProvider extends ChangeNotifier {
     _depositsPage = result.page;
     _hasMoreDeposits = result.hasMore;
     _totalDeposits = result.total;
+    _fundTotal = result.fundTotal;
   }
 
   Future<void> loadPendingDeposits(int tontineId) async {
@@ -329,6 +334,7 @@ class TontineProvider extends ChangeNotifier {
     _pendingDeposits = [];
     _chartDeposits = [];
     _depositsPage = 0;
+    _fundTotal = null;
     _hasMoreDeposits = false;
     _loadingDeposits = false;
     _loadingMoreDeposits = false;
