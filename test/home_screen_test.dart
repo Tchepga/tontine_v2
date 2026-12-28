@@ -668,8 +668,6 @@ void main() {
   for (final (device, size, ratio, top, bottom, side, ios) in devices) {
     for (final language in AvailableLanguage.values) {
       storeScreens.forEach((name, view) {
-        // Sur iPad, l'écran montrerait aussi la suppression de la tontine.
-        if (device == 'ipad' && name == '6-reglages') return;
         testWidgets('store $device ${language.name} $name', (tester) async {
           debugDefaultTargetPlatformOverride = ios
               ? TargetPlatform.iOS
@@ -698,7 +696,12 @@ void main() {
               200,
               scrollable: find.byType(Scrollable).first,
             );
-            Scrollable.ensureVisible(tester.element(card), alignment: 0.04);
+            Scrollable.ensureVisible(
+              tester.element(
+                card,
+              ), // Sur iPad, en bas : la suppression de la tontine reste hors écran.
+              alignment: device == 'ipad' ? 0.72 : 0.04,
+            );
             await tester.pump(const Duration(seconds: 1));
           }
           _useFont(
