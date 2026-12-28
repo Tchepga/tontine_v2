@@ -271,12 +271,14 @@ class _EventViewState extends State<EventView> {
                   ),
                 ),
                 const SizedBox(width: 12),
-                Text(
-                  l10n.calendar,
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w700,
-                    color: AppColors.textPrimary,
+                Expanded(
+                  child: Text(
+                    l10n.calendar,
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.textPrimary,
+                    ),
                   ),
                 ),
               ],
