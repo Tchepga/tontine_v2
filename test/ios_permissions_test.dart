@@ -21,9 +21,14 @@ void main() {
     }
   });
 
-  test('les textes sont traduits et inclus dans le projet Xcode', () {
+  test('les traductions et la confidentialité sont dans l’application', () {
     final project = read('Runner.xcodeproj/project.pbxproj');
-    expect(project, contains('InfoPlist.strings in Resources */,'));
+    // La liste de l'application, pas celle des tests Xcode.
+    final resources = RegExp(
+      r'files = \(([^)]*LaunchScreen\.storyboard in Resources[^)]*)\);',
+    ).firstMatch(project)!.group(1);
+    expect(resources, contains('InfoPlist.strings in Resources */,'));
+    expect(resources, contains('PrivacyInfo.xcprivacy in Resources */,'));
     for (final language in ['fr', 'en']) {
       final strings = read('Runner/$language.lproj/InfoPlist.strings');
       for (final key in keys) {
