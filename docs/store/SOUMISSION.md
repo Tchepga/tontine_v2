@@ -1,6 +1,6 @@
 # Thoua : dossier de soumission aux stores
 
-Mis à jour le 27 décembre 2026.
+Mis à jour le 28 décembre 2026.
 
 ## Ordre des étapes
 
@@ -12,7 +12,7 @@ Mis à jour le 27 décembre 2026.
 - [x] Réparer les sanctions dans le code de l'API et de l'application (à déployer)
 - [ ] Tester sur téléphone : profil, mot de passe, suppression d'un compte de test
 - [ ] Créer un compte de démonstration avec une tontine remplie
-- [ ] Prendre les captures d'écran avec ce compte
+- [x] Captures d'écran, voir « Captures »
 - [ ] Play : test fermé, 12 testeurs pendant 14 jours d'affilée
 - [ ] TestFlight, puis envoi à Apple
 - [ ] Remplacer l'identifiant App Store `000000000` dans `assets/env/.env.production`
@@ -49,6 +49,21 @@ Thoua est un outil de suivi. L'application ne transfère pas d'argent, ne prête
 - Suppression de compte : https://devcoorp.net/thoua/suppression-compte.html
 - Assistance : https://devcoorp.net
 
+## Captures
+
+Dans `captures/<appareil>/<langue>`, sans transparence, avec des données fictives :
+
+| Dossier | Taille | Où |
+|---|---|---|
+| `iphone` | 1320 × 2868 | iPhone, grand écran |
+| `iphone-moyen` | 1206 × 2622 | iPhone, écran moyen |
+| `ipad` | 2064 × 2752 | iPad 13 pouces |
+| `android` | 1080 × 1920 | Google Play, téléphone |
+
+Pour les refaire : `STORE_DIR=<dossier> FONT_DIR=<polices Flutter> flutter test test/home_screen_test.dart --name "^store "`, puis retirer la transparence. Les vrais écrans de l'application sont dessinés par un test ; la barre d'état est ajoutée.
+
+`icone-play-512.png` est l'icône de la fiche Google Play.
+
 ## Déclaration des données
 
 À reporter dans « Confidentialité de l'app » (Apple) et « Sécurité des données » (Google).
@@ -76,4 +91,4 @@ Si les notifications push sont activées plus tard, ajouter l'identifiant de l'a
 >
 > Demo account: see the sign-in fields. It is the president of a sample group.
 > Account deletion: Mon compte > Supprimer mon compte.
-> The app is in French.
+> The app is in French and English.

@@ -147,7 +147,7 @@ class _RegisterViewState extends State<RegisterView> {
                     child: ClipRRect(
                       borderRadius: BorderRadius.circular(20),
                       child: Image.asset(
-                        'assets/images/calebasse2.png',
+                        'assets/images/calebasse.png',
                         fit: BoxFit.contain,
                       ),
                     ),
