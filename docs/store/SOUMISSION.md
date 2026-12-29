@@ -15,7 +15,7 @@ Mis à jour le 28 décembre 2026.
 - [x] Captures d'écran, voir « Captures »
 - [ ] Play : test fermé, 12 testeurs pendant 14 jours d'affilée
 - [ ] TestFlight, puis envoi à Apple
-- [ ] Remplacer l'identifiant App Store `000000000` dans `assets/env/.env.production`
+- [x] Mettre l'identifiant App Store dans `assets/env/.env.production`
 
 ## Risque principal : compte personnel et prêts
 
@@ -94,5 +94,6 @@ Si les notifications push sont activées plus tard, ajouter l'identifiant de l'a
 > Thoua is a record-keeping tool for tontines (rotating savings groups between people who already know each other). It does not process payments, hold funds, provide loans or connect to any bank. Amounts are typed in by members as a shared ledger; any money changes hands outside the app.
 >
 > Demo account: see the sign-in fields. It is the president of a sample group.
-> Account deletion: Mon compte > Supprimer mon compte.
+> Account deletion: Compte > Supprimer mon compte.
+> Reporting: open an event or a meeting report, then Signaler. Blocking: Masquer les contenus de ce membre (undo in Compte > Membres masqués). Contact: Compte > Aide et contact.
 > The app is in French and English.

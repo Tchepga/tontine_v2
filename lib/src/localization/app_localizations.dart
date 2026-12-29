@@ -4354,6 +4354,155 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Each share pays {total}: {detail}.'**
   String eachSharePays(Object detail, Object total);
+
+  /// No description provided for @reportContent.
+  ///
+  /// In en, this message translates to:
+  /// **'Report'**
+  String get reportContent;
+
+  /// No description provided for @whyReportThisContent.
+  ///
+  /// In en, this message translates to:
+  /// **'Why are you reporting this?'**
+  String get whyReportThisContent;
+
+  /// No description provided for @reasonOffensive.
+  ///
+  /// In en, this message translates to:
+  /// **'Offensive content'**
+  String get reasonOffensive;
+
+  /// No description provided for @reasonHarassment.
+  ///
+  /// In en, this message translates to:
+  /// **'Harassment'**
+  String get reasonHarassment;
+
+  /// No description provided for @reasonFalse.
+  ///
+  /// In en, this message translates to:
+  /// **'False or misleading'**
+  String get reasonFalse;
+
+  /// No description provided for @reasonOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get reasonOther;
+
+  /// No description provided for @reportMailSubject.
+  ///
+  /// In en, this message translates to:
+  /// **'Thoua: report content'**
+  String get reportMailSubject;
+
+  /// No description provided for @reportMailBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Type: {type}\nContent no. {contentId}\nTontine no. {tontineId}\nReason: {reason}\n\nDetails (optional):\n'**
+  String reportMailBody(
+    Object type,
+    Object contentId,
+    Object tontineId,
+    Object reason,
+  );
+
+  /// No description provided for @hideThisMembersContent.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide this member\'s content'**
+  String get hideThisMembersContent;
+
+  /// No description provided for @hideContentOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide content from {name}?'**
+  String hideContentOf(Object name);
+
+  /// No description provided for @hideContentDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'You will no longer see their events or reports on this device. Payments and the treasury stay visible.\n\nTo undo: Account, then Hidden members.'**
+  String get hideContentDetails;
+
+  /// No description provided for @hide.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide'**
+  String get hide;
+
+  /// No description provided for @contentHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Content from {name} hidden'**
+  String contentHidden(Object name);
+
+  /// No description provided for @hiddenMembers.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden members'**
+  String get hiddenMembers;
+
+  /// No description provided for @noHiddenMembers.
+  ///
+  /// In en, this message translates to:
+  /// **'You have not hidden any members.'**
+  String get noHiddenMembers;
+
+  /// No description provided for @closeWindow.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get closeWindow;
+
+  /// No description provided for @showAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Show'**
+  String get showAgain;
+
+  /// No description provided for @helpAndContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Help and contact'**
+  String get helpAndContact;
+
+  /// No description provided for @helpMailSubject.
+  ///
+  /// In en, this message translates to:
+  /// **'Thoua: help'**
+  String get helpMailSubject;
+
+  /// No description provided for @writeToUs.
+  ///
+  /// In en, this message translates to:
+  /// **'Write to us'**
+  String get writeToUs;
+
+  /// No description provided for @noMailAppWriteTo.
+  ///
+  /// In en, this message translates to:
+  /// **'No mail app could be opened. Write to us at {address}.'**
+  String noMailAppWriteTo(Object address);
+
+  /// No description provided for @copyTheMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy the message'**
+  String get copyTheMessage;
+
+  /// No description provided for @messageCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Message copied'**
+  String get messageCopied;
+
+  /// No description provided for @meetingReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Meeting report'**
+  String get meetingReport;
 }
 
 class _AppLocalizationsDelegate
