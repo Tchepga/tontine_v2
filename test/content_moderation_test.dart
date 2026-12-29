@@ -192,6 +192,7 @@ void main() {
     testWidgets('$name : signaler, sans messagerie', (tester) async {
       await open(tester, screen);
       await tap(tester, title);
+      expect(find.text('Modifier'), findsNothing);
       await tap(tester, 'Signaler');
       await tap(tester, 'Harcèlement');
       expect(find.textContaining('ptchepga@gmail.com'), findsOneWidget);

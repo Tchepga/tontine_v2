@@ -272,7 +272,6 @@
   "endDate": "Date de fin",
   "author": "Auteur",
   "participants": "Participants ({participants})",
-  "editingIsNotAvailableYet": "Fonctionnalité de modification en cours de développement",
   "confirmDeletion": "Confirmer la suppression",
   "doYouReallyWantToDeleteThe": "Voulez-vous vraiment supprimer l'événement \"{title}\" ?",
   "eventDeletedSuccessfully": "Événement supprimé avec succès",

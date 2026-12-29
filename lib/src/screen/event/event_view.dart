@@ -1441,49 +1441,26 @@ class _EventViewState extends State<EventView>
                       bottomRight: Radius.circular(20),
                     ),
                   ),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: OutlinedButton.icon(
-                          onPressed: () {
-                            Navigator.pop(context);
-                            _showEditEventDialog(
-                              context,
-                              event,
-                              tontineProvider,
-                              eventProvider,
-                            );
-                          },
-                          icon: const Icon(Icons.edit),
-                          label: Text(l10n.edit),
-                          style: OutlinedButton.styleFrom(
-                            side: const BorderSide(color: AppColors.border),
-                            padding: const EdgeInsets.symmetric(vertical: 12),
-                          ),
-                        ),
+                  child: SizedBox(
+                    width: double.infinity,
+                    child: FilledButton.icon(
+                      onPressed: () {
+                        Navigator.pop(context);
+                        _showDeleteConfirmation(
+                          context,
+                          event,
+                          tontineProvider,
+                          eventProvider,
+                        );
+                      },
+                      icon: const Icon(Icons.delete),
+                      label: Text(l10n.deleteLabel),
+                      style: FilledButton.styleFrom(
+                        backgroundColor: AppColors.error,
+                        foregroundColor: Colors.white,
+                        padding: const EdgeInsets.symmetric(vertical: 12),
                       ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: FilledButton.icon(
-                          onPressed: () {
-                            Navigator.pop(context);
-                            _showDeleteConfirmation(
-                              context,
-                              event,
-                              tontineProvider,
-                              eventProvider,
-                            );
-                          },
-                          icon: const Icon(Icons.delete),
-                          label: Text(l10n.deleteLabel),
-                          style: FilledButton.styleFrom(
-                            backgroundColor: AppColors.error,
-                            foregroundColor: Colors.white,
-                            padding: const EdgeInsets.symmetric(vertical: 12),
-                          ),
-                        ),
-                      ),
-                    ],
+                    ),
                   ),
                 ),
               ],
@@ -1491,20 +1468,6 @@ class _EventViewState extends State<EventView>
           ),
         );
       },
-    );
-  }
-
-  void _showEditEventDialog(
-    BuildContext context,
-    Event event,
-    TontineProvider tontineProvider,
-    EventProvider eventProvider,
-  ) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(l10n.editingIsNotAvailableYet),
-        backgroundColor: AppColors.warning,
-      ),
     );
   }
 

@@ -918,9 +918,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get editingIsNotAvailableYet => 'Editing is not available yet';
-
-  @override
   String get confirmDeletion => 'Confirm deletion';
 
   @override

@@ -1736,12 +1736,6 @@ abstract class AppLocalizations {
   /// **'Participants ({participants})'**
   String participants(Object participants);
 
-  /// No description provided for @editingIsNotAvailableYet.
-  ///
-  /// In en, this message translates to:
-  /// **'Editing is not available yet'**
-  String get editingIsNotAvailableYet;
-
   /// No description provided for @confirmDeletion.
   ///
   /// In en, this message translates to:

@@ -379,7 +379,6 @@
       "participants": {}
     }
   },
-  "editingIsNotAvailableYet": "Editing is not available yet",
   "confirmDeletion": "Confirm deletion",
   "doYouReallyWantToDeleteThe": "Do you really want to delete the event \"{title}\"?",
   "@doYouReallyWantToDeleteThe": {

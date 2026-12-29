@@ -922,10 +922,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get editingIsNotAvailableYet =>
-      'Fonctionnalité de modification en cours de développement';
-
-  @override
   String get confirmDeletion => 'Confirmer la suppression';
 
   @override
