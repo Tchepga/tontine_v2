@@ -45,8 +45,11 @@ class _SettingTontineViewState extends State<SettingTontineView> {
   late int _countPersonPerMovement = 1;
   late MovementType _movementType = MovementType.ROTATIVE;
   late int _countMaxMember = 10;
-  late bool _reminderMissingDepositsEnabled = false;
+
   /// `null` : l'API ne connaît pas ce réglage, la section est masquée.
+  bool? _reminderEnabled;
+  int _reminderDaysBefore = 3;
+  bool? _potDistributionEnabled;
   bool? _fundEnabled;
   double? _contributionPerShare;
   double? _fundPerShare;
@@ -76,8 +79,9 @@ class _SettingTontineViewState extends State<SettingTontineView> {
     _fundPerShare = tontine.config.fundPerShare;
     _rateMaps = List.from(tontine.config.rateMaps);
     _parts = enrichPartOrders(tontine.config.parts ?? [], tontine.members);
-    _reminderMissingDepositsEnabled =
-        tontine.config.reminderMissingDepositsEnabled;
+    _reminderEnabled = tontine.config.reminderMissingDepositsEnabled;
+    _reminderDaysBefore = tontine.config.reminderDaysBefore;
+    _potDistributionEnabled = tontine.config.potDistributionEnabled;
   }
 
   Widget _buildFundSection(Currency currency) {
@@ -156,82 +160,59 @@ class _SettingTontineViewState extends State<SettingTontineView> {
     );
   }
 
-  Widget _buildReminderMissingDepositsSection() {
-    return Card(
-      child: Container(
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(16),
-        ),
-        child: Padding(
-          padding: const EdgeInsets.all(20),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  Container(
-                    padding: const EdgeInsets.all(8),
-                    decoration: BoxDecoration(
-                      color: AppColors.tertiary.withAlpha(20),
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                    child: Icon(
-                      Icons.notifications_active,
-                      color: AppColors.tertiary,
-                      size: 20,
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Text(
-                      l10n.missingPaymentReminder,
-                      style: TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.bold,
-                        color: Color(0xFF2D3748),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 12),
-              Container(
-                padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(
-                  color: AppColors.tertiary.withAlpha(10),
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(
-                    color: AppColors.tertiary.withAlpha(25),
-                  ),
-                ),
-                child: SwitchListTile.adaptive(
-                  contentPadding: EdgeInsets.zero,
-                  title: Text(
-                    l10n.enableTheEndOfMonthReminder,
-                    style: TextStyle(fontWeight: FontWeight.w600),
-                  ),
-                  subtitle: Text(
-                    l10n.onTheLastDayOfTheMonth,
-                  ),
-                  value: _reminderMissingDepositsEnabled,
-                  onChanged: (v) {
-                    setState(() {
-                      _reminderMissingDepositsEnabled = v;
-                    });
-                  },
-                ),
-              ),
-              const SizedBox(height: 8),
-              Text(
-                l10n.ruleTheBeneficiaryOfTheMonthIs,
-                style: TextStyle(
-                  fontSize: 12,
-                  color: AppColors.textSecondary,
-                ),
-              ),
-            ],
+  Widget _buildReminderSection() {
+    final choices = {0, 1, 2, 3, 5, 7, _reminderDaysBefore}.toList()..sort();
+    return AppCard(
+      padding: const EdgeInsets.all(20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: 14,
+        children: [
+          CardTitle(l10n.contributionReminders),
+          SwitchListTile.adaptive(
+            contentPadding: EdgeInsets.zero,
+            title: Text(l10n.remindMembersToPay),
+            subtitle: Text(l10n.reminderExplanation),
+            value: _reminderEnabled ?? false,
+            onChanged: (v) => setState(() => _reminderEnabled = v),
           ),
-        ),
+          if ((_reminderEnabled ?? false) && _loopPeriod != LoopPeriod.DAILY)
+            DropdownButtonFormField<int>(
+              initialValue: _reminderDaysBefore,
+              decoration: InputDecoration(labelText: l10n.firstReminder),
+              items: [
+                for (final days in choices)
+                  DropdownMenuItem(
+                    value: days,
+                    child: Text(days == 0
+                        ? l10n.reminderSameDay
+                        : l10n.reminderDaysBefore(days)),
+                  ),
+              ],
+              onChanged: (v) =>
+                  setState(() => _reminderDaysBefore = v ?? _reminderDaysBefore),
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildPotSection() {
+    return AppCard(
+      padding: const EdgeInsets.all(20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: 14,
+        children: [
+          CardTitle(l10n.potHandover),
+          SwitchListTile.adaptive(
+            contentPadding: EdgeInsets.zero,
+            title: Text(l10n.recordPotHandover),
+            subtitle: Text(l10n.potHandoverExplanation),
+            value: _potDistributionEnabled ?? false,
+            onChanged: (v) => setState(() => _potDistributionEnabled = v),
+          ),
+        ],
       ),
     );
   }
@@ -1689,10 +1670,6 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                               children: [
                                 _buildPartOrderSection(tontineProvider),
                   const SizedBox(height: 16),
-                  if (kMissingDepositReminderEnabled) ...[
-                    _buildReminderMissingDepositsSection(),
-                    const SizedBox(height: 16),
-                  ],
                   Card(
                     child: Container(
                       decoration: BoxDecoration(
@@ -1991,6 +1968,14 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                     const SizedBox(height: 16),
                     _buildFundSection(currentTontine.cashFlow.currency),
                   ],
+                  if (_reminderEnabled != null) ...[
+                    const SizedBox(height: 16),
+                    _buildReminderSection(),
+                  ],
+                  if (_potDistributionEnabled != null) ...[
+                    const SizedBox(height: 16),
+                    _buildPotSection(),
+                  ],
                   if (kLoansEnabled) ...[
                     const SizedBox(height: 16),
                     _buildRateMapSection(),
@@ -2058,8 +2043,9 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                               fundEnabled: _fundEnabled,
                               contributionPerShare: _contributionPerShare,
                               fundPerShare: _fundPerShare,
-                              reminderMissingDepositsEnabled:
-                                  _reminderMissingDepositsEnabled,
+                              reminderMissingDepositsEnabled: _reminderEnabled,
+                              reminderDaysBefore: _reminderDaysBefore,
+                              potDistributionEnabled: _potDistributionEnabled,
                             ));
                         await tontineProvider.loadTontines();
                         if (!context.mounted) return;

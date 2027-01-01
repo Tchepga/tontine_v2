@@ -3,7 +3,3 @@
 /// Avant cela, l'API devra aussi renvoyer les plages de taux enregistrées, que
 /// l'écran de réglages ne peut aujourd'hui ni afficher ni supprimer.
 const bool kLoansEnabled = false;
-
-/// Affiche l'option de rappel des versements manquants dans les réglages.
-/// Masquée tant que l'API ne sait pas enregistrer ce choix.
-const bool kMissingDepositReminderEnabled = false;

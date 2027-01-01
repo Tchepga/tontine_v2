@@ -3,6 +3,7 @@ import 'dart:convert';
 import '../../services/token_storage.dart';
 import 'dart:io';
 import 'package:get_storage/get_storage.dart';
+import 'package:http/http.dart' as http;
 import 'package:intl/intl.dart';
 import 'member_service.dart';
 import '../../providers/models/deposit.dart';
@@ -775,6 +776,27 @@ class TontineService {
     if (response.statusCode == 201) {
       return PotDistribution.fromJson(jsonDecode(response.body));
     }
+    final body = jsonDecode(response.body);
+    throw Exception(body['message'] ?? l10n.somethingWentWrongPleaseTryAgain);
+  }
+
+  Future<void> confirmDistribution(int tontineId, int distributionId) async {
+    _checkDistribution(await client.patch(
+      Uri.parse(
+          '$urlApi/tontine/$tontineId/distribution/$distributionId/confirm'),
+      headers: {'Authorization': 'Bearer ${TokenStorage.instance.token}'},
+    ));
+  }
+
+  Future<void> deleteDistribution(int tontineId, int distributionId) async {
+    _checkDistribution(await client.delete(
+      Uri.parse('$urlApi/tontine/$tontineId/distribution/$distributionId'),
+      headers: {'Authorization': 'Bearer ${TokenStorage.instance.token}'},
+    ));
+  }
+
+  void _checkDistribution(http.Response response) {
+    if (response.statusCode == 200) return;
     final body = jsonDecode(response.body);
     throw Exception(body['message'] ?? l10n.somethingWentWrongPleaseTryAgain);
   }

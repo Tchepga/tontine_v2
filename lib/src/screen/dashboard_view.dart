@@ -10,11 +10,16 @@ import '../providers/models/enum/currency.dart';
 import '../providers/models/enum/loop_period.dart';
 import '../providers/models/event.dart';
 import '../providers/models/home_summary.dart';
+import '../providers/models/pot_distribution.dart';
 import '../providers/models/tontine.dart';
 import '../providers/tontine_provider.dart';
+import '../services/reminder_scheduler.dart';
 import '../theme/app_theme.dart';
 import '../utils/currency_utils.dart';
+import '../utils/contribution_reminders.dart';
 import '../utils/home_summary_utils.dart';
+import '../utils/pot_utils.dart';
+import '../utils/role_permissions.dart';
 import '../widgets/app_card.dart';
 import '../widgets/app_header.dart';
 import '../widgets/change_tontine.dart';
@@ -23,6 +28,7 @@ import '../widgets/menu_widget.dart';
 import '../widgets/tontine_closed_banner.dart';
 import 'casflow/cashflow_view.dart';
 import 'casflow/open_deposit_form.dart';
+import 'casflow/widgets/pot_handover.dart';
 import 'event/event_view.dart';
 import 'rapport/rapport_view.dart';
 import 'tontine/select_tontine_view.dart';
@@ -39,6 +45,9 @@ class DashboardView extends StatefulWidget {
 }
 
 class _DashboardViewState extends State<DashboardView> {
+  /// Derniers rappels programmés, pour ne pas recommencer à chaque affichage.
+  String? _reminders;
+
   @override
   void initState() {
     super.initState();
@@ -58,8 +67,37 @@ class _DashboardViewState extends State<DashboardView> {
     if (tontine == null) return;
     await Future.wait([
       provider.loadHomeDeposits(),
+      provider.loadDistributions(),
       context.read<EventProvider>().loadEvents(tontine.id),
     ]);
+  }
+
+  /// Les rappels suivent les versements, les dates et la langue affichés ici.
+  void _syncReminders(Tontine tontine, int? memberId, HomeSummary summary) {
+    final reminders = buildContributionReminders(
+      tontine: tontine,
+      memberId: memberId,
+      summary: summary,
+      now: DateTime.now(),
+    );
+    final ids = {
+      tontine.id,
+      ...context.read<TontineProvider>().tontines.map((t) => t.id),
+    };
+    final key = [
+      tontine.id,
+      tontine.title,
+      ids,
+      for (final r in reminders) '${r.at} ${r.text}',
+    ].join('|');
+    if (key == _reminders) return;
+    _reminders = key;
+    unawaited(ReminderScheduler.instance.sync(
+      tontineId: tontine.id,
+      title: tontine.title,
+      reminders: reminders,
+      tontineIds: ids,
+    ));
   }
 
   Future<void> _refresh() => Future.wait([
@@ -94,6 +132,10 @@ class _DashboardViewState extends State<DashboardView> {
             events: events,
             now: DateTime.now(),
           );
+    if (summary != null) _syncReminders(tontine, memberId, summary);
+    final canRecordPot = (tontine.config.potDistributionEnabled ?? false) &&
+        !tontine.isClosed &&
+        canManageTreasury(rolesForMemberInTontine(tontine, memberId));
     final loop = tontine.config.loopPeriod;
     final currency = tontine.cashFlow.currency;
 
@@ -138,6 +180,9 @@ class _DashboardViewState extends State<DashboardView> {
                   spacing: 14,
                   children: [
                     if (!tontine.isClosed) ...[
+                      for (final d in provider.distributions)
+                        if (d.recipient.id == memberId && d.confirmedAt == null)
+                          PotReceiptCard(d, tontine.id, key: ValueKey(d.id)),
                       if (summary == null)
                         provider.homeError
                             ? RetryCard(
@@ -163,7 +208,8 @@ class _DashboardViewState extends State<DashboardView> {
                       ],
                     ],
                     if (tontine.config.parts?.isNotEmpty ?? false)
-                      _PayoutOrder(tontine, summary, memberId),
+                      _PayoutOrder(tontine, summary, memberId,
+                          provider.distributions, canRecordPot),
                     // Le prochain événement ne dépend pas des versements.
                     _Links(nextUpcomingEvent(events, DateTime.now())),
                   ],
@@ -417,7 +463,30 @@ class _PayoutOrder extends StatelessWidget {
   final HomeSummary? summary;
   final int? memberId;
 
-  const _PayoutOrder(this.tontine, this.summary, this.memberId);
+  final List<PotDistribution> distributions;
+  final bool canRecord;
+
+  const _PayoutOrder(this.tontine, this.summary, this.memberId,
+      this.distributions, this.canRecord);
+
+  /// Date de remise, ou bouton pour la noter.
+  Widget? _handover(BuildContext context, PartOrder part,
+      {VoidCallback? beforeOpen}) {
+    final done = distributionOf(part, tontine, distributions);
+    if (done != null) {
+      return StatusPill.success(
+          l10n.handedOverOn(formatDayMonth(done.distributedAt)));
+    }
+    if (!canRecord || !canHandOver(part, tontine, DateTime.now())) return null;
+    return TextButton(
+      onPressed: () {
+        beforeOpen?.call();
+        showPotHandoverForm(context, part);
+      },
+      style: TextButton.styleFrom(minimumSize: const Size(48, 44)),
+      child: Text(l10n.recordHandover),
+    );
+  }
 
   Widget _row(Payout payout, {required bool isCurrent}) {
     final ids = payout.parts.map((p) => p.memberId).toSet();
@@ -494,11 +563,20 @@ class _PayoutOrder extends StatelessWidget {
             ],
           ),
           for (final (payout, isCurrent) in [(current, true), (next, false)])
-            if (payout != null)
+            if (payout != null) ...[
               Padding(
                 padding: const EdgeInsets.only(top: 6, right: 8, bottom: 4),
                 child: _row(payout, isCurrent: isCurrent),
               ),
+              // Plusieurs bénéficiaires : chacun a son bouton dans « Voir tout ».
+              if (isCurrent &&
+                  payout.parts.map((p) => p.memberId).toSet().length == 1)
+                if (_handover(
+                        context,
+                        enrichPartOrders(payout.parts, tontine.members).first)
+                    case final handover?)
+                  Align(alignment: Alignment.centerLeft, child: handover),
+            ],
         ],
       ),
     );
@@ -513,7 +591,7 @@ class _PayoutOrder extends StatelessWidget {
       isScrollControlled: true,
       showDragHandle: true,
       useSafeArea: true,
-      builder: (_) => DraggableScrollableSheet(
+      builder: (sheet) => DraggableScrollableSheet(
         expand: false,
         initialChildSize: 0.7,
         maxChildSize: 1,
@@ -548,6 +626,8 @@ class _PayoutOrder extends StatelessWidget {
                       : formatDate(part.period!),
                   style: _bodyStyle.copyWith(fontSize: 14),
                 ),
+                trailing: _handover(context, part,
+                    beforeOpen: () => Navigator.pop(sheet)),
               ),
           ],
         ),
