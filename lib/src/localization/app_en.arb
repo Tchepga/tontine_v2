@@ -1321,5 +1321,50 @@
       "name": {}
     }
   },
-  "keep": "Keep"
+  "keep": "Keep",
+  "unpaidContribution": "Unpaid contribution",
+  "repeatedLateness": "Repeated lateness",
+  "repeatedAbsences": "Repeated absences",
+  "rulesNotFollowed": "Rules not followed",
+  "reportReason": "Reason",
+  "chooseAReason": "Choose a reason",
+  "reportExplanation": "Explanation",
+  "explainTheReason": "Explain the reason",
+  "reportsVisibleToCommitteeOnly": "Visible to this tontine’s committee only. Keep to the facts.",
+  "memberReportSaved": "Report saved",
+  "reportMember": "Report to committee",
+  "reportMemberNamed": "Report {name} to the committee",
+  "@reportMemberNamed": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "saveReport": "Save report",
+  "memberReports": "Reported members",
+  "noMemberReports": "No current reports.",
+  "reportedByOn": "Reported by {name}, {date}",
+  "@reportedByOn": {
+    "placeholders": {
+      "name": {},
+      "date": {}
+    }
+  },
+  "removedFromTheTontine": "Removed from the tontine",
+  "withdrawReport": "Withdraw report",
+  "withdrawReportQuestion": "Withdraw this report about {name}? A record is kept.",
+  "@withdrawReportQuestion": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "reportAgain": "Add a report",
+  "reportAsProblematic": "Report this member as problematic",
+  "reportCount": "{count, plural, one{{count} report} other{{count} reports}}",
+  "@reportCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

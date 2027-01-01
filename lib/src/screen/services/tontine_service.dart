@@ -23,6 +23,8 @@ import 'dto/tontine_dto.dart';
 import 'dto/deposit_dto.dart';
 import 'dto/rapport_dto.dart';
 import 'dto/sanction_dto.dart';
+import 'dto/member_report_dto.dart';
+import '../../providers/models/member_report.dart';
 import 'dto/pot_distribution_dto.dart';
 import 'package:logging/logging.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
@@ -687,6 +689,57 @@ class TontineService {
     if (response.statusCode != 200) {
       throw Exception(l10n.somethingWentWrongPleaseTryAgain);
     }
+  }
+
+  // Signalements de membres, réservés au bureau.
+
+  /// `null` si l'API ne les connaît pas ou n'a pas répondu.
+  Future<List<MemberReport>?> getMemberReports(int tontineId) async {
+    try {
+      final response = await client
+          .get(Uri.parse('$urlApi/tontine/$tontineId/member-report'));
+      if (response.statusCode != 200) return null;
+      final List<dynamic> data = jsonDecode(response.body);
+      return data.map((json) => MemberReport.fromJson(json)).toList();
+    } catch (e) {
+      _logger.severe('Error getting member reports: $e');
+      return null;
+    }
+  }
+
+  Future<void> reportMember(
+      int tontineId, int memberId, MemberReportDto dto) async {
+    _checkReport(await client.post(
+      Uri.parse('$urlApi/tontine/$tontineId/member-report'),
+      body: jsonEncode({'memberId': memberId, ...dto.toJson()}),
+    ));
+  }
+
+  /// Retire le membre et garde le motif, en une seule opération.
+  Future<void> excludeMember(
+      int tontineId, int memberId, MemberReportDto dto) async {
+    _checkReport(await client.post(
+      Uri.parse('$urlApi/tontine/$tontineId/member/$memberId/exclude'),
+      body: jsonEncode(dto.toJson()),
+    ));
+  }
+
+  Future<void> withdrawMemberReport(int tontineId, int reportId) async {
+    _checkReport(await client.delete(
+      Uri.parse('$urlApi/tontine/$tontineId/member-report/$reportId'),
+    ));
+  }
+
+  void _checkReport(http.Response response) {
+    if (response.statusCode == 200 || response.statusCode == 201) return;
+    Object? message;
+    try {
+      message = (jsonDecode(response.body) as Map)['message'];
+      if (message is List) message = message.firstOrNull;
+    } catch (_) {
+      // Réponse illisible : message général.
+    }
+    throw Exception(message ?? l10n.somethingWentWrongPleaseTryAgain);
   }
 
   Future<void> addPart(int tontineId, PartOrderDto partDto) async {

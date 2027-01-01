@@ -4462,6 +4462,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Keep'**
   String get keep;
+
+  /// No description provided for @unpaidContribution.
+  ///
+  /// In en, this message translates to:
+  /// **'Unpaid contribution'**
+  String get unpaidContribution;
+
+  /// No description provided for @repeatedLateness.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeated lateness'**
+  String get repeatedLateness;
+
+  /// No description provided for @repeatedAbsences.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeated absences'**
+  String get repeatedAbsences;
+
+  /// No description provided for @rulesNotFollowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Rules not followed'**
+  String get rulesNotFollowed;
+
+  /// No description provided for @reportReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason'**
+  String get reportReason;
+
+  /// No description provided for @chooseAReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a reason'**
+  String get chooseAReason;
+
+  /// No description provided for @reportExplanation.
+  ///
+  /// In en, this message translates to:
+  /// **'Explanation'**
+  String get reportExplanation;
+
+  /// No description provided for @explainTheReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Explain the reason'**
+  String get explainTheReason;
+
+  /// No description provided for @reportsVisibleToCommitteeOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Visible to this tontine’s committee only. Keep to the facts.'**
+  String get reportsVisibleToCommitteeOnly;
+
+  /// No description provided for @memberReportSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Report saved'**
+  String get memberReportSaved;
+
+  /// No description provided for @reportMember.
+  ///
+  /// In en, this message translates to:
+  /// **'Report to committee'**
+  String get reportMember;
+
+  /// No description provided for @reportMemberNamed.
+  ///
+  /// In en, this message translates to:
+  /// **'Report {name} to the committee'**
+  String reportMemberNamed(Object name);
+
+  /// No description provided for @saveReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Save report'**
+  String get saveReport;
+
+  /// No description provided for @memberReports.
+  ///
+  /// In en, this message translates to:
+  /// **'Reported members'**
+  String get memberReports;
+
+  /// No description provided for @noMemberReports.
+  ///
+  /// In en, this message translates to:
+  /// **'No current reports.'**
+  String get noMemberReports;
+
+  /// No description provided for @reportedByOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Reported by {name}, {date}'**
+  String reportedByOn(Object name, Object date);
+
+  /// No description provided for @removedFromTheTontine.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed from the tontine'**
+  String get removedFromTheTontine;
+
+  /// No description provided for @withdrawReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw report'**
+  String get withdrawReport;
+
+  /// No description provided for @withdrawReportQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw this report about {name}? A record is kept.'**
+  String withdrawReportQuestion(Object name);
+
+  /// No description provided for @reportAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a report'**
+  String get reportAgain;
+
+  /// No description provided for @reportAsProblematic.
+  ///
+  /// In en, this message translates to:
+  /// **'Report this member as problematic'**
+  String get reportAsProblematic;
+
+  /// No description provided for @reportCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} report} other{{count} reports}}'**
+  String reportCount(int count);
 }
 
 class _AppLocalizationsDelegate

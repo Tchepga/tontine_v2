@@ -2587,4 +2587,85 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get keep => 'Garder';
+
+  @override
+  String get unpaidContribution => 'Cotisation impayée';
+
+  @override
+  String get repeatedLateness => 'Retards répétés';
+
+  @override
+  String get repeatedAbsences => 'Absences répétées';
+
+  @override
+  String get rulesNotFollowed => 'Non-respect des règles';
+
+  @override
+  String get reportReason => 'Motif';
+
+  @override
+  String get chooseAReason => 'Choisissez un motif';
+
+  @override
+  String get reportExplanation => 'Explication';
+
+  @override
+  String get explainTheReason => 'Expliquez le motif';
+
+  @override
+  String get reportsVisibleToCommitteeOnly =>
+      'Visible du bureau de cette tontine seulement. Restez aux faits.';
+
+  @override
+  String get memberReportSaved => 'Signalement enregistré';
+
+  @override
+  String get reportMember => 'Signaler au bureau';
+
+  @override
+  String reportMemberNamed(Object name) {
+    return 'Signaler $name au bureau';
+  }
+
+  @override
+  String get saveReport => 'Enregistrer le signalement';
+
+  @override
+  String get memberReports => 'Membres signalés';
+
+  @override
+  String get noMemberReports => 'Aucun signalement en cours.';
+
+  @override
+  String reportedByOn(Object name, Object date) {
+    return 'Signalé par $name, $date';
+  }
+
+  @override
+  String get removedFromTheTontine => 'Exclu de la tontine';
+
+  @override
+  String get withdrawReport => 'Retirer le signalement';
+
+  @override
+  String withdrawReportQuestion(Object name) {
+    return 'Retirer ce signalement de $name ? Une trace reste conservée.';
+  }
+
+  @override
+  String get reportAgain => 'Ajouter un signalement';
+
+  @override
+  String get reportAsProblematic => 'Signaler ce membre comme problématique';
+
+  @override
+  String reportCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count signalements',
+      one: '$count signalement',
+    );
+    return '$_temp0';
+  }
 }

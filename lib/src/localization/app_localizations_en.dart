@@ -2564,4 +2564,85 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get keep => 'Keep';
+
+  @override
+  String get unpaidContribution => 'Unpaid contribution';
+
+  @override
+  String get repeatedLateness => 'Repeated lateness';
+
+  @override
+  String get repeatedAbsences => 'Repeated absences';
+
+  @override
+  String get rulesNotFollowed => 'Rules not followed';
+
+  @override
+  String get reportReason => 'Reason';
+
+  @override
+  String get chooseAReason => 'Choose a reason';
+
+  @override
+  String get reportExplanation => 'Explanation';
+
+  @override
+  String get explainTheReason => 'Explain the reason';
+
+  @override
+  String get reportsVisibleToCommitteeOnly =>
+      'Visible to this tontine’s committee only. Keep to the facts.';
+
+  @override
+  String get memberReportSaved => 'Report saved';
+
+  @override
+  String get reportMember => 'Report to committee';
+
+  @override
+  String reportMemberNamed(Object name) {
+    return 'Report $name to the committee';
+  }
+
+  @override
+  String get saveReport => 'Save report';
+
+  @override
+  String get memberReports => 'Reported members';
+
+  @override
+  String get noMemberReports => 'No current reports.';
+
+  @override
+  String reportedByOn(Object name, Object date) {
+    return 'Reported by $name, $date';
+  }
+
+  @override
+  String get removedFromTheTontine => 'Removed from the tontine';
+
+  @override
+  String get withdrawReport => 'Withdraw report';
+
+  @override
+  String withdrawReportQuestion(Object name) {
+    return 'Withdraw this report about $name? A record is kept.';
+  }
+
+  @override
+  String get reportAgain => 'Add a report';
+
+  @override
+  String get reportAsProblematic => 'Report this member as problematic';
+
+  @override
+  String reportCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count reports',
+      one: '$count report',
+    );
+    return '$_temp0';
+  }
 }
