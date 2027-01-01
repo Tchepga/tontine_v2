@@ -876,7 +876,7 @@ class TontineService {
       },
     );
     if (response.statusCode == 403) {
-      throw Exception(l10n.onlyThePresidentOrSecretaryCanDeactivate);
+      throw Exception(l10n.onlyThePresidentCanDeactivateTheTontine);
     }
     if (response.statusCode != 200) {
       throw Exception(l10n.somethingWentWrongPleaseTryAgain);

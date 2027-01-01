@@ -3499,11 +3499,11 @@ abstract class AppLocalizations {
   /// **'Unable to deactivate the tontine'**
   String get unableToDeactivateTheTontine;
 
-  /// No description provided for @onlyThePresidentOrSecretaryCanDeactivate.
+  /// No description provided for @onlyThePresidentCanDeactivateTheTontine.
   ///
   /// In en, this message translates to:
-  /// **'Only the president and the secretary can deactivate the tontine'**
-  String get onlyThePresidentOrSecretaryCanDeactivate;
+  /// **'Only the president can deactivate the tontine'**
+  String get onlyThePresidentCanDeactivateTheTontine;
 
   /// No description provided for @tontineSettings.
   ///

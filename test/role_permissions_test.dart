@@ -73,11 +73,6 @@ void main() {
     });
   });
 
-  test('seuls président et secrétaire désactivent la tontine', () {
-    final allowed = Role.values.where((role) => canDeactivateTontine([role]));
-    expect(allowed.toSet(), {Role.PRESIDENT, Role.SECRETARY});
-  });
-
   group('Role parsing', () {
     test('parseRole et displayName', () {
       expect(parseRole('PRESIDENT'), Role.PRESIDENT);

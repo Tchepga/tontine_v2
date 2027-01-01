@@ -563,7 +563,7 @@
   "deactivating": "Désactivation en cours...",
   "tontineDeactivated": "Tontine désactivée",
   "unableToDeactivateTheTontine": "Impossible de désactiver la tontine",
-  "onlyThePresidentOrSecretaryCanDeactivate": "Seuls le président et le secrétaire peuvent désactiver la tontine",
+  "onlyThePresidentCanDeactivateTheTontine": "Seul le président peut désactiver la tontine",
   "tontineSettings": "Paramètres de la tontine",
   "lendingSettings": "Paramètres des prêts",
   "money": "Monnaie",

@@ -49,11 +49,6 @@ bool canManageReports(List<Role> roles) {
       role == Role.OFFICE_MANAGER);
 }
 
-/// Désactivation de la tontine : président et secrétaire, personne d'autre.
-bool canDeactivateTontine(List<Role> roles) {
-  return roles.any((role) => role == Role.PRESIDENT || role == Role.SECRETARY);
-}
-
 bool memberHasRole(Member? member, Role role) {
   return member?.user?.roles?.contains(role) ?? false;
 }

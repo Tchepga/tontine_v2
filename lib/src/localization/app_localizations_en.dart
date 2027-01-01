@@ -1938,8 +1938,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get unableToDeactivateTheTontine => 'Unable to deactivate the tontine';
 
   @override
-  String get onlyThePresidentOrSecretaryCanDeactivate =>
-      'Only the president and the secretary can deactivate the tontine';
+  String get onlyThePresidentCanDeactivateTheTontine =>
+      'Only the president can deactivate the tontine';
 
   @override
   String get tontineSettings => 'Tontine settings';

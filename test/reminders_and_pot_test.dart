@@ -421,7 +421,7 @@ void main() {
       expect(find.text('Remise du pot'), findsNothing);
     });
 
-    testWidgets('le secrétaire désactive la tontine, pas le vice-président',
+    testWidgets('le président désactive la tontine, pas le secrétaire',
         (tester) async {
       Future<ElevatedButton> button(Role role) async {
         final me = makeMember(id: 9, roles: [role]);
@@ -433,12 +433,12 @@ void main() {
         return tester.widget<ElevatedButton>(finder);
       }
 
-      expect((await button(Role.VICE_PRESIDENT)).onPressed, isNull);
+      expect((await button(Role.SECRETARY)).onPressed, isNull);
       expect(
-          find.text('Seuls le président et le secrétaire peuvent désactiver la tontine'),
+          find.text('Seul le président peut désactiver la tontine'),
           findsOneWidget);
 
-      expect((await button(Role.SECRETARY)).onPressed, isNotNull);
+      expect((await button(Role.PRESIDENT)).onPressed, isNotNull);
       await tester.tap(find.widgetWithText(ElevatedButton, 'Désactiver la tontine'));
       await tester.pumpAndSettle();
       expect(

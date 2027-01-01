@@ -1347,8 +1347,9 @@ class _SettingTontineViewState extends State<SettingTontineView> {
 
   Widget _buildDangerousActionsSection(TontineProvider tontineProvider,
       Tontine currentTontine, AuthProvider authProvider) {
-    final canDeactivate = canDeactivateTontine(
-      rolesForMemberInTontine(currentTontine, authProvider.currentUser?.id),
+    final isPresident = isPresidentInTontine(
+      currentTontine,
+      authProvider.currentUser?.id,
     );
     return Card(
       child: Container(
@@ -1420,7 +1421,7 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                         color: AppColors.error,
                       ),
                     ),
-                    if (!canDeactivate) ...[
+                    if (!isPresident) ...[
                       const SizedBox(height: 12),
                       Container(
                         padding: const EdgeInsets.all(12),
@@ -1439,7 +1440,7 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                             const SizedBox(width: 8),
                             Expanded(
                               child: Text(
-                                l10n.onlyThePresidentOrSecretaryCanDeactivate,
+                                l10n.onlyThePresidentCanDeactivateTheTontine,
                                 style: TextStyle(
                                   fontSize: 14,
                                   color: AppColors.warning,
@@ -1455,12 +1456,12 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                     SizedBox(
                       width: double.infinity,
                       child: ElevatedButton.icon(
-                        onPressed: canDeactivate
+                        onPressed: isPresident
                             ? () => _showDeactivateConfirmation(
                                 context, tontineProvider, currentTontine)
                             : null,
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: canDeactivate
+                          backgroundColor: isPresident
                               ? AppColors.error
                               : AppColors.textSecondary,
                           foregroundColor: Colors.white,

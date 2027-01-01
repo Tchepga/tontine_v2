@@ -1960,8 +1960,8 @@ class AppLocalizationsFr extends AppLocalizations {
       'Impossible de désactiver la tontine';
 
   @override
-  String get onlyThePresidentOrSecretaryCanDeactivate =>
-      'Seuls le président et le secrétaire peuvent désactiver la tontine';
+  String get onlyThePresidentCanDeactivateTheTontine =>
+      'Seul le président peut désactiver la tontine';
 
   @override
   String get tontineSettings => 'Paramètres de la tontine';

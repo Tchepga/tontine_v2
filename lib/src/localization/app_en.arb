@@ -876,7 +876,7 @@
   "deactivating": "Deactivating...",
   "tontineDeactivated": "Tontine deactivated",
   "unableToDeactivateTheTontine": "Unable to deactivate the tontine",
-  "onlyThePresidentOrSecretaryCanDeactivate": "Only the president and the secretary can deactivate the tontine",
+  "onlyThePresidentCanDeactivateTheTontine": "Only the president can deactivate the tontine",
   "tontineSettings": "Tontine settings",
   "lendingSettings": "Lending settings",
   "money": "Money",
