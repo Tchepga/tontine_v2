@@ -24,6 +24,8 @@ import '../../utils/role_permissions.dart';
 import '../services/dto/sanction_dto.dart';
 import '../../utils/dialog_utils.dart';
 import '../../widgets/tontine_closed_banner.dart';
+import '../../services/hidden_members.dart';
+import '../../widgets/content_actions.dart';
 
 class RapportView extends StatefulWidget {
   static const routeName = '/rapport';
@@ -34,7 +36,7 @@ class RapportView extends StatefulWidget {
 }
 
 class _RapportViewState extends State<RapportView>
-    with SingleTickerProviderStateMixin {
+    with SingleTickerProviderStateMixin, HiddenMembersListener {
   final Logger _logger = Logger('RapportView');
   final QuillController _controller = QuillController.basic();
   final FocusNode _editorFocusNode = FocusNode();
@@ -389,7 +391,11 @@ class _RapportViewState extends State<RapportView>
         final canEdit =
             canManageReports(roles) && tontineProvider.canWriteToCurrentTontine;
 
-        final rapports = tontineProvider.currentTontine?.rapports ?? [];
+        final rapports = HiddenMembers.instance.visible(
+          currentUser?.id,
+          tontineProvider.currentTontine?.rapports ?? const <RapportMeeting>[],
+          (rapport) => rapport.author,
+        );
         final sanctions = tontineProvider.currentTontine?.sanctions ?? [];
 
         return Scaffold(
@@ -753,7 +759,7 @@ class _RapportViewState extends State<RapportView>
           backgroundColor: AppColors.surface,
           child: Stack(
             children: [
-              Padding(
+              SingleChildScrollView(
                 padding: const EdgeInsets.all(16),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
@@ -853,6 +859,17 @@ class _RapportViewState extends State<RapportView>
                         ),
                       ),
                     ],
+                    const Divider(height: 24),
+                    ContentActions(
+                      type: l10n.meetingReport,
+                      contentId: rapport.id,
+                      tontineId: context
+                          .read<TontineProvider>()
+                          .currentTontine
+                          ?.id,
+                      author: rapport.author,
+                      accountId: context.read<AuthProvider>().currentUser?.id,
+                    ),
                   ],
                 ),
               ),

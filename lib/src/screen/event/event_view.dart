@@ -17,6 +17,9 @@ import '../../services/local_notification_service.dart';
 import '../../theme/app_theme.dart';
 import '../../utils/dialog_utils.dart';
 import '../../widgets/tontine_closed_banner.dart';
+import '../../providers/auth_provider.dart';
+import '../../services/hidden_members.dart';
+import '../../widgets/content_actions.dart';
 
 class EventView extends StatefulWidget {
   static const routeName = '/event';
@@ -26,7 +29,8 @@ class EventView extends StatefulWidget {
   State<EventView> createState() => _EventViewState();
 }
 
-class _EventViewState extends State<EventView> {
+class _EventViewState extends State<EventView>
+    with HiddenMembersListener {
   DateTime selectedDate = DateTime.now();
   final localNotificationService = LocalNotificationService();
   final _logger = Logger('EventView');
@@ -135,13 +139,18 @@ class _EventViewState extends State<EventView> {
   Widget build(BuildContext context) {
     return Consumer2<TontineProvider, EventProvider>(
       builder: (context, tontineProvider, eventProvider, child) {
-        final eventsForDay = _getEventsForSelectedDate(eventProvider.events);
+        final events = HiddenMembers.instance.visible(
+          context.watch<AuthProvider>().currentUser?.id,
+          eventProvider.events,
+          (event) => event.author,
+        );
+        final eventsForDay = _getEventsForSelectedDate(events);
         final filteredEvents = _selectedTypeFilter == null
             ? eventsForDay
             : eventsForDay
                   .where((event) => event.type == _selectedTypeFilter)
                   .toList();
-        final availableTypes = eventProvider.events
+        final availableTypes = events
             .map((event) => event.type)
             .toSet()
             .toList();
@@ -161,7 +170,7 @@ class _EventViewState extends State<EventView> {
                   // Le bouton « + » ne cache pas le dernier événement.
                   padding: const EdgeInsets.only(bottom: 88),
                   children: [
-                    _buildCalendarSection(context, eventProvider),
+                    _buildCalendarSection(context, events),
                     _buildDayHeader(context, filteredEvents.length),
                     if (availableTypes.isNotEmpty) ...[
                       ResponsiveSpacing(height: 8),
@@ -237,10 +246,7 @@ class _EventViewState extends State<EventView> {
   }
 
   /// Carte du calendrier avec en-tête section et style TableCalendar épuré.
-  Widget _buildCalendarSection(
-    BuildContext context,
-    EventProvider eventProvider,
-  ) {
+  Widget _buildCalendarSection(BuildContext context, List<Event> events) {
     final margin = ResponsiveHelper.getAdaptivePadding(
       context,
       horizontal: 16.0,
@@ -294,11 +300,8 @@ class _EventViewState extends State<EventView> {
                 locale: Localizations.localeOf(context).toString(),
                 startingDayOfWeek: StartingDayOfWeek.monday,
                 calendarBuilders: CalendarBuilders<Event>(
-                  defaultBuilder: (context, date, events) {
-                    final hasEvent = isAnyEventThisDay(
-                      date,
-                      eventProvider.events,
-                    );
+                  defaultBuilder: (context, date, _) {
+                    final hasEvent = isAnyEventThisDay(date, events);
                     return Container(
                       margin: const EdgeInsets.all(3),
                       alignment: Alignment.center,
@@ -320,7 +323,7 @@ class _EventViewState extends State<EventView> {
                 focusedDay: selectedDate,
                 selectedDayPredicate: (day) => isSameDay(day, selectedDate),
                 eventLoader: (day) {
-                  return _groupEventsByDay(eventProvider.events)[day] ?? [];
+                  return _groupEventsByDay(events)[day] ?? [];
                 },
                 onDaySelected: (selectedDay, focusedDay) {
                   setState(() {
@@ -1415,6 +1418,15 @@ class _EventViewState extends State<EventView> {
                             ),
                           ),
                         ],
+                        const Divider(height: 24),
+                        ContentActions(
+                          type: l10n.event,
+                          contentId: event.id,
+                          tontineId: tontineProvider.currentTontine?.id,
+                          author: event.author,
+                          accountId:
+                              context.read<AuthProvider>().currentUser?.id,
+                        ),
                       ],
                     ),
                   ),
@@ -1429,49 +1441,26 @@ class _EventViewState extends State<EventView> {
                       bottomRight: Radius.circular(20),
                     ),
                   ),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: OutlinedButton.icon(
-                          onPressed: () {
-                            Navigator.pop(context);
-                            _showEditEventDialog(
-                              context,
-                              event,
-                              tontineProvider,
-                              eventProvider,
-                            );
-                          },
-                          icon: const Icon(Icons.edit),
-                          label: Text(l10n.edit),
-                          style: OutlinedButton.styleFrom(
-                            side: const BorderSide(color: AppColors.border),
-                            padding: const EdgeInsets.symmetric(vertical: 12),
-                          ),
-                        ),
+                  child: SizedBox(
+                    width: double.infinity,
+                    child: FilledButton.icon(
+                      onPressed: () {
+                        Navigator.pop(context);
+                        _showDeleteConfirmation(
+                          context,
+                          event,
+                          tontineProvider,
+                          eventProvider,
+                        );
+                      },
+                      icon: const Icon(Icons.delete),
+                      label: Text(l10n.deleteLabel),
+                      style: FilledButton.styleFrom(
+                        backgroundColor: AppColors.error,
+                        foregroundColor: Colors.white,
+                        padding: const EdgeInsets.symmetric(vertical: 12),
                       ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: FilledButton.icon(
-                          onPressed: () {
-                            Navigator.pop(context);
-                            _showDeleteConfirmation(
-                              context,
-                              event,
-                              tontineProvider,
-                              eventProvider,
-                            );
-                          },
-                          icon: const Icon(Icons.delete),
-                          label: Text(l10n.deleteLabel),
-                          style: FilledButton.styleFrom(
-                            backgroundColor: AppColors.error,
-                            foregroundColor: Colors.white,
-                            padding: const EdgeInsets.symmetric(vertical: 12),
-                          ),
-                        ),
-                      ),
-                    ],
+                    ),
                   ),
                 ),
               ],
@@ -1479,20 +1468,6 @@ class _EventViewState extends State<EventView> {
           ),
         );
       },
-    );
-  }
-
-  void _showEditEventDialog(
-    BuildContext context,
-    Event event,
-    TontineProvider tontineProvider,
-    EventProvider eventProvider,
-  ) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(l10n.editingIsNotAvailableYet),
-        backgroundColor: AppColors.warning,
-      ),
     );
   }
 

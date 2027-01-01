@@ -9,11 +9,13 @@ import '../../providers/loan_provider.dart';
 import '../../providers/notification_provider.dart';
 import '../../providers/tontine_provider.dart';
 import '../../theme/app_theme.dart';
+import '../../services/hidden_members.dart';
 import '../../utils/legal_links.dart';
+import '../../utils/support_mail.dart';
 import '../login_view.dart';
 import '../services/member_service.dart';
 
-/// Politique de confidentialité et suppression du compte.
+/// Aide, membres masqués, politique de confidentialité et suppression du compte.
 class PrivacySection extends StatelessWidget {
   const PrivacySection({super.key});
 
@@ -23,6 +25,29 @@ class PrivacySection extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       child: Column(
         children: [
+          ListTile(
+            leading: const Icon(Icons.mail_outline, color: AppColors.primary),
+            title: Text(l10n.helpAndContact),
+            onTap: () => SupportMail.open(
+              context,
+              subject: l10n.helpMailSubject,
+            ),
+          ),
+          const Divider(height: 1),
+          ListTile(
+            leading: const Icon(
+              Icons.visibility_off_outlined,
+              color: AppColors.primary,
+            ),
+            title: Text(l10n.hiddenMembers),
+            onTap: () => showDialog<void>(
+              context: context,
+              builder: (_) => _HiddenMembersDialog(
+                context.read<AuthProvider>().currentUser?.id,
+              ),
+            ),
+          ),
+          const Divider(height: 1),
           ListTile(
             leading: const Icon(
               Icons.privacy_tip_outlined,
@@ -72,6 +97,50 @@ class PrivacySection extends StatelessWidget {
     navigator.pushNamedAndRemoveUntil(LoginView.routeName, (_) => false);
     messenger.showSnackBar(
       SnackBar(content: Text(l10n.yourAccountHasBeenDeleted)),
+    );
+  }
+}
+
+class _HiddenMembersDialog extends StatelessWidget {
+  final int? accountId;
+  const _HiddenMembersDialog(this.accountId);
+
+  @override
+  Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: HiddenMembers.instance,
+      builder: (context, _) {
+        final hidden = HiddenMembers.instance.of(accountId);
+        return AlertDialog(
+          title: Text(l10n.hiddenMembers),
+          content: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (hidden.isEmpty) Text(l10n.noHiddenMembers),
+                for (final MapEntry(key: id, value: name) in hidden.entries)
+                  Row(
+                    children: [
+                      Expanded(child: Text(name)),
+                      TextButton(
+                        onPressed: () =>
+                            HiddenMembers.instance.show(accountId!, id),
+                        child: Text(l10n.showAgain),
+                      ),
+                    ],
+                  ),
+              ],
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: Text(l10n.closeWindow),
+            ),
+          ],
+        );
+      },
     );
   }
 }

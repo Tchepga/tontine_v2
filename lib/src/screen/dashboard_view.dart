@@ -26,6 +26,7 @@ import '../widgets/change_tontine.dart';
 import '../widgets/circular_order_card.dart' show enrichPartOrders;
 import '../widgets/menu_widget.dart';
 import '../widgets/tontine_closed_banner.dart';
+import '../services/hidden_members.dart';
 import 'casflow/cashflow_view.dart';
 import 'casflow/open_deposit_form.dart';
 import 'casflow/widgets/pot_handover.dart';
@@ -44,7 +45,8 @@ class DashboardView extends StatefulWidget {
   State<DashboardView> createState() => _DashboardViewState();
 }
 
-class _DashboardViewState extends State<DashboardView> {
+class _DashboardViewState extends State<DashboardView>
+    with HiddenMembersListener {
   /// Derniers rappels programmés, pour ne pas recommencer à chaque affichage.
   String? _reminders;
 
@@ -109,7 +111,11 @@ class _DashboardViewState extends State<DashboardView> {
   Widget build(BuildContext context) {
     final provider = context.watch<TontineProvider>();
     final auth = context.watch<AuthProvider>();
-    final events = context.watch<EventProvider>().events;
+    final events = HiddenMembers.instance.visible(
+      auth.currentUser?.id,
+      context.watch<EventProvider>().events,
+      (event) => event.author,
+    );
     final tontine = provider.currentTontine;
     if (tontine == null) {
       return Scaffold(

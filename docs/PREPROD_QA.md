@@ -8,7 +8,7 @@
 - [ ] Compte Google Play Console (package `fr.devcoorp.tontine_v2`)
 - [ ] Keystore Android configuré dans Codemagic (`tontine_keystore`) — **pas** de fallback debug
 - [ ] Certificats / provisioning iOS via Codemagic
-- [ ] Remplacer `APP_DOWNLOAD_LINK_IOS` (id `000000000`) par l’URL App Store réelle dans `assets/env/.env.production`
+- [x] Mettre l’URL App Store réelle (`APP_DOWNLOAD_LINK_IOS`) dans `assets/env/.env.production`
 - [ ] Renseigner `SENTRY_DSN` dans Codemagic (`basic-env`) **et** `--dart-define=SENTRY_DSN=…`
 - [ ] Renseigner `SENTRY_DSN` côté API VPS (`~/config/.env-tontine-api`)
 - [ ] Ajouter `ios/GoogleService-Info.plist` + `android/app/google-services.json` pour le push FCM (fichiers gitignorés)
