@@ -11,9 +11,9 @@ import '../../../widgets/app_card.dart';
 Future<bool> confirmReportedMember(BuildContext context, Member member) async {
   final username = member.user?.username;
   if (username == null) return true;
-  final warnings =
-      await context.read<TontineProvider>().memberWarnings(username);
-  if (warnings.isEmpty) return true;
+  final warning =
+      await context.read<TontineProvider>().memberWarning(username);
+  if (warning.isEmpty) return true;
   if (!context.mounted) return false;
   final confirmed = await showDialog<bool>(
     context: context,
@@ -25,11 +25,11 @@ Future<bool> confirmReportedMember(BuildContext context, Member member) async {
         crossAxisAlignment: CrossAxisAlignment.start,
         spacing: 12,
         children: [
-          for (final w in warnings)
-            Text([
-              '${w.reason.displayName}, ${formatDate(w.createdAt)}',
-              if (w.excluded) l10n.removedFromTheTontine,
-            ].join('\n')),
+          Text([
+            if (warning.reports > 0) l10n.reportCount(warning.reports),
+            if (warning.excluded) l10n.excludedElsewhere,
+            if (warning.sanctioned) l10n.sanctionedElsewhere,
+          ].join('\n')),
           Text(l10n.warningNotVerified),
         ],
       ),

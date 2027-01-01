@@ -1367,7 +1367,7 @@
       }
     }
   },
-  "reportsSharedNote": "The committee and the reported person can read this report. After 7 days and for one year, its reason also warns presidents who want to add them to another tontine. Keep to the facts, and withdraw it as soon as the problem is solved.",
+  "reportsSharedNote": "The committee and the reported person can read this report. After 7 days and for one year, it also counts in the warning shown to presidents who want to add them to another tontine, without the reason. Keep to the facts, and withdraw it as soon as the problem is solved.",
   "contestedBy": "Contested: {name}",
   "@contestedBy": {
     "placeholders": {
@@ -1376,18 +1376,18 @@
   },
   "reportMaintained": "Upheld by the committee",
   "maintainReport": "Uphold report",
-  "memberReportedElsewhere": "Report about {name}",
+  "memberReportedElsewhere": "Check the profile of {name}",
   "@memberReportedElsewhere": {
     "placeholders": {
       "name": {}
     }
   },
-  "warningNotVerified": "This report comes from a tontine’s committee. Thoua has not verified it: talk to the person before deciding.",
+  "warningNotVerified": "This information comes from the committee of one or more tontines. Thoua has not verified it: talk to the person before deciding.",
   "addAnyway": "Add anyway",
   "doNotAdd": "Do not add",
   "reportsAboutYou": "Reports about you",
   "contestationPending": "Contested: other tontines are no longer warned until the committee replies.",
-  "reportSharedBetween": "The reason warns other tontines from {name} to {date}.",
+  "reportSharedBetween": "Counts in the warning to other tontines from {name} to {date}, without the reason.",
   "@reportSharedBetween": {
     "placeholders": {
       "name": {},
@@ -1396,5 +1396,7 @@
   },
   "contestReport": "Contest",
   "contestationNote": "The committee will read your explanation. You can contest only once.",
-  "sendContestation": "Send"
+  "sendContestation": "Send",
+  "excludedElsewhere": "Removed from a tontine",
+  "sanctionedElsewhere": "Penalty in a tontine"
 }

@@ -58,7 +58,7 @@ class _Auth extends AuthProvider {
 class _Service extends TontineService {
   List<MemberReport>? reports = [];
   bool shared = false;
-  List<MemberWarning> warnings = [];
+  MemberWarning warning = const MemberWarning();
   List<MyReport> mine = [];
   final calls = <Object>[];
 
@@ -69,9 +69,9 @@ class _Service extends TontineService {
   }
 
   @override
-  Future<List<MemberWarning>> getMemberWarnings(int id, String name) async {
+  Future<MemberWarning> getMemberWarning(int id, String name) async {
     calls.add(['avertir', name]);
-    return warnings;
+    return warning;
   }
 
   @override
@@ -297,21 +297,18 @@ void main() {
       ['avertir', 'alice']
     ]);
 
-    service.warnings = [
-      MemberWarning(
-          reason: ReportReason.UNPAID,
-          excluded: true,
-          createdAt: DateTime(2026, 11, 3)),
-    ];
+    service.warning = MemberWarning.fromJson(
+        {'reports': 2, 'excluded': true, 'sanctioned': true});
     for (final (button, answer) in [
       ('Ne pas ajouter', false),
       ('Ajouter quand même', true),
     ]) {
       await tester.tap(find.text('ajouter'));
       await tester.pumpAndSettle();
-      expect(find.text('Signalement concernant Sam Martin'), findsOneWidget);
+      expect(find.text('Attention au profil de Sam Martin'), findsOneWidget);
       expect(
-          find.text('Cotisation impayée, 03/11/2026\nExclu de la tontine'),
+          find.text('2 signalements\nExclusion d’une tontine\n'
+              'Sanction dans une tontine'),
           findsOneWidget);
       await tester.tap(find.text(button));
       await tester.pumpAndSettle();
@@ -352,7 +349,7 @@ void main() {
     await tester.tap(find.text('1 signalement'));
     await tester.pumpAndSettle();
     expect(find.textContaining('Contesté : Payé'), findsOneWidget);
-    expect(find.textContaining('avertit aussi les présidents'), findsOneWidget);
+    expect(find.textContaining('avertissement montré aux présidents'), findsOneWidget);
     await tester.tap(find.text('Maintenir le signalement'));
     await tester.pumpAndSettle();
     expect(service.calls, contains(equals(['maintenir', 7])));

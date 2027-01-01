@@ -4598,7 +4598,7 @@ abstract class AppLocalizations {
   /// No description provided for @reportsSharedNote.
   ///
   /// In en, this message translates to:
-  /// **'The committee and the reported person can read this report. After 7 days and for one year, its reason also warns presidents who want to add them to another tontine. Keep to the facts, and withdraw it as soon as the problem is solved.'**
+  /// **'The committee and the reported person can read this report. After 7 days and for one year, it also counts in the warning shown to presidents who want to add them to another tontine, without the reason. Keep to the facts, and withdraw it as soon as the problem is solved.'**
   String get reportsSharedNote;
 
   /// No description provided for @contestedBy.
@@ -4622,13 +4622,13 @@ abstract class AppLocalizations {
   /// No description provided for @memberReportedElsewhere.
   ///
   /// In en, this message translates to:
-  /// **'Report about {name}'**
+  /// **'Check the profile of {name}'**
   String memberReportedElsewhere(Object name);
 
   /// No description provided for @warningNotVerified.
   ///
   /// In en, this message translates to:
-  /// **'This report comes from a tontine’s committee. Thoua has not verified it: talk to the person before deciding.'**
+  /// **'This information comes from the committee of one or more tontines. Thoua has not verified it: talk to the person before deciding.'**
   String get warningNotVerified;
 
   /// No description provided for @addAnyway.
@@ -4658,7 +4658,7 @@ abstract class AppLocalizations {
   /// No description provided for @reportSharedBetween.
   ///
   /// In en, this message translates to:
-  /// **'The reason warns other tontines from {name} to {date}.'**
+  /// **'Counts in the warning to other tontines from {name} to {date}, without the reason.'**
   String reportSharedBetween(Object name, Object date);
 
   /// No description provided for @contestReport.
@@ -4678,6 +4678,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Send'**
   String get sendContestation;
+
+  /// No description provided for @excludedElsewhere.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed from a tontine'**
+  String get excludedElsewhere;
+
+  /// No description provided for @sanctionedElsewhere.
+  ///
+  /// In en, this message translates to:
+  /// **'Penalty in a tontine'**
+  String get sanctionedElsewhere;
 }
 
 class _AppLocalizationsDelegate

@@ -2671,7 +2671,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get reportsSharedNote =>
-      'Le bureau et la personne signalée peuvent lire ce signalement. Après 7 jours et pendant un an, son motif avertit aussi les présidents qui veulent l’ajouter à une autre tontine. Restez aux faits, et retirez-le dès que le problème est réglé.';
+      'Le bureau et la personne signalée peuvent lire ce signalement. Après 7 jours et pendant un an, il compte aussi dans l’avertissement montré aux présidents qui veulent l’ajouter à une autre tontine, sans le motif. Restez aux faits, et retirez-le dès que le problème est réglé.';
 
   @override
   String contestedBy(Object name) {
@@ -2686,12 +2686,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String memberReportedElsewhere(Object name) {
-    return 'Signalement concernant $name';
+    return 'Attention au profil de $name';
   }
 
   @override
   String get warningNotVerified =>
-      'Ce signalement vient du bureau d’une tontine. Thoua ne l’a pas vérifié : parlez-en avec la personne avant de décider.';
+      'Ces informations viennent du bureau d’une ou plusieurs tontines. Thoua ne les a pas vérifiées : parlez-en avec la personne avant de décider.';
 
   @override
   String get addAnyway => 'Ajouter quand même';
@@ -2708,7 +2708,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String reportSharedBetween(Object name, Object date) {
-    return 'Le motif avertit les autres tontines du $name au $date.';
+    return 'Compte dans l’avertissement aux autres tontines du $name au $date, sans le motif.';
   }
 
   @override
@@ -2720,4 +2720,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get sendContestation => 'Envoyer';
+
+  @override
+  String get excludedElsewhere => 'Exclusion d’une tontine';
+
+  @override
+  String get sanctionedElsewhere => 'Sanction dans une tontine';
 }

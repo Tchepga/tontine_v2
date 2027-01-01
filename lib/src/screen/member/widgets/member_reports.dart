@@ -57,7 +57,8 @@ class _ReasonFields extends StatelessWidget {
             decoration: InputDecoration(labelText: l10n.reportReason),
             items: [
               for (final r in ReportReason.values)
-                DropdownMenuItem(value: r, child: Text(r.displayName)),
+                if (r != ReportReason.SANCTION)
+                  DropdownMenuItem(value: r, child: Text(r.displayName)),
             ],
             onChanged: onReason,
             validator: (value) => value == null ? l10n.chooseAReason : null,

@@ -836,8 +836,8 @@ class TontineProvider extends ChangeNotifier {
     await loadMemberReports();
   }
 
-  Future<List<MemberWarning>> memberWarnings(String username) =>
-      _tontineService.getMemberWarnings(currentTontine!.id, username);
+  Future<MemberWarning> memberWarning(String username) =>
+      _tontineService.getMemberWarning(currentTontine!.id, username);
 
   Future<List<MyReport>> myReports() => _tontineService.getMyReports();
 

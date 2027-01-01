@@ -6,7 +6,10 @@ enum ReportReason {
   LATE,
   ABSENCE,
   RULES,
-  OTHER;
+  OTHER,
+
+  /// Créé par l'API avec une suspension ou une exclusion, jamais choisi.
+  SANCTION;
 
   String get displayName => switch (this) {
         ReportReason.UNPAID => l10n.unpaidContribution,
@@ -14,6 +17,7 @@ enum ReportReason {
         ReportReason.ABSENCE => l10n.repeatedAbsences,
         ReportReason.RULES => l10n.rulesNotFollowed,
         ReportReason.OTHER => l10n.other,
+        ReportReason.SANCTION => l10n.penalty,
       };
 
   static ReportReason parse(Object? name) =>
@@ -24,19 +28,21 @@ enum ReportReason {
 DateTime? _date(Object? value) =>
     value == null ? null : DateTime.parse('$value').toLocal();
 
-/// Ce qu'un président voit avant d'ajouter un membre signalé ailleurs.
+/// Ce qu'un président voit avant d'ajouter un membre : ni motif, ni date.
 class MemberWarning {
-  final ReportReason reason;
+  final int reports;
   final bool excluded;
-  final DateTime createdAt;
+  final bool sanctioned;
 
-  MemberWarning(
-      {required this.reason, required this.excluded, required this.createdAt});
+  const MemberWarning(
+      {this.reports = 0, this.excluded = false, this.sanctioned = false});
+
+  bool get isEmpty => reports == 0 && !excluded && !sanctioned;
 
   factory MemberWarning.fromJson(Map<String, dynamic> json) => MemberWarning(
-        reason: ReportReason.parse(json['reason']),
+        reports: json['reports'] ?? 0,
         excluded: json['excluded'] == true,
-        createdAt: _date(json['createdAt'])!,
+        sanctioned: json['sanctioned'] == true,
       );
 }
 

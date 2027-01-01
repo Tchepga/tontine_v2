@@ -716,12 +716,18 @@ class TontineService {
   }
 
   /// Vide si l'API ne les connaît pas ou n'a pas répondu.
-  Future<List<MemberWarning>> getMemberWarnings(
-          int tontineId, String username) =>
-      _readList(
+  Future<MemberWarning> getMemberWarning(int tontineId, String username) async {
+    try {
+      final response = await client.get(Uri.parse(
           '$urlApi/tontine/$tontineId/member-warning/'
-          '${Uri.encodeComponent(username)}',
-          MemberWarning.fromJson);
+          '${Uri.encodeComponent(username)}'));
+      if (response.statusCode != 200) return const MemberWarning();
+      return MemberWarning.fromJson(jsonDecode(response.body));
+    } catch (e) {
+      _logger.severe('Error getting member warning: $e');
+      return const MemberWarning();
+    }
+  }
 
   Future<List<MyReport>> getMyReports() =>
       _readList('$urlApi/my-report', MyReport.fromJson);
