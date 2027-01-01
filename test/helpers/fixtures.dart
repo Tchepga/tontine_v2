@@ -55,6 +55,9 @@ Tontine makeTontine({
   double? contributionPerShare,
   bool? fundEnabled,
   double? fundPerShare,
+  bool? reminders,
+  int reminderDaysBefore = 3,
+  bool? potDistributionEnabled,
 }) {
   return Tontine(
     id: id,
@@ -67,6 +70,9 @@ Tontine makeTontine({
       contributionPerShare: contributionPerShare,
       fundEnabled: fundEnabled,
       fundPerShare: fundPerShare,
+      reminderMissingDepositsEnabled: reminders,
+      reminderDaysBefore: reminderDaysBefore,
+      potDistributionEnabled: potDistributionEnabled,
     ),
     cashFlow: CashFlow(
       id: 1,

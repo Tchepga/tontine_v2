@@ -805,10 +805,6 @@
     }
   },
   "readOnly": "Read only",
-  "missingPaymentReminder": "Missing payment reminder",
-  "enableTheEndOfMonthReminder": "Enable the end-of-month reminder",
-  "onTheLastDayOfTheMonth": "On the last day of the month at 18:00, members who are late will get a reminder.",
-  "ruleTheBeneficiaryOfTheMonthIs": "Rule: the beneficiary of the month gets no reminder, because their contribution comes back to them with the pot. Other members are up to date once they have an approved payment for the period.",
   "rateRanges": "Rate ranges",
   "noRateRangeSet": "No rate range set",
   "rate": "Rate: {rate}%",
@@ -1254,5 +1250,85 @@
       "detail": {},
       "total": {}
     }
-  }
+  },
+  "contributionReminders": "Contribution reminders",
+  "remindMembersToPay": "Remind members to pay",
+  "reminderExplanation": "Each member is notified on their phone before the payout date, then the day after if their payment is missing. The member receiving the pot is not reminded.",
+  "firstReminder": "First reminder",
+  "reminderSameDay": "On the day",
+  "reminderDaysBefore": "{count, plural, =1{1 day before} other{{count} days before}}",
+  "@reminderDaysBefore": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reminderDueOn": "Your contribution is due on {date}.",
+  "@reminderDueOn": {
+    "placeholders": {
+      "date": {}
+    }
+  },
+  "reminderAmountDueOn": "Your contribution of {amount} is due on {date}.",
+  "@reminderAmountDueOn": {
+    "placeholders": {
+      "amount": {},
+      "date": {}
+    }
+  },
+  "reminderLate": "The {date} due date has passed. If you have not done so yet, please pay your contribution.",
+  "@reminderLate": {
+    "placeholders": {
+      "date": {}
+    }
+  },
+  "potHandover": "Pot hand-over",
+  "recordPotHandover": "Record pot hand-overs",
+  "potHandoverExplanation": "The treasurer records each pot handed over: its amount is taken off the cash balance and the recipient can confirm they received it.",
+  "recordHandover": "Record hand-over",
+  "potHandedTo": "Pot handed to {name}",
+  "@potHandedTo": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "handedOverOn": "Handed over on {date}",
+  "@handedOverOn": {
+    "placeholders": {
+      "date": {}
+    }
+  },
+  "ownContributionDeducted": "Their unpaid contribution ({amount}) is already deducted.",
+  "@ownContributionDeducted": {
+    "placeholders": {
+      "amount": {}
+    }
+  },
+  "balanceAfterHandover": "Cash balance after the hand-over: {amount}",
+  "@balanceAfterHandover": {
+    "placeholders": {
+      "amount": {}
+    }
+  },
+  "onlyPotsStillInBalance": "Only record a pot that has not been taken off the balance yet.",
+  "potExceedsBalance": "The pot is more than the cash balance.",
+  "didYouReceiveThePot": "Did you receive the pot of {amount}?",
+  "@didYouReceiveThePot": {
+    "placeholders": {
+      "amount": {}
+    }
+  },
+  "confirmReceipt": "Confirm receipt",
+  "receiptConfirmed": "Receipt confirmed",
+  "awaitingConfirmation": "To be confirmed",
+  "cancelHandover": "Cancel the hand-over",
+  "cancelHandoverQuestion": "Cancel the {amount} hand-over to {name}? The amount will return to the balance.",
+  "@cancelHandoverQuestion": {
+    "placeholders": {
+      "amount": {},
+      "name": {}
+    }
+  },
+  "keep": "Keep"
 }

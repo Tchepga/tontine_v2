@@ -121,9 +121,14 @@ class ConfigTontine {
   final int countMaxMember;
   final SystemType systemType;
   final List<PartOrder>? parts;
-  /// Active le rappel fin de mois pour les versements manquants
-  /// (notification aux membres n'ayant pas versé).
-  final bool reminderMissingDepositsEnabled;
+
+  /// Rappels de cotisation programmés sur le téléphone de chaque membre.
+  /// `null` : cette version de l'API ne connaît pas ce réglage.
+  final bool? reminderMissingDepositsEnabled;
+  final int reminderDaysBefore;
+
+  /// Enregistrement des remises du pot. `null` : inconnu de l'API.
+  final bool? potDistributionEnabled;
 
   /// Cotisation d'une part pour une période.
   final double? contributionPerShare;
@@ -144,7 +149,9 @@ class ConfigTontine {
     this.systemType = SystemType.PART,
     this.rateMaps = const [],
     this.parts,
-    this.reminderMissingDepositsEnabled = false,
+    this.reminderMissingDepositsEnabled,
+    this.reminderDaysBefore = 3,
+    this.potDistributionEnabled,
     this.contributionPerShare,
     this.fundEnabled,
     this.fundPerShare,
@@ -175,10 +182,10 @@ class ConfigTontine {
                   Map<String, dynamic>.from(part as Map)))
               .toList()
           : null,
-      reminderMissingDepositsEnabled: (json['reminderMissingDepositsEnabled'] ??
-              json['reminder_missing_deposits_enabled'] ??
-              false) ==
-          true,
+      reminderMissingDepositsEnabled:
+          json['reminderMissingDepositsEnabled'] as bool?,
+      reminderDaysBefore: json['reminderDaysBefore'] ?? 3,
+      potDistributionEnabled: json['potDistributionEnabled'] as bool?,
       contributionPerShare: json['contributionPerShare']?.toDouble(),
       fundEnabled: json['fundEnabled'] as bool?,
       fundPerShare: json['fundPerShare']?.toDouble(),
@@ -198,6 +205,8 @@ class ConfigTontine {
       'countMaxMember': countMaxMember,
       'systemType': systemType.value,
       'reminderMissingDepositsEnabled': reminderMissingDepositsEnabled,
+      'reminderDaysBefore': reminderDaysBefore,
+      'potDistributionEnabled': potDistributionEnabled,
       'contributionPerShare': contributionPerShare,
       'fundEnabled': fundEnabled,
       'fundPerShare': fundPerShare,

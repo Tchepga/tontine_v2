@@ -380,6 +380,7 @@ class TontineProvider extends ChangeNotifier {
   }) async {
     try {
       if (_currentTontine?.id != tontine.id) {
+        _distributions = [];
         _resetRelatedProviders(
           eventProvider: eventProvider,
           loanProvider: loanProvider,
@@ -808,29 +809,34 @@ class TontineProvider extends ChangeNotifier {
   // Distribution du pot
   // ─────────────────────────────────────────────────────────────────────────────
 
-  Future<void> loadDistributions(int tontineId) async {
-    try {
-      _distributions = await _tontineService.getDistributions(tontineId);
-      notifyListeners();
-    } catch (e) {
-      _logger.severe('Error loading distributions: $e');
-    }
+  /// Remises du pot de la tontine active, si l'API les connaît.
+  Future<void> loadDistributions() async {
+    final tontine = currentTontine;
+    if (tontine?.config.potDistributionEnabled == null) return;
+    final loaded = await _tontineService.getDistributions(tontine!.id);
+    if (currentTontine?.id != tontine.id) return;
+    _distributions = loaded;
+    notifyListeners();
+  }
+
+  /// La remise change le solde : la tontine est relue aussi.
+  Future<void> _reloadAfterDistribution() =>
+      Future.wait([loadDistributions(), getCurrentTontine()]);
+
+  Future<void> confirmDistribution(int tontineId, int distributionId) async {
+    await _tontineService.confirmDistribution(tontineId, distributionId);
+    await loadDistributions();
+  }
+
+  Future<void> deleteDistribution(int tontineId, int distributionId) async {
+    await _tontineService.deleteDistribution(tontineId, distributionId);
+    await _reloadAfterDistribution();
   }
 
   Future<void> createDistribution(
       int tontineId, CreatePotDistributionDto dto) async {
-    try {
-      await _tontineService.createDistribution(tontineId, dto);
-      await loadDistributions(tontineId);
-      await _notificationService.showNotification(
-        title: l10n.payoutRecorded,
-        body: l10n.thePotPayoutHasBeenRecorded,
-        payload: '/dashboard',
-      );
-    } catch (e) {
-      _logger.severe('Error creating distribution: $e');
-      rethrow;
-    }
+    await _tontineService.createDistribution(tontineId, dto);
+    await _reloadAfterDistribution();
   }
 
   // ─────────────────────────────────────────────────────────────────────────────

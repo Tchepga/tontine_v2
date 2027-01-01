@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:logging/logging.dart';
 import 'package:get_storage/get_storage.dart';
@@ -9,6 +11,7 @@ import '../screen/services/dto/password_dto.dart';
 import '../screen/services/dto/register_president_result.dart';
 import '../screen/services/member_service.dart';
 import '../services/token_storage.dart';
+import '../services/reminder_scheduler.dart';
 import '../services/sentry_context_service.dart';
 import 'tontine_provider.dart';
 
@@ -132,6 +135,7 @@ class AuthProvider extends ChangeNotifier {
 
   Future<void> logout() async {
     await TokenStorage.instance.clear();
+    unawaited(ReminderScheduler.instance.cancelAll());
     _memberService.logout();
     _storage.remove(KEY_PROFILE);
     _storage.remove(TontineProvider.KEY_SELECTED_TONTINE_ID);
