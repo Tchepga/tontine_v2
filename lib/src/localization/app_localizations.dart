@@ -4594,6 +4594,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, one{{count} report} other{{count} reports}}'**
   String reportCount(int count);
+
+  /// No description provided for @reportsSharedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The committee and the reported person can read this report. After 7 days and for one year, its reason also warns presidents who want to add them to another tontine. Keep to the facts, and withdraw it as soon as the problem is solved.'**
+  String get reportsSharedNote;
+
+  /// No description provided for @contestedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Contested: {name}'**
+  String contestedBy(Object name);
+
+  /// No description provided for @reportMaintained.
+  ///
+  /// In en, this message translates to:
+  /// **'Upheld by the committee'**
+  String get reportMaintained;
+
+  /// No description provided for @maintainReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Uphold report'**
+  String get maintainReport;
+
+  /// No description provided for @memberReportedElsewhere.
+  ///
+  /// In en, this message translates to:
+  /// **'Report about {name}'**
+  String memberReportedElsewhere(Object name);
+
+  /// No description provided for @warningNotVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'This report comes from a tontine’s committee. Thoua has not verified it: talk to the person before deciding.'**
+  String get warningNotVerified;
+
+  /// No description provided for @addAnyway.
+  ///
+  /// In en, this message translates to:
+  /// **'Add anyway'**
+  String get addAnyway;
+
+  /// No description provided for @doNotAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Do not add'**
+  String get doNotAdd;
+
+  /// No description provided for @reportsAboutYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Reports about you'**
+  String get reportsAboutYou;
+
+  /// No description provided for @contestationPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Contested: other tontines are no longer warned until the committee replies.'**
+  String get contestationPending;
+
+  /// No description provided for @reportSharedBetween.
+  ///
+  /// In en, this message translates to:
+  /// **'The reason warns other tontines from {name} to {date}.'**
+  String reportSharedBetween(Object name, Object date);
+
+  /// No description provided for @contestReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Contest'**
+  String get contestReport;
+
+  /// No description provided for @contestationNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The committee will read your explanation. You can contest only once.'**
+  String get contestationNote;
+
+  /// No description provided for @sendContestation.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get sendContestation;
 }
 
 class _AppLocalizationsDelegate

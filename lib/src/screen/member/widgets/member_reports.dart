@@ -13,6 +13,12 @@ import '../../services/dto/member_report_dto.dart';
 
 const _noteStyle = TextStyle(fontSize: 14, color: AppColors.textSecondary);
 
+/// Qui lira le signalement : dit avant d'écrire.
+String _note(BuildContext context) =>
+    context.read<TontineProvider>().memberReportsShared
+        ? l10n.reportsSharedNote
+        : l10n.reportsVisibleToCommitteeOnly;
+
 Future<void> _showSheet(BuildContext context, Widget child) =>
     showModalBottomSheet<void>(
       context: context,
@@ -67,7 +73,7 @@ class _ReasonFields extends StatelessWidget {
                 ? l10n.explainTheReason
                 : null,
           ),
-          Text(l10n.reportsVisibleToCommitteeOnly, style: _noteStyle),
+          Text(_note(context), style: _noteStyle),
         ],
       );
 }
@@ -174,9 +180,13 @@ class _ReportListState extends State<_ReportList> {
       ),
     );
     if (confirmed != true || !mounted) return;
+    await _decide(() => provider.withdrawMemberReport(report.id));
+  }
+
+  Future<void> _decide(Future<void> Function() action) async {
     setState(() => _error = null);
     try {
-      await provider.withdrawMemberReport(report.id);
+      await action();
     } catch (e) {
       if (mounted) setState(() => _error = errorText(e));
     }
@@ -197,14 +207,14 @@ class _ReportListState extends State<_ReportList> {
       children: [
         CardTitle(member == null ? l10n.memberReports : memberName(member)),
         const SizedBox(height: 4),
-        Text(l10n.reportsVisibleToCommitteeOnly, style: _noteStyle),
+        Text(_note(context), style: _noteStyle),
         const SizedBox(height: 8),
         if (reports.isEmpty)
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 16),
             child: Text(l10n.noMemberReports),
           ),
-        for (final r in reports)
+        for (final r in reports) ...[
           ListTile(
             contentPadding: EdgeInsets.zero,
             title: Text(member == null
@@ -214,9 +224,11 @@ class _ReportListState extends State<_ReportList> {
               ?r.description,
               l10n.reportedByOn(memberName(r.author), formatDate(r.createdAt)),
               if (r.excluded) l10n.removedFromTheTontine,
+              if (r.contestation != null) l10n.contestedBy(r.contestation!),
+              if (r.maintained) l10n.reportMaintained,
             ].join('\n')),
-            // On ne retire pas un signalement qui nous concerne.
-            trailing: canWrite && r.member.id != me
+            // Possible aussi sur une tontine clôturée, pas pour soi-même.
+            trailing: r.member.id != me
                 ? IconButton(
                     tooltip: l10n.withdrawReport,
                     onPressed: () => _withdraw(r),
@@ -224,6 +236,16 @@ class _ReportListState extends State<_ReportList> {
                   )
                 : null,
           ),
+          if (r.contestation != null && !r.maintained && r.member.id != me)
+            Align(
+              alignment: Alignment.centerLeft,
+              child: OutlinedButton(
+                onPressed: () =>
+                    _decide(() => provider.maintainMemberReport(r.id)),
+                child: Text(l10n.maintainReport),
+              ),
+            ),
+        ],
         if (_error != null)
           Text(_error!, style: const TextStyle(color: AppColors.error)),
         if (member != null && member.id != me && canWrite)

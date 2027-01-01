@@ -21,6 +21,7 @@ import '../../widgets/logout_dialog.dart';
 import '../tontine/setting_tontine_view.dart';
 import 'language_section.dart';
 import 'privacy_section.dart';
+import 'widgets/my_reports_section.dart';
 
 class AccountView extends StatefulWidget {
   const AccountView({super.key});
@@ -97,6 +98,7 @@ class _AccountViewState extends State<AccountView> {
                 ResponsiveSpacing(height: 16),
                 const LanguageSection(),
                 ResponsiveSpacing(height: 16),
+                const MyReportsSection(),
                 const PrivacySection(),
                 ResponsiveSpacing(height: 16),
                 _buildLogoutSection(context),

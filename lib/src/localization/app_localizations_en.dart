@@ -2645,4 +2645,56 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get reportsSharedNote =>
+      'The committee and the reported person can read this report. After 7 days and for one year, its reason also warns presidents who want to add them to another tontine. Keep to the facts, and withdraw it as soon as the problem is solved.';
+
+  @override
+  String contestedBy(Object name) {
+    return 'Contested: $name';
+  }
+
+  @override
+  String get reportMaintained => 'Upheld by the committee';
+
+  @override
+  String get maintainReport => 'Uphold report';
+
+  @override
+  String memberReportedElsewhere(Object name) {
+    return 'Report about $name';
+  }
+
+  @override
+  String get warningNotVerified =>
+      'This report comes from a tontine’s committee. Thoua has not verified it: talk to the person before deciding.';
+
+  @override
+  String get addAnyway => 'Add anyway';
+
+  @override
+  String get doNotAdd => 'Do not add';
+
+  @override
+  String get reportsAboutYou => 'Reports about you';
+
+  @override
+  String get contestationPending =>
+      'Contested: other tontines are no longer warned until the committee replies.';
+
+  @override
+  String reportSharedBetween(Object name, Object date) {
+    return 'The reason warns other tontines from $name to $date.';
+  }
+
+  @override
+  String get contestReport => 'Contest';
+
+  @override
+  String get contestationNote =>
+      'The committee will read your explanation. You can contest only once.';
+
+  @override
+  String get sendContestation => 'Send';
 }

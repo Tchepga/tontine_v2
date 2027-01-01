@@ -13,6 +13,8 @@ import 'package:tontine_v2/src/providers/models/tontine.dart';
 import 'package:tontine_v2/src/providers/notification_provider.dart';
 import 'package:tontine_v2/src/providers/tontine_provider.dart';
 import 'package:tontine_v2/src/screen/member/member_view.dart';
+import 'package:tontine_v2/src/screen/member/widgets/member_warning.dart';
+import 'package:tontine_v2/src/screen/member/widgets/my_reports_section.dart';
 import 'package:tontine_v2/src/screen/services/dto/member_report_dto.dart';
 import 'package:tontine_v2/src/screen/services/tontine_service.dart';
 
@@ -22,13 +24,26 @@ final _awa = makeMember(id: 1, firstname: 'Awa', roles: [Role.PRESIDENT]);
 final _ben = makeMember(id: 2, firstname: 'Ben', roles: [Role.SECRETARY]);
 final _sam = makeMember(id: 3, firstname: 'Sam');
 
-MemberReport _report(Member member, {bool excluded = false}) => MemberReport(
+MemberReport _report(Member member,
+        {bool excluded = false, String? contestation}) => MemberReport(
       id: 7,
       reason: ReportReason.UNPAID,
       excluded: excluded,
+      contestation: contestation,
       createdAt: DateTime(2027, 1, 1),
       member: member,
       author: _awa,
+    );
+
+MyReport _mine({bool contested = false}) => MyReport(
+      id: 7,
+      reason: ReportReason.LATE,
+      description: 'Trois mois',
+      createdAt: DateTime(2027, 1, 1),
+      shareFrom: DateTime(2027, 1, 8),
+      shareUntil: DateTime(2028, 1, 1),
+      contested: contested,
+      tontineTitle: 'Amicales',
     );
 
 class _Auth extends AuthProvider {
@@ -42,13 +57,34 @@ class _Auth extends AuthProvider {
 
 class _Service extends TontineService {
   List<MemberReport>? reports = [];
+  bool shared = false;
+  List<MemberWarning> warnings = [];
+  List<MyReport> mine = [];
   final calls = <Object>[];
 
   @override
-  Future<List<MemberReport>?> getMemberReports(int tontineId) async {
+  Future<MemberReports?> getMemberReports(int tontineId) async {
     calls.add('lecture');
-    return reports;
+    return reports == null ? null : (shared: shared, items: reports!);
   }
+
+  @override
+  Future<List<MemberWarning>> getMemberWarnings(int id, String name) async {
+    calls.add(['avertir', name]);
+    return warnings;
+  }
+
+  @override
+  Future<List<MyReport>> getMyReports() async => mine;
+  @override
+  Future<void> contestReport(int id, String message) async {
+    calls.add(['contester', id, message]);
+    mine = [_mine(contested: true)];
+  }
+
+  @override
+  Future<void> maintainMemberReport(int tontineId, int id) async =>
+      calls.add(['maintenir', id]);
 
   @override
   Future<void> reportMember(int tontineId, int id, MemberReportDto dto) async =>
@@ -93,12 +129,14 @@ void main() {
   });
 
   Future<_Service> open(WidgetTester tester, Member me,
-      {List<MemberReport>? reports = const []}) async {
+      {List<MemberReport>? reports = const [], bool shared = false}) async {
     // Large : la police des tests est bien plus large que la vraie.
     tester.view.physicalSize = const Size(900, 1400);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
-    final service = _Service()..reports = reports;
+    final service = _Service()
+      ..reports = reports
+      ..shared = shared;
     await tester.pumpWidget(const SizedBox());
     await tester.pumpWidget(MultiProvider(
       providers: [
@@ -227,6 +265,97 @@ void main() {
     await tester.tap(find.widgetWithText(FilledButton, 'Supprimer'));
     await tester.pumpAndSettle();
     expect(service.calls, contains(equals(['supprimer', 3])));
+  });
+
+  Widget host(_Service service, Widget child) => MultiProvider(
+        providers: [
+          ChangeNotifierProvider<AuthProvider>(create: (_) => _Auth(_awa)),
+          ChangeNotifierProvider<TontineProvider>(
+              create: (_) => _Tontines(service)),
+        ],
+        child: MaterialApp(
+            home: Scaffold(body: SingleChildScrollView(child: child))),
+      );
+
+  testWidgets('avertit avant d’ajouter un membre signalé', (tester) async {
+    final service = _Service();
+    final answers = <bool>[];
+    await tester.pumpWidget(host(
+      service,
+      Builder(
+        builder: (context) => TextButton(
+          onPressed: () async =>
+              answers.add(await confirmReportedMember(context, _sam)),
+          child: const Text('ajouter'),
+        ),
+      ),
+    ));
+    await tester.tap(find.text('ajouter'));
+    await tester.pumpAndSettle();
+    expect(answers, [true]);
+    expect(service.calls, [
+      ['avertir', 'alice']
+    ]);
+
+    service.warnings = [
+      MemberWarning(
+          reason: ReportReason.UNPAID,
+          excluded: true,
+          createdAt: DateTime(2026, 11, 3)),
+    ];
+    for (final (button, answer) in [
+      ('Ne pas ajouter', false),
+      ('Ajouter quand même', true),
+    ]) {
+      await tester.tap(find.text('ajouter'));
+      await tester.pumpAndSettle();
+      expect(find.text('Signalement concernant Sam Martin'), findsOneWidget);
+      expect(
+          find.text('Cotisation impayée, 03/11/2026\nExclu de la tontine'),
+          findsOneWidget);
+      await tester.tap(find.text(button));
+      await tester.pumpAndSettle();
+      expect(answers.last, answer);
+    }
+  });
+
+  testWidgets('la personne signalée lit et conteste', (tester) async {
+    final service = _Service();
+    await tester.pumpWidget(host(service, const MyReportsSection()));
+    await tester.pumpAndSettle();
+    expect(find.text('Signalements vous concernant'), findsNothing);
+
+    await tester.pumpWidget(const SizedBox());
+    service.mine = [_mine()];
+    await tester.pumpWidget(host(service, const MyReportsSection()));
+    await tester.pumpAndSettle();
+    expect(find.text('Amicales : Retards répétés'), findsOneWidget);
+    expect(find.textContaining('du 08/01/2027 au 01/01/2028'), findsOneWidget);
+    await tester.tap(find.text('Contester'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Envoyer'));
+    await tester.pump();
+    expect(service.calls, isEmpty);
+    await tester.enterText(find.byType(TextField), ' Payé ');
+    await tester.tap(find.text('Envoyer'));
+    await tester.pumpAndSettle();
+    expect(service.calls, [
+      ['contester', 7, 'Payé']
+    ]);
+    expect(find.text('Contester'), findsNothing);
+    expect(find.textContaining('ne sont plus averties'), findsOneWidget);
+  });
+
+  testWidgets('le bureau maintient un signalement contesté', (tester) async {
+    final service = await open(tester, _ben,
+        reports: [_report(_sam, contestation: 'Payé')], shared: true);
+    await tester.tap(find.text('1 signalement'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Contesté : Payé'), findsOneWidget);
+    expect(find.textContaining('avertit aussi les présidents'), findsOneWidget);
+    await tester.tap(find.text('Maintenir le signalement'));
+    await tester.pumpAndSettle();
+    expect(service.calls, contains(equals(['maintenir', 7])));
   });
 
   test('lit la réponse de l’API', () {

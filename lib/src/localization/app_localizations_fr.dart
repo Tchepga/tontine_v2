@@ -2668,4 +2668,56 @@ class AppLocalizationsFr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get reportsSharedNote =>
+      'Le bureau et la personne signalée peuvent lire ce signalement. Après 7 jours et pendant un an, son motif avertit aussi les présidents qui veulent l’ajouter à une autre tontine. Restez aux faits, et retirez-le dès que le problème est réglé.';
+
+  @override
+  String contestedBy(Object name) {
+    return 'Contesté : $name';
+  }
+
+  @override
+  String get reportMaintained => 'Maintenu par le bureau';
+
+  @override
+  String get maintainReport => 'Maintenir le signalement';
+
+  @override
+  String memberReportedElsewhere(Object name) {
+    return 'Signalement concernant $name';
+  }
+
+  @override
+  String get warningNotVerified =>
+      'Ce signalement vient du bureau d’une tontine. Thoua ne l’a pas vérifié : parlez-en avec la personne avant de décider.';
+
+  @override
+  String get addAnyway => 'Ajouter quand même';
+
+  @override
+  String get doNotAdd => 'Ne pas ajouter';
+
+  @override
+  String get reportsAboutYou => 'Signalements vous concernant';
+
+  @override
+  String get contestationPending =>
+      'Contesté : les autres tontines ne sont plus averties en attendant la réponse du bureau.';
+
+  @override
+  String reportSharedBetween(Object name, Object date) {
+    return 'Le motif avertit les autres tontines du $name au $date.';
+  }
+
+  @override
+  String get contestReport => 'Contester';
+
+  @override
+  String get contestationNote =>
+      'Le bureau lira votre explication. Vous pouvez contester une seule fois.';
+
+  @override
+  String get sendContestation => 'Envoyer';
 }

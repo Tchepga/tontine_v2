@@ -8,6 +8,7 @@ import '../../services/error_catchable.dart';
 import '../services/dto/member_dto.dart';
 import '../services/member_service.dart';
 import '../../utils/dialog_utils.dart';
+import '../member/widgets/member_warning.dart';
 
 class AddMemberForm extends StatefulWidget {
   final Function(CreateMemberDto) onSubmit;
@@ -37,6 +38,7 @@ class _AddMemberFormState extends State<AddMemberForm> {
   final _memberService = MemberService();
   final _searchUsernameController = TextEditingController();
   bool _isSearchMode = false;
+  bool _checking = false;
   Member? _selectedMember;
   List<Role> _selectedRoles = [Role.TONTINARD];
 
@@ -352,6 +354,14 @@ class _AddMemberFormState extends State<AddMemberForm> {
           );
           return;
         }
+        final member = _selectedMember!;
+        if (_checking) return;
+        _checking = true;
+        final confirmed = await confirmReportedMember(context, member)
+            .whenComplete(() => _checking = false);
+        if (!confirmed) return;
+        // La recherche a pu changer pendant la confirmation.
+        if (!mounted || _selectedMember != member) return;
         final memberDto = CreateMemberDto(
           existingMemberId: _selectedMember!.id,
           username: _selectedMember!.user?.username ?? '',

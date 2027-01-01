@@ -1366,5 +1366,35 @@
         "type": "int"
       }
     }
-  }
+  },
+  "reportsSharedNote": "The committee and the reported person can read this report. After 7 days and for one year, its reason also warns presidents who want to add them to another tontine. Keep to the facts, and withdraw it as soon as the problem is solved.",
+  "contestedBy": "Contested: {name}",
+  "@contestedBy": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "reportMaintained": "Upheld by the committee",
+  "maintainReport": "Uphold report",
+  "memberReportedElsewhere": "Report about {name}",
+  "@memberReportedElsewhere": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "warningNotVerified": "This report comes from a tontine’s committee. Thoua has not verified it: talk to the person before deciding.",
+  "addAnyway": "Add anyway",
+  "doNotAdd": "Do not add",
+  "reportsAboutYou": "Reports about you",
+  "contestationPending": "Contested: other tontines are no longer warned until the committee replies.",
+  "reportSharedBetween": "The reason warns other tontines from {name} to {date}.",
+  "@reportSharedBetween": {
+    "placeholders": {
+      "name": {},
+      "date": {}
+    }
+  },
+  "contestReport": "Contest",
+  "contestationNote": "The committee will read your explanation. You can contest only once.",
+  "sendContestation": "Send"
 }

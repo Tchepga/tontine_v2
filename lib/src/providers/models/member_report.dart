@@ -15,9 +15,69 @@ enum ReportReason {
         ReportReason.RULES => l10n.rulesNotFollowed,
         ReportReason.OTHER => l10n.other,
       };
+
+  static ReportReason parse(Object? name) =>
+      ReportReason.values.firstWhere((r) => r.name == name,
+          orElse: () => ReportReason.OTHER);
 }
 
-/// Signalement d'un membre, visible du bureau seulement.
+DateTime? _date(Object? value) =>
+    value == null ? null : DateTime.parse('$value').toLocal();
+
+/// Ce qu'un président voit avant d'ajouter un membre signalé ailleurs.
+class MemberWarning {
+  final ReportReason reason;
+  final bool excluded;
+  final DateTime createdAt;
+
+  MemberWarning(
+      {required this.reason, required this.excluded, required this.createdAt});
+
+  factory MemberWarning.fromJson(Map<String, dynamic> json) => MemberWarning(
+        reason: ReportReason.parse(json['reason']),
+        excluded: json['excluded'] == true,
+        createdAt: _date(json['createdAt'])!,
+      );
+}
+
+/// Signalement qui vise la personne connectée.
+class MyReport {
+  final int id;
+  final ReportReason reason;
+  final String? description;
+  final DateTime createdAt;
+  final DateTime shareFrom;
+  final DateTime shareUntil;
+  final bool contested;
+  final bool maintained;
+  final String tontineTitle;
+
+  MyReport({
+    required this.id,
+    required this.reason,
+    this.description,
+    required this.createdAt,
+    required this.shareFrom,
+    required this.shareUntil,
+    this.contested = false,
+    this.maintained = false,
+    required this.tontineTitle,
+  });
+
+  factory MyReport.fromJson(Map<String, dynamic> json) => MyReport(
+        id: json['id'],
+        reason: ReportReason.parse(json['reason']),
+        description: json['description'],
+        createdAt: _date(json['createdAt'])!,
+        shareFrom: _date(json['shareFrom'])!,
+        shareUntil: _date(json['shareUntil'])!,
+        contested: json['contestedAt'] != null,
+        maintained: json['maintainedAt'] != null,
+        tontineTitle: json['tontineTitle'] ?? '',
+      );
+}
+
+/// Signalement d'un membre, lu par le bureau.
 class MemberReport {
   final int id;
   final ReportReason reason;
@@ -29,6 +89,10 @@ class MemberReport {
   final Member member;
   final Member author;
 
+  /// Réponse du membre, s'il conteste.
+  final String? contestation;
+  final bool maintained;
+
   MemberReport({
     required this.id,
     required this.reason,
@@ -37,16 +101,19 @@ class MemberReport {
     required this.createdAt,
     required this.member,
     required this.author,
+    this.contestation,
+    this.maintained = false,
   });
 
   factory MemberReport.fromJson(Map<String, dynamic> json) => MemberReport(
         id: json['id'],
-        reason: ReportReason.values.firstWhere((r) => r.name == json['reason'],
-            orElse: () => ReportReason.OTHER),
+        reason: ReportReason.parse(json['reason']),
         description: json['description'],
         excluded: json['excluded'] == true,
-        createdAt: DateTime.parse(json['createdAt']).toLocal(),
+        createdAt: _date(json['createdAt'])!,
         member: Member.fromJson(json['member']),
         author: Member.fromJson(json['author']),
+        contestation: json['contestation'],
+        maintained: json['maintainedAt'] != null,
       );
 }

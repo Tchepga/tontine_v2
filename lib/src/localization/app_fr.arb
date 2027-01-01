@@ -744,5 +744,19 @@
   "withdrawReportQuestion": "Retirer ce signalement de {name} ? Une trace reste conservée.",
   "reportAgain": "Ajouter un signalement",
   "reportAsProblematic": "Signaler ce membre comme problématique",
-  "reportCount": "{count, plural, one{{count} signalement} other{{count} signalements}}"
+  "reportCount": "{count, plural, one{{count} signalement} other{{count} signalements}}",
+  "reportsSharedNote": "Le bureau et la personne signalée peuvent lire ce signalement. Après 7 jours et pendant un an, son motif avertit aussi les présidents qui veulent l’ajouter à une autre tontine. Restez aux faits, et retirez-le dès que le problème est réglé.",
+  "contestedBy": "Contesté : {name}",
+  "reportMaintained": "Maintenu par le bureau",
+  "maintainReport": "Maintenir le signalement",
+  "memberReportedElsewhere": "Signalement concernant {name}",
+  "warningNotVerified": "Ce signalement vient du bureau d’une tontine. Thoua ne l’a pas vérifié : parlez-en avec la personne avant de décider.",
+  "addAnyway": "Ajouter quand même",
+  "doNotAdd": "Ne pas ajouter",
+  "reportsAboutYou": "Signalements vous concernant",
+  "contestationPending": "Contesté : les autres tontines ne sont plus averties en attendant la réponse du bureau.",
+  "reportSharedBetween": "Le motif avertit les autres tontines du {name} au {date}.",
+  "contestReport": "Contester",
+  "contestationNote": "Le bureau lira votre explication. Vous pouvez contester une seule fois.",
+  "sendContestation": "Envoyer"
 }

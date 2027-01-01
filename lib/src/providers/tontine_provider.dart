@@ -78,7 +78,7 @@ class TontineProvider extends ChangeNotifier {
   static const _depositsPageSize = 100;
   List<Auction> _auctions = [];
   List<PotDistribution> _distributions = [];
-  List<MemberReport>? _memberReports;
+  MemberReports? _memberReports;
   List<MemberContribution> _contributions = [];
   Tontine? _currentTontine;
   bool _isLoading = false;
@@ -112,7 +112,8 @@ class TontineProvider extends ChangeNotifier {
   List<PotDistribution> get distributions => _distributions;
 
   /// Signalements en cours. `null` hors du bureau ou avec une ancienne API.
-  List<MemberReport>? get memberReports => _memberReports;
+  List<MemberReport>? get memberReports => _memberReports?.items;
+  bool get memberReportsShared => _memberReports?.shared ?? false;
   List<MemberContribution> get contributions => _contributions;
   bool get isLoading => _isLoading;
   List<Part> get parts => _parts;
@@ -832,6 +833,19 @@ class TontineProvider extends ChangeNotifier {
 
   Future<void> reportMember(int memberId, MemberReportDto dto) async {
     await _tontineService.reportMember(currentTontine!.id, memberId, dto);
+    await loadMemberReports();
+  }
+
+  Future<List<MemberWarning>> memberWarnings(String username) =>
+      _tontineService.getMemberWarnings(currentTontine!.id, username);
+
+  Future<List<MyReport>> myReports() => _tontineService.getMyReports();
+
+  Future<void> contestReport(int reportId, String message) =>
+      _tontineService.contestReport(reportId, message);
+
+  Future<void> maintainMemberReport(int reportId) async {
+    await _tontineService.maintainMemberReport(currentTontine!.id, reportId);
     await loadMemberReports();
   }
 

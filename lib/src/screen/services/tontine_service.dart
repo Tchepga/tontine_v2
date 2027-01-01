@@ -34,6 +34,9 @@ import 'package:path_provider/path_provider.dart';
 import '../../services/websocket_service.dart';
 import '../../providers/models/closure_summary.dart';
 
+/// [shared] : le motif avertit aussi les autres tontines.
+typedef MemberReports = ({bool shared, List<MemberReport> items});
+
 class PaginatedDeposits {
   final List<Deposit> items;
   final int total;
@@ -694,17 +697,60 @@ class TontineService {
   // Signalements de membres, réservés au bureau.
 
   /// `null` si l'API ne les connaît pas ou n'a pas répondu.
-  Future<List<MemberReport>?> getMemberReports(int tontineId) async {
+  Future<MemberReports?> getMemberReports(int tontineId) async {
     try {
       final response = await client
           .get(Uri.parse('$urlApi/tontine/$tontineId/member-report'));
       if (response.statusCode != 200) return null;
-      final List<dynamic> data = jsonDecode(response.body);
-      return data.map((json) => MemberReport.fromJson(json)).toList();
+      final data = jsonDecode(response.body) as Map<String, dynamic>;
+      return (
+        shared: data['shared'] == true,
+        items: [
+          for (final json in data['items'] as List) MemberReport.fromJson(json)
+        ],
+      );
     } catch (e) {
       _logger.severe('Error getting member reports: $e');
       return null;
     }
+  }
+
+  /// Vide si l'API ne les connaît pas ou n'a pas répondu.
+  Future<List<MemberWarning>> getMemberWarnings(
+          int tontineId, String username) =>
+      _readList(
+          '$urlApi/tontine/$tontineId/member-warning/'
+          '${Uri.encodeComponent(username)}',
+          MemberWarning.fromJson);
+
+  Future<List<MyReport>> getMyReports() =>
+      _readList('$urlApi/my-report', MyReport.fromJson);
+
+  Future<List<T>> _readList<T>(
+      String url, T Function(Map<String, dynamic>) fromJson) async {
+    try {
+      final response = await client.get(Uri.parse(url));
+      if (response.statusCode != 200) return [];
+      return [
+        for (final json in jsonDecode(response.body) as List) fromJson(json)
+      ];
+    } catch (e) {
+      _logger.severe('Error getting $url: $e');
+      return [];
+    }
+  }
+
+  Future<void> contestReport(int reportId, String message) async {
+    _checkReport(await client.post(
+      Uri.parse('$urlApi/my-report/$reportId/contest'),
+      body: jsonEncode({'message': message}),
+    ));
+  }
+
+  Future<void> maintainMemberReport(int tontineId, int reportId) async {
+    _checkReport(await client.patch(
+      Uri.parse('$urlApi/tontine/$tontineId/member-report/$reportId/maintain'),
+    ));
   }
 
   Future<void> reportMember(
