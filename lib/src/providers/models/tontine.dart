@@ -130,6 +130,9 @@ class ConfigTontine {
   /// Enregistrement des remises du pot. `null` : inconnu de l'API.
   final bool? potDistributionEnabled;
 
+  /// Défis d'épargne du groupe. `null` : inconnu de l'API.
+  final bool? savingsChallengeEnabled;
+
   /// Cotisation d'une part pour une période.
   final double? contributionPerShare;
 
@@ -152,6 +155,7 @@ class ConfigTontine {
     this.reminderMissingDepositsEnabled,
     this.reminderDaysBefore = 3,
     this.potDistributionEnabled,
+    this.savingsChallengeEnabled,
     this.contributionPerShare,
     this.fundEnabled,
     this.fundPerShare,
@@ -186,6 +190,7 @@ class ConfigTontine {
           json['reminderMissingDepositsEnabled'] as bool?,
       reminderDaysBefore: json['reminderDaysBefore'] ?? 3,
       potDistributionEnabled: json['potDistributionEnabled'] as bool?,
+      savingsChallengeEnabled: json['savingsChallengeEnabled'] as bool?,
       contributionPerShare: json['contributionPerShare']?.toDouble(),
       fundEnabled: json['fundEnabled'] as bool?,
       fundPerShare: json['fundPerShare']?.toDouble(),
@@ -207,6 +212,7 @@ class ConfigTontine {
       'reminderMissingDepositsEnabled': reminderMissingDepositsEnabled,
       'reminderDaysBefore': reminderDaysBefore,
       'potDistributionEnabled': potDistributionEnabled,
+      'savingsChallengeEnabled': savingsChallengeEnabled,
       'contributionPerShare': contributionPerShare,
       'fundEnabled': fundEnabled,
       'fundPerShare': fundPerShare,

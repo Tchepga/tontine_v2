@@ -50,6 +50,7 @@ class _SettingTontineViewState extends State<SettingTontineView> {
   bool? _reminderEnabled;
   int _reminderDaysBefore = 3;
   bool? _potDistributionEnabled;
+  bool? _savingsChallengeEnabled;
   bool? _fundEnabled;
   double? _contributionPerShare;
   double? _fundPerShare;
@@ -82,6 +83,7 @@ class _SettingTontineViewState extends State<SettingTontineView> {
     _reminderEnabled = tontine.config.reminderMissingDepositsEnabled;
     _reminderDaysBefore = tontine.config.reminderDaysBefore;
     _potDistributionEnabled = tontine.config.potDistributionEnabled;
+    _savingsChallengeEnabled = tontine.config.savingsChallengeEnabled;
   }
 
   Widget _buildFundSection(Currency currency) {
@@ -211,6 +213,26 @@ class _SettingTontineViewState extends State<SettingTontineView> {
             subtitle: Text(l10n.potHandoverExplanation),
             value: _potDistributionEnabled ?? false,
             onChanged: (v) => setState(() => _potDistributionEnabled = v),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildSavingsSection() {
+    return AppCard(
+      padding: const EdgeInsets.all(20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: 14,
+        children: [
+          CardTitle(l10n.savingsChallenges),
+          SwitchListTile.adaptive(
+            contentPadding: EdgeInsets.zero,
+            title: Text(l10n.enableSavingsChallenges),
+            subtitle: Text(l10n.savingsChallengesExplanation),
+            value: _savingsChallengeEnabled ?? false,
+            onChanged: (v) => setState(() => _savingsChallengeEnabled = v),
           ),
         ],
       ),
@@ -1961,6 +1983,10 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                     const SizedBox(height: 16),
                     _buildPotSection(),
                   ],
+                  if (_savingsChallengeEnabled != null) ...[
+                    const SizedBox(height: 16),
+                    _buildSavingsSection(),
+                  ],
                   if (kLoansEnabled) ...[
                     const SizedBox(height: 16),
                     _buildRateMapSection(),
@@ -2031,6 +2057,7 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                               reminderMissingDepositsEnabled: _reminderEnabled,
                               reminderDaysBefore: _reminderDaysBefore,
                               potDistributionEnabled: _potDistributionEnabled,
+                              savingsChallengeEnabled: _savingsChallengeEnabled,
                             ));
                         await tontineProvider.loadTontines();
                         if (!context.mounted) return;
