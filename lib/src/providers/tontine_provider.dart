@@ -13,6 +13,7 @@ import 'models/tontine.dart';
 import 'models/member.dart';
 import 'models/auction.dart';
 import 'models/enum/role.dart';
+import 'models/member_report.dart';
 import 'models/pot_distribution.dart';
 import 'models/member_contribution.dart';
 import 'models/closure_summary.dart';
@@ -23,6 +24,7 @@ import '../screen/services/dto/rapport_dto.dart';
 import '../screen/services/dto/sanction_dto.dart';
 import '../screen/services/dto/tontine_dto.dart';
 import '../screen/services/dto/auction_dto.dart';
+import '../screen/services/dto/member_report_dto.dart';
 import '../screen/services/dto/pot_distribution_dto.dart';
 import '../screen/services/dto/closure_dto.dart';
 import '../screen/services/tontine_service.dart';
@@ -76,6 +78,7 @@ class TontineProvider extends ChangeNotifier {
   static const _depositsPageSize = 100;
   List<Auction> _auctions = [];
   List<PotDistribution> _distributions = [];
+  MemberReports? _memberReports;
   List<MemberContribution> _contributions = [];
   Tontine? _currentTontine;
   bool _isLoading = false;
@@ -107,6 +110,10 @@ class TontineProvider extends ChangeNotifier {
   bool get contributionsError => _contributionsError;
   List<Auction> get auctions => _auctions;
   List<PotDistribution> get distributions => _distributions;
+
+  /// Signalements en cours. `null` hors du bureau ou avec une ancienne API.
+  List<MemberReport>? get memberReports => _memberReports?.items;
+  bool get memberReportsShared => _memberReports?.shared ?? false;
   List<MemberContribution> get contributions => _contributions;
   bool get isLoading => _isLoading;
   List<Part> get parts => _parts;
@@ -381,6 +388,7 @@ class TontineProvider extends ChangeNotifier {
     try {
       if (_currentTontine?.id != tontine.id) {
         _distributions = [];
+        _memberReports = null;
         _resetRelatedProviders(
           eventProvider: eventProvider,
           loanProvider: loanProvider,
@@ -430,6 +438,7 @@ class TontineProvider extends ChangeNotifier {
     _resetDepositsState();
     _auctions = [];
     _distributions = [];
+    _memberReports = null;
     _contributions = [];
     _parts.clear();
     SentryContextService.syncFromStorage();
@@ -687,9 +696,15 @@ class TontineProvider extends ChangeNotifier {
     }
   }
 
-  Future<void> removeMemberFromTontine(int tontineId, int memberId) async {
+  Future<void> removeMemberFromTontine(int tontineId, int memberId,
+      {MemberReportDto? report}) async {
     try {
-      await _tontineService.removeMemberFromTontine(tontineId, memberId);
+      if (report == null) {
+        await _tontineService.removeMemberFromTontine(tontineId, memberId);
+      } else {
+        await _tontineService.excludeMember(tontineId, memberId, report);
+        await loadMemberReports();
+      }
       await loadTontines();
     } catch (e) {
       _logger.severe('Error removing member from tontine: $e');
@@ -803,6 +818,40 @@ class TontineProvider extends ChangeNotifier {
 
   bool hasRoleInCurrentTontine(int? memberId, Role role) {
     return rolesInCurrentTontine(memberId).contains(role);
+  }
+
+  /// [canRead] : l'utilisateur fait partie du bureau de la tontine active.
+  Future<void> loadMemberReports({bool canRead = true}) async {
+    final id = currentTontine?.id;
+    final loaded = id == null || !canRead
+        ? null
+        : await _tontineService.getMemberReports(id);
+    if (currentTontine?.id != id) return;
+    _memberReports = loaded;
+    notifyListeners();
+  }
+
+  Future<void> reportMember(int memberId, MemberReportDto dto) async {
+    await _tontineService.reportMember(currentTontine!.id, memberId, dto);
+    await loadMemberReports();
+  }
+
+  Future<MemberWarning> memberWarning(String username) =>
+      _tontineService.getMemberWarning(currentTontine!.id, username);
+
+  Future<List<MyReport>> myReports() => _tontineService.getMyReports();
+
+  Future<void> contestReport(int reportId, String message) =>
+      _tontineService.contestReport(reportId, message);
+
+  Future<void> maintainMemberReport(int reportId) async {
+    await _tontineService.maintainMemberReport(currentTontine!.id, reportId);
+    await loadMemberReports();
+  }
+
+  Future<void> withdrawMemberReport(int reportId) async {
+    await _tontineService.withdrawMemberReport(currentTontine!.id, reportId);
+    await loadMemberReports();
   }
 
   // ─────────────────────────────────────────────────────────────────────────────

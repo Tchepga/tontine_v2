@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import '../../localization/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
@@ -19,6 +21,8 @@ import '../../widgets/responsive_padding.dart';
 import '../../utils/responsive_helper.dart';
 import '../../theme/app_theme.dart';
 import '../tontine/add_member_form.dart';
+import 'widgets/member_reports.dart';
+import '../../utils/role_permissions.dart';
 import '../tontine/member_credentials_dialog.dart';
 import '../../utils/temp_password.dart';
 import '../../services/local_notification_service.dart';
@@ -142,6 +146,11 @@ class _MemberViewState extends State<MemberView>
     final authProvider = Provider.of<AuthProvider>(context, listen: false);
     await authProvider.getCurrentUser();
     if (mounted) {
+      final provider = Provider.of<TontineProvider>(context, listen: false);
+      unawaited(provider.loadMemberReports(
+        canRead: canManageReports(
+            provider.rolesInCurrentTontine(authProvider.currentUser?.id)),
+      ));
       setState(() {
         _isInitialized = true;
       });
@@ -194,6 +203,12 @@ class _MemberViewState extends State<MemberView>
           appBar: AppHeader(
             title: l10n.members,
             actions: [
+              if (tontineProvider.memberReports != null)
+                IconButton(
+                  onPressed: () => showMemberReports(context),
+                  icon: const Icon(Icons.flag, color: Colors.white),
+                  tooltip: l10n.memberReports,
+                ),
               if (isPresident && tontineProvider.canWriteToCurrentTontine)
                 IconButton(
                   onPressed: () =>
@@ -551,7 +566,10 @@ class _MemberViewState extends State<MemberView>
         ),
         child: Padding(
           padding: cardPadding,
-          child: Row(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+          Row(
             children: [
               // Avatar
               CircleAvatar(
@@ -693,12 +711,14 @@ class _MemberViewState extends State<MemberView>
                     onPressed: () => _showDeleteConfirmation(
                       context,
                       member,
-                      tontineProvider,
                       tontineId,
                     ),
                   ),
                 ),
               ],
+            ],
+          ),
+          MemberReportButton(member),
             ],
           ),
         ),
@@ -1064,60 +1084,27 @@ class _MemberViewState extends State<MemberView>
     );
   }
 
-  void _showDeleteConfirmation(
+  Future<void> _showDeleteConfirmation(
     BuildContext context,
     Member member,
-    TontineProvider tontineProvider,
     int tontineId,
-  ) {
+  ) async {
+    if (member.id == null) return;
     final messenger = ScaffoldMessenger.of(context);
-
-    showAppDialog(
+    final removed = await showAppDialog<bool>(
       context: context,
-      builder: (BuildContext context) => AlertDialog(
-        title: Text(l10n.confirmation),
-        content: Text(
-          l10n.doYouReallyWantToRemove(
-              member.firstname ?? '', member.lastname ?? ''),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(),
-            child: Text(l10n.cancel),
-          ),
-          FilledButton(
-            onPressed: () async {
-              if (member.id != null) {
-                try {
-                  await tontineProvider.removeMemberFromTontine(
-                      tontineId, member.id!);
-                  await _notificationService.showNotification(
-                    title: l10n.memberRemoved,
-                    body: l10n.aMemberHasBeenRemovedFromThe,
-                    payload: '/members',
-                  );
-                  if (!context.mounted) return;
-                  Navigator.of(context).pop();
-                  messenger.showSnackBar(
-                    SnackBar(
-                      content: Text(l10n.memberRemovedSuccessfully),
-                      backgroundColor: AppColors.success,
-                    ),
-                  );
-                } catch (e) {
-                  if (!context.mounted) return;
-                  showAppSnackBar(
-                    context,
-                    message: l10n.deletionFailed,
-                    backgroundColor: AppColors.error,
-                  );
-                }
-              }
-            },
-            style: FilledButton.styleFrom(backgroundColor: AppColors.error),
-            child: Text(l10n.deleteLabel),
-          ),
-        ],
+      builder: (_) => RemoveMemberDialog(member, tontineId),
+    );
+    if (removed != true) return;
+    await _notificationService.showNotification(
+      title: l10n.memberRemoved,
+      body: l10n.aMemberHasBeenRemovedFromThe,
+      payload: '/members',
+    );
+    messenger.showSnackBar(
+      SnackBar(
+        content: Text(l10n.memberRemovedSuccessfully),
+        backgroundColor: AppColors.success,
       ),
     );
   }

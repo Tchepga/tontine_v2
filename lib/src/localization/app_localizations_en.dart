@@ -2563,6 +2563,145 @@ class AppLocalizationsEn extends AppLocalizations {
   String get keep => 'Keep';
 
   @override
+  String get unpaidContribution => 'Unpaid contribution';
+
+  @override
+  String get repeatedLateness => 'Repeated lateness';
+
+  @override
+  String get repeatedAbsences => 'Repeated absences';
+
+  @override
+  String get rulesNotFollowed => 'Rules not followed';
+
+  @override
+  String get reportReason => 'Reason';
+
+  @override
+  String get chooseAReason => 'Choose a reason';
+
+  @override
+  String get reportExplanation => 'Explanation';
+
+  @override
+  String get explainTheReason => 'Explain the reason';
+
+  @override
+  String get reportsVisibleToCommitteeOnly =>
+      'Visible to this tontine’s committee only. Keep to the facts.';
+
+  @override
+  String get memberReportSaved => 'Report saved';
+
+  @override
+  String get reportMember => 'Report to committee';
+
+  @override
+  String reportMemberNamed(Object name) {
+    return 'Report $name to the committee';
+  }
+
+  @override
+  String get saveReport => 'Save report';
+
+  @override
+  String get memberReports => 'Reported members';
+
+  @override
+  String get noMemberReports => 'No current reports.';
+
+  @override
+  String reportedByOn(Object name, Object date) {
+    return 'Reported by $name, $date';
+  }
+
+  @override
+  String get removedFromTheTontine => 'Removed from the tontine';
+
+  @override
+  String get withdrawReport => 'Withdraw report';
+
+  @override
+  String withdrawReportQuestion(Object name) {
+    return 'Withdraw this report about $name? A record is kept.';
+  }
+
+  @override
+  String get reportAgain => 'Add a report';
+
+  @override
+  String get reportAsProblematic => 'Report this member as problematic';
+
+  @override
+  String reportCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count reports',
+      one: '$count report',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reportsSharedNote =>
+      'The committee and the reported person can read this report. After 7 days and for one year, it also counts in the warning shown to presidents who want to add them to another tontine, without the reason. Keep to the facts, and withdraw it as soon as the problem is solved.';
+
+  @override
+  String contestedBy(Object name) {
+    return 'Contested: $name';
+  }
+
+  @override
+  String get reportMaintained => 'Upheld by the committee';
+
+  @override
+  String get maintainReport => 'Uphold report';
+
+  @override
+  String memberReportedElsewhere(Object name) {
+    return 'Check the profile of $name';
+  }
+
+  @override
+  String get warningNotVerified =>
+      'This information comes from the committee of one or more tontines. Thoua has not verified it: talk to the person before deciding.';
+
+  @override
+  String get addAnyway => 'Add anyway';
+
+  @override
+  String get doNotAdd => 'Do not add';
+
+  @override
+  String get reportsAboutYou => 'Reports about you';
+
+  @override
+  String get contestationPending =>
+      'Contested: other tontines are no longer warned until the committee replies.';
+
+  @override
+  String reportSharedBetween(Object name, Object date) {
+    return 'Counts in the warning to other tontines from $name to $date, without the reason.';
+  }
+
+  @override
+  String get contestReport => 'Contest';
+
+  @override
+  String get contestationNote =>
+      'The committee will read your explanation. You can contest only once.';
+
+  @override
+  String get sendContestation => 'Send';
+
+  @override
+  String get excludedElsewhere => 'Removed from a tontine';
+
+  @override
+  String get sanctionedElsewhere => 'Penalty in a tontine';
+
+  @override
   String get reportContent => 'Report this content';
 
   @override
