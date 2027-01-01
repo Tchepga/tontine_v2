@@ -6,6 +6,7 @@ import '../../providers/models/closure_summary.dart';
 import '../../providers/tontine_provider.dart';
 import '../../theme/app_theme.dart';
 import '../../utils/currency_utils.dart';
+import '../rapport/rapport_view.dart';
 
 /// Affiche le reliquat et la part de chaque membre après clôture.
 class ClosureSummarySection extends StatefulWidget {
@@ -108,6 +109,16 @@ class _ClosureSummarySectionState extends State<ClosureSummarySection> {
                 _buildErrorState()
               else if (_summary != null)
                 _buildSummaryContent(_summary!),
+              const SizedBox(height: 8),
+              SizedBox(
+                width: double.infinity,
+                child: OutlinedButton.icon(
+                  onPressed: () =>
+                      Navigator.of(context).pushNamed(RapportView.routeName),
+                  icon: const Icon(Icons.description_outlined),
+                  label: Text(l10n.openTheReports),
+                ),
+              ),
             ],
           ),
         ),

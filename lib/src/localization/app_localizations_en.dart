@@ -1861,7 +1861,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noChangesWillBePossibleTheHistory =>
-      '• No changes will be possible\n• The history stays available\n• You can restart a new tontine from the settings';
+      '• No changes will be possible\n• The history stays available\n• You can restart a new tontine from the settings\n• A closing report will be created in \"Reports\"';
 
   @override
   String get close => 'Close';
@@ -1871,6 +1871,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tontineClosedReadOnly => 'Tontine closed — read only';
+
+  @override
+  String get tontineClosedReportReady =>
+      'Tontine closed. The closing report is in \"Reports\".';
+
+  @override
+  String get openTheReports => 'Open the reports';
 
   @override
   String get restartTheTontine => 'Restart the tontine';

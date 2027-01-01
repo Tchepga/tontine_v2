@@ -843,10 +843,12 @@
       "title": {}
     }
   },
-  "noChangesWillBePossibleTheHistory": "• No changes will be possible\n• The history stays available\n• You can restart a new tontine from the settings",
+  "noChangesWillBePossibleTheHistory": "• No changes will be possible\n• The history stays available\n• You can restart a new tontine from the settings\n• A closing report will be created in \"Reports\"",
   "close": "Close",
   "closing": "Closing...",
   "tontineClosedReadOnly": "Tontine closed — read only",
+  "tontineClosedReportReady": "Tontine closed. The closing report is in \"Reports\".",
+  "openTheReports": "Open the reports",
   "restartTheTontine": "Restart the tontine",
   "createANewTontineFromThisOne": "Create a new tontine from this one, with the same members. You can also carry over the remaining balance.",
   "restart": "Restart",

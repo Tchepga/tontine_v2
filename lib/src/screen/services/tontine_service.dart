@@ -670,7 +670,7 @@ class TontineService {
 
       // Écrire le fichier
       final file = File(filePath);
-      file.writeAsBytes(response.bodyBytes);
+      await file.writeAsBytes(response.bodyBytes);
       return file;
 
       // Ouvrir le fichier
@@ -999,7 +999,9 @@ class TontineService {
       headers: {'Authorization': 'Bearer $token'},
     );
     if (response.statusCode == 200 || response.statusCode == 201) {
-      return Tontine.fromJson(jsonDecode(response.body));
+      final body = jsonDecode(response.body);
+      // L'API répond { tontine, closureSummary }.
+      return Tontine.fromJson(body['tontine'] ?? body);
     }
     throw Exception(_extractApiErrorMessage(
       response.body,

@@ -1881,7 +1881,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get noChangesWillBePossibleTheHistory =>
-      '• Aucune modification ne sera possible\n• L’historique reste accessible\n• Vous pourrez redémarrer une nouvelle tontine depuis les paramètres';
+      '• Aucune modification ne sera possible\n• L’historique reste accessible\n• Vous pourrez redémarrer une nouvelle tontine depuis les paramètres\n• Un rapport de clôture sera créé dans « Rapports »';
 
   @override
   String get close => 'Clôturer';
@@ -1891,6 +1891,13 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get tontineClosedReadOnly => 'Tontine clôturée — consultation seule';
+
+  @override
+  String get tontineClosedReportReady =>
+      'Tontine clôturée. Le rapport de clôture est dans « Rapports ».';
+
+  @override
+  String get openTheReports => 'Ouvrir les rapports';
 
   @override
   String get restartTheTontine => 'Redémarrer la tontine';

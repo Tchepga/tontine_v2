@@ -3364,7 +3364,7 @@ abstract class AppLocalizations {
   /// No description provided for @noChangesWillBePossibleTheHistory.
   ///
   /// In en, this message translates to:
-  /// **'• No changes will be possible\n• The history stays available\n• You can restart a new tontine from the settings'**
+  /// **'• No changes will be possible\n• The history stays available\n• You can restart a new tontine from the settings\n• A closing report will be created in \"Reports\"'**
   String get noChangesWillBePossibleTheHistory;
 
   /// No description provided for @close.
@@ -3384,6 +3384,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tontine closed — read only'**
   String get tontineClosedReadOnly;
+
+  /// No description provided for @tontineClosedReportReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Tontine closed. The closing report is in \"Reports\".'**
+  String get tontineClosedReportReady;
+
+  /// No description provided for @openTheReports.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the reports'**
+  String get openTheReports;
 
   /// No description provided for @restartTheTontine.
   ///
