@@ -34,7 +34,11 @@ class CreateConfigTontineDto {
   final int countMaxMember;
   final SystemType systemType;
   final List<PartOrderDto>? parts;
-  final bool reminderMissingDepositsEnabled;
+
+  /// `null` : non envoyé, une ancienne API refuserait ces réglages.
+  final bool? reminderMissingDepositsEnabled;
+  final int? reminderDaysBefore;
+  final bool? potDistributionEnabled;
 
   /// `null` : réglages du fonds non envoyés, une ancienne API les refuserait.
   final bool? fundEnabled;
@@ -52,7 +56,9 @@ class CreateConfigTontineDto {
     required this.countMaxMember,
     this.systemType = SystemType.PART,
     this.parts,
-    this.reminderMissingDepositsEnabled = false,
+    this.reminderMissingDepositsEnabled,
+    this.reminderDaysBefore,
+    this.potDistributionEnabled,
     this.fundEnabled,
     this.contributionPerShare,
     this.fundPerShare,
@@ -75,6 +81,11 @@ class CreateConfigTontineDto {
         'contributionPerShare': contributionPerShare,
         'fundPerShare': fundPerShare,
       },
+      if (reminderMissingDepositsEnabled != null) ...{
+        'reminderMissingDepositsEnabled': reminderMissingDepositsEnabled,
+        'reminderDaysBefore': ?reminderDaysBefore,
+      },
+      'potDistributionEnabled': ?potDistributionEnabled,
       if (parts != null) 'parts': parts!.map((part) => part.toJson()).toList(),
     };
   }

@@ -1560,10 +1560,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get unableToUpdateTheRoles2 => 'Unable to update the roles.';
 
   @override
-  String get onlyThePresidentCanDeleteTheTontine =>
-      'Only the president can delete the tontine';
-
-  @override
   String get onlyThePresidentCanCloseTheTontine =>
       'Only the president can close the tontine.';
 
@@ -1781,20 +1777,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get readOnly => 'Read only';
 
   @override
-  String get missingPaymentReminder => 'Missing payment reminder';
-
-  @override
-  String get enableTheEndOfMonthReminder => 'Enable the end-of-month reminder';
-
-  @override
-  String get onTheLastDayOfTheMonth =>
-      'On the last day of the month at 18:00, members who are late will get a reminder.';
-
-  @override
-  String get ruleTheBeneficiaryOfTheMonthIs =>
-      'Rule: the beneficiary of the month gets no reminder, because their contribution comes back to them with the pot. Other members are up to date once they have an approved payment for the period.';
-
-  @override
   String get rateRanges => 'Rate ranges';
 
   @override
@@ -1927,44 +1909,34 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dangerousActions => 'Dangerous actions';
 
   @override
-  String get deleteTheTontine => 'Delete the tontine';
+  String get deactivateTheTontine => 'Deactivate the tontine';
 
   @override
-  String get thisActionCannotBeUndoneAllThe =>
-      'This action cannot be undone. All the tontine data will be permanently deleted.';
+  String get deactivationHidesTheTontine =>
+      'The tontine will disappear from the app for all members. Nothing is erased: the payments, reports and history are kept.';
 
   @override
-  String areYouSureYouWantToDelete2(Object title) {
-    return 'Are you sure you want to delete the tontine \"$title\"?';
-  }
+  String get deactivationConfirmation => 'Deactivate the tontine?';
 
   @override
-  String get thisActionWillPermanentlyDelete =>
-      '⚠️ This action will permanently delete:';
+  String get deactivationCannotBeUndoneInTheApp =>
+      'No member will be able to open it, and you cannot reactivate it yourself in the app.';
 
   @override
-  String get allMembersAndTheirData => '• All members and their data';
+  String get deactivate => 'Deactivate';
 
   @override
-  String get allLoansAndTransactions => '• All loans and transactions';
+  String get deactivating => 'Deactivating...';
 
   @override
-  String get allTransactions => '• All transactions';
+  String get tontineDeactivated => 'Tontine deactivated';
 
   @override
-  String get allReportsAndPenalties => '• All reports and penalties';
+  String get unableToDeactivateTheTontine => 'Unable to deactivate the tontine';
 
   @override
-  String get allSettings => '• All settings';
-
-  @override
-  String get deletePermanently => 'Delete permanently';
-
-  @override
-  String get tontineDeleted => 'Tontine deleted';
-
-  @override
-  String get unableToDeleteTheTontine => 'Unable to delete the tontine';
+  String get onlyThePresidentCanDeactivateTheTontine =>
+      'Only the president can deactivate the tontine';
 
   @override
   String get tontineSettings => 'Tontine settings';
@@ -2484,7 +2456,114 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get reportContent => 'Report';
+  String get contributionReminders => 'Contribution reminders';
+
+  @override
+  String get remindMembersToPay => 'Remind members to pay';
+
+  @override
+  String get reminderExplanation =>
+      'Each member is notified on their phone before the payout date, then the day after if their payment is missing. The member receiving the pot is not reminded.';
+
+  @override
+  String get firstReminder => 'First reminder';
+
+  @override
+  String get reminderSameDay => 'On the day';
+
+  @override
+  String reminderDaysBefore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days before',
+      one: '1 day before',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String reminderDueOn(Object date) {
+    return 'Your contribution is due on $date.';
+  }
+
+  @override
+  String reminderAmountDueOn(Object amount, Object date) {
+    return 'Your contribution of $amount is due on $date.';
+  }
+
+  @override
+  String reminderLate(Object date) {
+    return 'The $date due date has passed. If you have not done so yet, please pay your contribution.';
+  }
+
+  @override
+  String get potHandover => 'Pot hand-over';
+
+  @override
+  String get recordPotHandover => 'Record pot hand-overs';
+
+  @override
+  String get potHandoverExplanation =>
+      'The treasurer records each pot handed over: its amount is taken off the cash balance and the recipient can confirm they received it.';
+
+  @override
+  String get recordHandover => 'Record hand-over';
+
+  @override
+  String potHandedTo(Object name) {
+    return 'Pot handed to $name';
+  }
+
+  @override
+  String handedOverOn(Object date) {
+    return 'Handed over on $date';
+  }
+
+  @override
+  String ownContributionDeducted(Object amount) {
+    return 'Their unpaid contribution ($amount) is already deducted.';
+  }
+
+  @override
+  String balanceAfterHandover(Object amount) {
+    return 'Cash balance after the hand-over: $amount';
+  }
+
+  @override
+  String get onlyPotsStillInBalance =>
+      'Only record a pot that has not been taken off the balance yet.';
+
+  @override
+  String get potExceedsBalance => 'The pot is more than the cash balance.';
+
+  @override
+  String didYouReceiveThePot(Object amount) {
+    return 'Did you receive the pot of $amount?';
+  }
+
+  @override
+  String get confirmReceipt => 'Confirm receipt';
+
+  @override
+  String get receiptConfirmed => 'Receipt confirmed';
+
+  @override
+  String get awaitingConfirmation => 'To be confirmed';
+
+  @override
+  String get cancelHandover => 'Cancel the hand-over';
+
+  @override
+  String cancelHandoverQuestion(Object amount, Object name) {
+    return 'Cancel the $amount hand-over to $name? The amount will return to the balance.';
+  }
+
+  @override
+  String get keep => 'Keep';
+
+  @override
+  String get reportContent => 'Report this content';
 
   @override
   String get whyReportThisContent => 'Why are you reporting this?';

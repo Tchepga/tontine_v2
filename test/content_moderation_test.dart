@@ -193,7 +193,7 @@ void main() {
       await open(tester, screen);
       await tap(tester, title);
       expect(find.text('Modifier'), findsNothing);
-      await tap(tester, 'Signaler');
+      await tap(tester, 'Signaler ce contenu');
       await tap(tester, 'Harcèlement');
       expect(find.textContaining('ptchepga@gmail.com'), findsOneWidget);
       await tap(tester, 'Copier le message');
@@ -219,7 +219,7 @@ void main() {
       expect(find.text(mine), findsOneWidget);
       // Ses propres contenus : signaler seulement.
       await tap(tester, mine);
-      expect(find.text('Signaler'), findsOneWidget);
+      expect(find.text('Signaler ce contenu'), findsOneWidget);
       expect(find.text('Masquer les contenus de ce membre'), findsNothing);
     });
 

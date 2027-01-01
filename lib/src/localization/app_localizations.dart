@@ -2833,12 +2833,6 @@ abstract class AppLocalizations {
   /// **'Unable to update the roles.'**
   String get unableToUpdateTheRoles2;
 
-  /// No description provided for @onlyThePresidentCanDeleteTheTontine.
-  ///
-  /// In en, this message translates to:
-  /// **'Only the president can delete the tontine'**
-  String get onlyThePresidentCanDeleteTheTontine;
-
   /// No description provided for @onlyThePresidentCanCloseTheTontine.
   ///
   /// In en, this message translates to:
@@ -3217,30 +3211,6 @@ abstract class AppLocalizations {
   /// **'Read only'**
   String get readOnly;
 
-  /// No description provided for @missingPaymentReminder.
-  ///
-  /// In en, this message translates to:
-  /// **'Missing payment reminder'**
-  String get missingPaymentReminder;
-
-  /// No description provided for @enableTheEndOfMonthReminder.
-  ///
-  /// In en, this message translates to:
-  /// **'Enable the end-of-month reminder'**
-  String get enableTheEndOfMonthReminder;
-
-  /// No description provided for @onTheLastDayOfTheMonth.
-  ///
-  /// In en, this message translates to:
-  /// **'On the last day of the month at 18:00, members who are late will get a reminder.'**
-  String get onTheLastDayOfTheMonth;
-
-  /// No description provided for @ruleTheBeneficiaryOfTheMonthIs.
-  ///
-  /// In en, this message translates to:
-  /// **'Rule: the beneficiary of the month gets no reminder, because their contribution comes back to them with the pot. Other members are up to date once they have an approved payment for the period.'**
-  String get ruleTheBeneficiaryOfTheMonthIs;
-
   /// No description provided for @rateRanges.
   ///
   /// In en, this message translates to:
@@ -3475,77 +3445,59 @@ abstract class AppLocalizations {
   /// **'Dangerous actions'**
   String get dangerousActions;
 
-  /// No description provided for @deleteTheTontine.
+  /// No description provided for @deactivateTheTontine.
   ///
   /// In en, this message translates to:
-  /// **'Delete the tontine'**
-  String get deleteTheTontine;
+  /// **'Deactivate the tontine'**
+  String get deactivateTheTontine;
 
-  /// No description provided for @thisActionCannotBeUndoneAllThe.
+  /// No description provided for @deactivationHidesTheTontine.
   ///
   /// In en, this message translates to:
-  /// **'This action cannot be undone. All the tontine data will be permanently deleted.'**
-  String get thisActionCannotBeUndoneAllThe;
+  /// **'The tontine will disappear from the app for all members. Nothing is erased: the payments, reports and history are kept.'**
+  String get deactivationHidesTheTontine;
 
-  /// No description provided for @areYouSureYouWantToDelete2.
+  /// No description provided for @deactivationConfirmation.
   ///
   /// In en, this message translates to:
-  /// **'Are you sure you want to delete the tontine \"{title}\"?'**
-  String areYouSureYouWantToDelete2(Object title);
+  /// **'Deactivate the tontine?'**
+  String get deactivationConfirmation;
 
-  /// No description provided for @thisActionWillPermanentlyDelete.
+  /// No description provided for @deactivationCannotBeUndoneInTheApp.
   ///
   /// In en, this message translates to:
-  /// **'⚠️ This action will permanently delete:'**
-  String get thisActionWillPermanentlyDelete;
+  /// **'No member will be able to open it, and you cannot reactivate it yourself in the app.'**
+  String get deactivationCannotBeUndoneInTheApp;
 
-  /// No description provided for @allMembersAndTheirData.
+  /// No description provided for @deactivate.
   ///
   /// In en, this message translates to:
-  /// **'• All members and their data'**
-  String get allMembersAndTheirData;
+  /// **'Deactivate'**
+  String get deactivate;
 
-  /// No description provided for @allLoansAndTransactions.
+  /// No description provided for @deactivating.
   ///
   /// In en, this message translates to:
-  /// **'• All loans and transactions'**
-  String get allLoansAndTransactions;
+  /// **'Deactivating...'**
+  String get deactivating;
 
-  /// No description provided for @allTransactions.
+  /// No description provided for @tontineDeactivated.
   ///
   /// In en, this message translates to:
-  /// **'• All transactions'**
-  String get allTransactions;
+  /// **'Tontine deactivated'**
+  String get tontineDeactivated;
 
-  /// No description provided for @allReportsAndPenalties.
+  /// No description provided for @unableToDeactivateTheTontine.
   ///
   /// In en, this message translates to:
-  /// **'• All reports and penalties'**
-  String get allReportsAndPenalties;
+  /// **'Unable to deactivate the tontine'**
+  String get unableToDeactivateTheTontine;
 
-  /// No description provided for @allSettings.
+  /// No description provided for @onlyThePresidentCanDeactivateTheTontine.
   ///
   /// In en, this message translates to:
-  /// **'• All settings'**
-  String get allSettings;
-
-  /// No description provided for @deletePermanently.
-  ///
-  /// In en, this message translates to:
-  /// **'Delete permanently'**
-  String get deletePermanently;
-
-  /// No description provided for @tontineDeleted.
-  ///
-  /// In en, this message translates to:
-  /// **'Tontine deleted'**
-  String get tontineDeleted;
-
-  /// No description provided for @unableToDeleteTheTontine.
-  ///
-  /// In en, this message translates to:
-  /// **'Unable to delete the tontine'**
-  String get unableToDeleteTheTontine;
+  /// **'Only the president can deactivate the tontine'**
+  String get onlyThePresidentCanDeactivateTheTontine;
 
   /// No description provided for @tontineSettings.
   ///
@@ -4349,10 +4301,166 @@ abstract class AppLocalizations {
   /// **'Each share pays {total}: {detail}.'**
   String eachSharePays(Object detail, Object total);
 
+  /// No description provided for @contributionReminders.
+  ///
+  /// In en, this message translates to:
+  /// **'Contribution reminders'**
+  String get contributionReminders;
+
+  /// No description provided for @remindMembersToPay.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind members to pay'**
+  String get remindMembersToPay;
+
+  /// No description provided for @reminderExplanation.
+  ///
+  /// In en, this message translates to:
+  /// **'Each member is notified on their phone before the payout date, then the day after if their payment is missing. The member receiving the pot is not reminded.'**
+  String get reminderExplanation;
+
+  /// No description provided for @firstReminder.
+  ///
+  /// In en, this message translates to:
+  /// **'First reminder'**
+  String get firstReminder;
+
+  /// No description provided for @reminderSameDay.
+  ///
+  /// In en, this message translates to:
+  /// **'On the day'**
+  String get reminderSameDay;
+
+  /// No description provided for @reminderDaysBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day before} other{{count} days before}}'**
+  String reminderDaysBefore(int count);
+
+  /// No description provided for @reminderDueOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Your contribution is due on {date}.'**
+  String reminderDueOn(Object date);
+
+  /// No description provided for @reminderAmountDueOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Your contribution of {amount} is due on {date}.'**
+  String reminderAmountDueOn(Object amount, Object date);
+
+  /// No description provided for @reminderLate.
+  ///
+  /// In en, this message translates to:
+  /// **'The {date} due date has passed. If you have not done so yet, please pay your contribution.'**
+  String reminderLate(Object date);
+
+  /// No description provided for @potHandover.
+  ///
+  /// In en, this message translates to:
+  /// **'Pot hand-over'**
+  String get potHandover;
+
+  /// No description provided for @recordPotHandover.
+  ///
+  /// In en, this message translates to:
+  /// **'Record pot hand-overs'**
+  String get recordPotHandover;
+
+  /// No description provided for @potHandoverExplanation.
+  ///
+  /// In en, this message translates to:
+  /// **'The treasurer records each pot handed over: its amount is taken off the cash balance and the recipient can confirm they received it.'**
+  String get potHandoverExplanation;
+
+  /// No description provided for @recordHandover.
+  ///
+  /// In en, this message translates to:
+  /// **'Record hand-over'**
+  String get recordHandover;
+
+  /// No description provided for @potHandedTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Pot handed to {name}'**
+  String potHandedTo(Object name);
+
+  /// No description provided for @handedOverOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Handed over on {date}'**
+  String handedOverOn(Object date);
+
+  /// No description provided for @ownContributionDeducted.
+  ///
+  /// In en, this message translates to:
+  /// **'Their unpaid contribution ({amount}) is already deducted.'**
+  String ownContributionDeducted(Object amount);
+
+  /// No description provided for @balanceAfterHandover.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash balance after the hand-over: {amount}'**
+  String balanceAfterHandover(Object amount);
+
+  /// No description provided for @onlyPotsStillInBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Only record a pot that has not been taken off the balance yet.'**
+  String get onlyPotsStillInBalance;
+
+  /// No description provided for @potExceedsBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'The pot is more than the cash balance.'**
+  String get potExceedsBalance;
+
+  /// No description provided for @didYouReceiveThePot.
+  ///
+  /// In en, this message translates to:
+  /// **'Did you receive the pot of {amount}?'**
+  String didYouReceiveThePot(Object amount);
+
+  /// No description provided for @confirmReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm receipt'**
+  String get confirmReceipt;
+
+  /// No description provided for @receiptConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt confirmed'**
+  String get receiptConfirmed;
+
+  /// No description provided for @awaitingConfirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'To be confirmed'**
+  String get awaitingConfirmation;
+
+  /// No description provided for @cancelHandover.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel the hand-over'**
+  String get cancelHandover;
+
+  /// No description provided for @cancelHandoverQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel the {amount} hand-over to {name}? The amount will return to the balance.'**
+  String cancelHandoverQuestion(Object amount, Object name);
+
+  /// No description provided for @keep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep'**
+  String get keep;
+
   /// No description provided for @reportContent.
   ///
   /// In en, this message translates to:
-  /// **'Report'**
+  /// **'Report this content'**
   String get reportContent;
 
   /// No description provided for @whyReportThisContent.

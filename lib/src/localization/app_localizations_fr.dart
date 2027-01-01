@@ -1576,10 +1576,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Erreur lors de la mise à jour des rôles.';
 
   @override
-  String get onlyThePresidentCanDeleteTheTontine =>
-      'Seul le président peut supprimer la tontine';
-
-  @override
   String get onlyThePresidentCanCloseTheTontine =>
       'Seul le président peut clôturer la tontine.';
 
@@ -1801,20 +1797,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get readOnly => 'Consultation seule';
 
   @override
-  String get missingPaymentReminder => 'Rappel des versements manquants';
-
-  @override
-  String get enableTheEndOfMonthReminder => 'Activer le rappel fin de mois';
-
-  @override
-  String get onTheLastDayOfTheMonth =>
-      'Le dernier jour du mois à 18:00, les membres en retard recevront un rappel.';
-
-  @override
-  String get ruleTheBeneficiaryOfTheMonthIs =>
-      'Règle : le bénéficiaire du mois n’est pas relancé, car sa cotisation lui revient avec son pot. Les autres membres sont à jour s’ils ont un versement validé sur la période.';
-
-  @override
   String get rateRanges => 'Plages de taux';
 
   @override
@@ -1947,45 +1929,35 @@ class AppLocalizationsFr extends AppLocalizations {
   String get dangerousActions => 'Actions dangereuses';
 
   @override
-  String get deleteTheTontine => 'Supprimer la tontine';
+  String get deactivateTheTontine => 'Désactiver la tontine';
 
   @override
-  String get thisActionCannotBeUndoneAllThe =>
-      'Cette action est irréversible. Toutes les données de la tontine seront définitivement supprimées.';
+  String get deactivationHidesTheTontine =>
+      'La tontine disparaîtra de l\'application pour tous les membres. Rien n\'est effacé : les versements, les rapports et l\'historique sont conservés.';
 
   @override
-  String areYouSureYouWantToDelete2(Object title) {
-    return 'Êtes-vous sûr de vouloir supprimer la tontine \"$title\" ?';
-  }
+  String get deactivationConfirmation => 'Désactiver la tontine ?';
 
   @override
-  String get thisActionWillPermanentlyDelete =>
-      '⚠️ Cette action supprimera définitivement :';
+  String get deactivationCannotBeUndoneInTheApp =>
+      'Aucun membre ne pourra plus l\'ouvrir, et vous ne pourrez pas la réactiver vous-même dans l\'application.';
 
   @override
-  String get allMembersAndTheirData => '• Tous les membres et leurs données';
+  String get deactivate => 'Désactiver';
 
   @override
-  String get allLoansAndTransactions => '• Tous les prêts et transactions';
+  String get deactivating => 'Désactivation en cours...';
 
   @override
-  String get allTransactions => '• Toutes les transactions';
+  String get tontineDeactivated => 'Tontine désactivée';
 
   @override
-  String get allReportsAndPenalties => '• Tous les rapports et sanctions';
+  String get unableToDeactivateTheTontine =>
+      'Impossible de désactiver la tontine';
 
   @override
-  String get allSettings => '• Toutes les configurations';
-
-  @override
-  String get deletePermanently => 'Supprimer définitivement';
-
-  @override
-  String get tontineDeleted => 'Tontine supprimée avec succès';
-
-  @override
-  String get unableToDeleteTheTontine =>
-      'Erreur lors de la suppression de la tontine';
+  String get onlyThePresidentCanDeactivateTheTontine =>
+      'Seul le président peut désactiver la tontine';
 
   @override
   String get tontineSettings => 'Paramètres de la tontine';
@@ -2506,7 +2478,114 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get reportContent => 'Signaler';
+  String get contributionReminders => 'Rappels de cotisation';
+
+  @override
+  String get remindMembersToPay => 'Rappeler aux membres de cotiser';
+
+  @override
+  String get reminderExplanation =>
+      'Chaque membre est prévenu sur son téléphone avant la date de passage, puis le lendemain s’il manque son versement. Le bénéficiaire du pot n’est pas relancé.';
+
+  @override
+  String get firstReminder => 'Premier rappel';
+
+  @override
+  String get reminderSameDay => 'Le jour même';
+
+  @override
+  String reminderDaysBefore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count jours avant',
+      one: '1 jour avant',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String reminderDueOn(Object date) {
+    return 'Votre cotisation est attendue le $date.';
+  }
+
+  @override
+  String reminderAmountDueOn(Object amount, Object date) {
+    return 'Votre cotisation de $amount est attendue le $date.';
+  }
+
+  @override
+  String reminderLate(Object date) {
+    return 'La date du $date est passée. Si ce n’est pas déjà fait, pensez à verser votre cotisation.';
+  }
+
+  @override
+  String get potHandover => 'Remise du pot';
+
+  @override
+  String get recordPotHandover => 'Noter les remises du pot';
+
+  @override
+  String get potHandoverExplanation =>
+      'Le trésorier note chaque pot remis : son montant est retiré du solde de la caisse et le bénéficiaire peut confirmer l’avoir reçu.';
+
+  @override
+  String get recordHandover => 'Noter la remise';
+
+  @override
+  String potHandedTo(Object name) {
+    return 'Pot remis à $name';
+  }
+
+  @override
+  String handedOverOn(Object date) {
+    return 'Remis le $date';
+  }
+
+  @override
+  String ownContributionDeducted(Object amount) {
+    return 'Sa cotisation non versée ($amount) est déjà déduite.';
+  }
+
+  @override
+  String balanceAfterHandover(Object amount) {
+    return 'Solde de la caisse après la remise : $amount';
+  }
+
+  @override
+  String get onlyPotsStillInBalance =>
+      'Notez seulement un pot qui n’a pas encore été retiré du solde.';
+
+  @override
+  String get potExceedsBalance => 'Le pot dépasse le solde de la caisse.';
+
+  @override
+  String didYouReceiveThePot(Object amount) {
+    return 'Avez-vous reçu le pot de $amount ?';
+  }
+
+  @override
+  String get confirmReceipt => 'Confirmer la réception';
+
+  @override
+  String get receiptConfirmed => 'Réception confirmée';
+
+  @override
+  String get awaitingConfirmation => 'À confirmer';
+
+  @override
+  String get cancelHandover => 'Annuler la remise';
+
+  @override
+  String cancelHandoverQuestion(Object amount, Object name) {
+    return 'Annuler la remise de $amount à $name ? Le montant reviendra dans le solde.';
+  }
+
+  @override
+  String get keep => 'Garder';
+
+  @override
+  String get reportContent => 'Signaler ce contenu';
 
   @override
   String get whyReportThisContent => 'Pourquoi signaler ce contenu ?';

@@ -22,6 +22,7 @@ import 'open_deposit_form.dart';
 import 'widgets/deposit_list_item.dart';
 import 'widgets/member_contributions_section.dart';
 import 'widgets/pending_deposits_sheet.dart';
+import 'widgets/pot_handover.dart';
 
 class CashflowView extends StatefulWidget {
   const CashflowView({super.key});
@@ -74,6 +75,7 @@ class _CashflowViewState extends State<CashflowView> {
     await Future.wait([
       _provider.loadDeposits(id, clearFilters: clearFilters),
       _provider.loadPendingDeposits(id),
+      _provider.loadDistributions(),
       // L'API refuse les parts aux simples membres.
       if (_canViewShares) _provider.loadContributions(id),
     ]);
@@ -163,6 +165,12 @@ class _CashflowViewState extends State<CashflowView> {
                       tontine != null &&
                       provider.pendingDeposits.isNotEmpty)
                     _buildPending(provider.pendingDeposits, tontine.id),
+                  if (tontine != null && provider.distributions.isNotEmpty)
+                    PotHandoverList(
+                      distributions: provider.distributions,
+                      tontineId: tontine.id,
+                      canCancel: canManage && canWrite,
+                    ),
                   _buildFilters(),
                 ],
               ]),
