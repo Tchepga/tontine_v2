@@ -421,6 +421,34 @@ void main() {
       expect(find.text('Remise du pot'), findsNothing);
     });
 
+    testWidgets('le secrétaire désactive la tontine, pas le vice-président',
+        (tester) async {
+      Future<ElevatedButton> button(Role role) async {
+        final me = makeMember(id: 9, roles: [role]);
+        await tester.pumpWidget(const SizedBox());
+        await open(tester, const SettingTontineView(),
+            me: me, tontine: makeTontine(title: 'Essai', members: [me]));
+        final finder = find.widgetWithText(ElevatedButton, 'Désactiver la tontine');
+        await tester.ensureVisible(finder);
+        return tester.widget<ElevatedButton>(finder);
+      }
+
+      expect((await button(Role.VICE_PRESIDENT)).onPressed, isNull);
+      expect(
+          find.text('Seuls le président et le secrétaire peuvent désactiver la tontine'),
+          findsOneWidget);
+
+      expect((await button(Role.SECRETARY)).onPressed, isNotNull);
+      await tester.tap(find.widgetWithText(ElevatedButton, 'Désactiver la tontine'));
+      await tester.pumpAndSettle();
+      expect(
+          find.descendant(
+              of: find.byType(AlertDialog),
+              matching: find.textContaining("Rien n'est effacé")),
+          findsOneWidget);
+      expect(find.widgetWithText(ElevatedButton, 'Désactiver'), findsOneWidget);
+    });
+
     test('jamais envoyés à une ancienne API', () {
       final json = CreateConfigTontineDto(
         defaultLoanRate: 2,

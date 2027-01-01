@@ -1580,10 +1580,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Erreur lors de la mise à jour des rôles.';
 
   @override
-  String get onlyThePresidentCanDeleteTheTontine =>
-      'Seul le président peut supprimer la tontine';
-
-  @override
   String get onlyThePresidentCanCloseTheTontine =>
       'Seul le président peut clôturer la tontine.';
 
@@ -1937,45 +1933,35 @@ class AppLocalizationsFr extends AppLocalizations {
   String get dangerousActions => 'Actions dangereuses';
 
   @override
-  String get deleteTheTontine => 'Supprimer la tontine';
+  String get deactivateTheTontine => 'Désactiver la tontine';
 
   @override
-  String get thisActionCannotBeUndoneAllThe =>
-      'Cette action est irréversible. Toutes les données de la tontine seront définitivement supprimées.';
+  String get deactivationHidesTheTontine =>
+      'La tontine disparaîtra de l\'application pour tous les membres. Rien n\'est effacé : les versements, les rapports et l\'historique sont conservés.';
 
   @override
-  String areYouSureYouWantToDelete2(Object title) {
-    return 'Êtes-vous sûr de vouloir supprimer la tontine \"$title\" ?';
-  }
+  String get deactivationConfirmation => 'Désactiver la tontine ?';
 
   @override
-  String get thisActionWillPermanentlyDelete =>
-      '⚠️ Cette action supprimera définitivement :';
+  String get deactivationCannotBeUndoneInTheApp =>
+      'Aucun membre ne pourra plus l\'ouvrir, et vous ne pourrez pas la réactiver vous-même dans l\'application.';
 
   @override
-  String get allMembersAndTheirData => '• Tous les membres et leurs données';
+  String get deactivate => 'Désactiver';
 
   @override
-  String get allLoansAndTransactions => '• Tous les prêts et transactions';
+  String get deactivating => 'Désactivation en cours...';
 
   @override
-  String get allTransactions => '• Toutes les transactions';
+  String get tontineDeactivated => 'Tontine désactivée';
 
   @override
-  String get allReportsAndPenalties => '• Tous les rapports et sanctions';
+  String get unableToDeactivateTheTontine =>
+      'Impossible de désactiver la tontine';
 
   @override
-  String get allSettings => '• Toutes les configurations';
-
-  @override
-  String get deletePermanently => 'Supprimer définitivement';
-
-  @override
-  String get tontineDeleted => 'Tontine supprimée avec succès';
-
-  @override
-  String get unableToDeleteTheTontine =>
-      'Erreur lors de la suppression de la tontine';
+  String get onlyThePresidentOrSecretaryCanDeactivate =>
+      'Seuls le président et le secrétaire peuvent désactiver la tontine';
 
   @override
   String get tontineSettings => 'Paramètres de la tontine';

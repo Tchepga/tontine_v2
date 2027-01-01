@@ -866,7 +866,8 @@ class TontineService {
     return file;
   }
 
-  Future<void> deleteTontine(int tontineId) async {
+  /// Désactive la tontine : le serveur conserve toutes ses données.
+  Future<void> deactivateTontine(int tontineId) async {
     final token = TokenStorage.instance.token;
     final response = await client.delete(
       Uri.parse('$urlApi/tontine/$tontineId'),
@@ -875,7 +876,7 @@ class TontineService {
       },
     );
     if (response.statusCode == 403) {
-      throw Exception(l10n.onlyThePresidentCanDeleteTheTontine);
+      throw Exception(l10n.onlyThePresidentOrSecretaryCanDeactivate);
     }
     if (response.statusCode != 200) {
       throw Exception(l10n.somethingWentWrongPleaseTryAgain);

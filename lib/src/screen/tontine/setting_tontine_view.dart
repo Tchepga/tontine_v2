@@ -1347,9 +1347,8 @@ class _SettingTontineViewState extends State<SettingTontineView> {
 
   Widget _buildDangerousActionsSection(TontineProvider tontineProvider,
       Tontine currentTontine, AuthProvider authProvider) {
-    final isPresident = isPresidentInTontine(
-      currentTontine,
-      authProvider.currentUser?.id,
+    final canDeactivate = canDeactivateTontine(
+      rolesForMemberInTontine(currentTontine, authProvider.currentUser?.id),
     );
     return Card(
       child: Container(
@@ -1406,7 +1405,7 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      l10n.deleteTheTontine,
+                      l10n.deactivateTheTontine,
                       style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w600,
@@ -1415,13 +1414,13 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                     ),
                     const SizedBox(height: 8),
                     Text(
-                      l10n.thisActionCannotBeUndoneAllThe,
+                      l10n.deactivationHidesTheTontine,
                       style: TextStyle(
                         fontSize: 14,
                         color: AppColors.error,
                       ),
                     ),
-                    if (!isPresident) ...[
+                    if (!canDeactivate) ...[
                       const SizedBox(height: 12),
                       Container(
                         padding: const EdgeInsets.all(12),
@@ -1440,7 +1439,7 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                             const SizedBox(width: 8),
                             Expanded(
                               child: Text(
-                                l10n.onlyThePresidentCanDeleteTheTontine,
+                                l10n.onlyThePresidentOrSecretaryCanDeactivate,
                                 style: TextStyle(
                                   fontSize: 14,
                                   color: AppColors.warning,
@@ -1456,12 +1455,12 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                     SizedBox(
                       width: double.infinity,
                       child: ElevatedButton.icon(
-                        onPressed: isPresident
-                            ? () => _showDeleteConfirmation(
+                        onPressed: canDeactivate
+                            ? () => _showDeactivateConfirmation(
                                 context, tontineProvider, currentTontine)
                             : null,
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: isPresident
+                          backgroundColor: canDeactivate
                               ? AppColors.error
                               : AppColors.textSecondary,
                           foregroundColor: Colors.white,
@@ -1470,8 +1469,8 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                             borderRadius: BorderRadius.circular(8),
                           ),
                         ),
-                        icon: const Icon(Icons.delete_forever, size: 18),
-                        label: Text(l10n.deleteTheTontine),
+                        icon: const Icon(Icons.visibility_off_outlined, size: 18),
+                        label: Text(l10n.deactivateTheTontine),
                       ),
                     ),
                   ],
@@ -1484,7 +1483,7 @@ class _SettingTontineViewState extends State<SettingTontineView> {
     );
   }
 
-  void _showDeleteConfirmation(BuildContext context,
+  void _showDeactivateConfirmation(BuildContext context,
       TontineProvider tontineProvider, Tontine currentTontine) {
     showDialog(
       context: context,
@@ -1500,7 +1499,7 @@ class _SettingTontineViewState extends State<SettingTontineView> {
               size: 24,
             ),
             const SizedBox(width: 8),
-            Flexible(child: Text(l10n.deletionConfirmation)),
+            Flexible(child: Text(l10n.deactivationConfirmation)),
           ],
         ),
         content: Column(
@@ -1508,7 +1507,7 @@ class _SettingTontineViewState extends State<SettingTontineView> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              l10n.areYouSureYouWantToDelete2(currentTontine.title),
+              currentTontine.title,
               style: const TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.w500,
@@ -1522,24 +1521,9 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                 borderRadius: BorderRadius.circular(8),
                 border: Border.all(color: Colors.red.shade200),
               ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    l10n.thisActionWillPermanentlyDelete,
-                    style: TextStyle(
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.error,
-                    ),
-                  ),
-                  SizedBox(height: 8),
-                  Text(l10n.allMembersAndTheirData),
-                  Text(kLoansEnabled
-                      ? l10n.allLoansAndTransactions
-                      : l10n.allTransactions),
-                  Text(l10n.allReportsAndPenalties),
-                  Text(l10n.allSettings),
-                ],
+              child: Text(
+                '${l10n.deactivationHidesTheTontine}\n\n'
+                '${l10n.deactivationCannotBeUndoneInTheApp}',
               ),
             ),
           ],
@@ -1554,19 +1538,19 @@ class _SettingTontineViewState extends State<SettingTontineView> {
           ),
           ElevatedButton(
             onPressed: () =>
-                _handleDeleteTontine(context, tontineProvider, currentTontine),
+                _handleDeactivateTontine(context, tontineProvider, currentTontine),
             style: ElevatedButton.styleFrom(
               backgroundColor: AppColors.error,
               foregroundColor: Colors.white,
             ),
-            child: Text(l10n.deletePermanently),
+            child: Text(l10n.deactivate),
           ),
         ],
       ),
     );
   }
 
-  Future<void> _handleDeleteTontine(BuildContext context,
+  Future<void> _handleDeactivateTontine(BuildContext context,
       TontineProvider tontineProvider, Tontine currentTontine) async {
     final messenger = ScaffoldMessenger.of(context);
     try {
@@ -1581,13 +1565,13 @@ class _SettingTontineViewState extends State<SettingTontineView> {
             children: [
               CircularProgressIndicator(),
               SizedBox(width: 16),
-              Text(l10n.deleting2),
+              Text(l10n.deactivating),
             ],
           ),
         ),
       );
 
-      await tontineProvider.deleteTontine(currentTontine.id);
+      await tontineProvider.deactivateTontine(currentTontine.id);
 
       if (!context.mounted) return;
       Navigator.of(context).pop(); // Fermer l'indicateur de chargement
@@ -1601,7 +1585,7 @@ class _SettingTontineViewState extends State<SettingTontineView> {
 
       messenger.showSnackBar(
         SnackBar(
-          content: Text(l10n.tontineDeleted),
+          content: Text(l10n.tontineDeactivated),
           backgroundColor: AppColors.success,
           behavior: SnackBarBehavior.fixed,
           shape: RoundedRectangleBorder(
@@ -1615,7 +1599,7 @@ class _SettingTontineViewState extends State<SettingTontineView> {
 
       messenger.showSnackBar(
         SnackBar(
-          content: Text(l10n.unableToDeleteTheTontine),
+          content: Text(l10n.unableToDeactivateTheTontine),
           backgroundColor: AppColors.error,
           behavior: SnackBarBehavior.fixed,
           shape: RoundedRectangleBorder(

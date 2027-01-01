@@ -869,19 +869,19 @@ class TontineProvider extends ChangeNotifier {
     }
   }
 
-  /// Supprime une tontine
-  Future<void> deleteTontine(int tontineId) async {
+  /// Désactive une tontine : elle disparaît de l'application, rien n'est effacé.
+  Future<void> deactivateTontine(int tontineId) async {
     try {
-      await _tontineService.deleteTontine(tontineId);
+      await _tontineService.deactivateTontine(tontineId);
       await loadTontines();
-      // Si la tontine supprimée était la tontine courante, la désélectionner
+      // Si la tontine désactivée était la tontine courante, la désélectionner
       if (_currentTontine?.id == tontineId) {
         _currentTontine = null;
         _storage.remove(KEY_SELECTED_TONTINE_ID);
       }
       notifyListeners();
     } catch (e) {
-      _logger.severe('Error deleting tontine: $e');
+      _logger.severe('Error deactivating tontine: $e');
       rethrow;
     }
   }
