@@ -2587,4 +2587,143 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get keep => 'Garder';
+
+  @override
+  String get unpaidContribution => 'Cotisation impayée';
+
+  @override
+  String get repeatedLateness => 'Retards répétés';
+
+  @override
+  String get repeatedAbsences => 'Absences répétées';
+
+  @override
+  String get rulesNotFollowed => 'Non-respect des règles';
+
+  @override
+  String get reportReason => 'Motif';
+
+  @override
+  String get chooseAReason => 'Choisissez un motif';
+
+  @override
+  String get reportExplanation => 'Explication';
+
+  @override
+  String get explainTheReason => 'Expliquez le motif';
+
+  @override
+  String get reportsVisibleToCommitteeOnly =>
+      'Visible du bureau de cette tontine seulement. Restez aux faits.';
+
+  @override
+  String get memberReportSaved => 'Signalement enregistré';
+
+  @override
+  String get reportMember => 'Signaler au bureau';
+
+  @override
+  String reportMemberNamed(Object name) {
+    return 'Signaler $name au bureau';
+  }
+
+  @override
+  String get saveReport => 'Enregistrer le signalement';
+
+  @override
+  String get memberReports => 'Membres signalés';
+
+  @override
+  String get noMemberReports => 'Aucun signalement en cours.';
+
+  @override
+  String reportedByOn(Object name, Object date) {
+    return 'Signalé par $name, $date';
+  }
+
+  @override
+  String get removedFromTheTontine => 'Exclu de la tontine';
+
+  @override
+  String get withdrawReport => 'Retirer le signalement';
+
+  @override
+  String withdrawReportQuestion(Object name) {
+    return 'Retirer ce signalement de $name ? Une trace reste conservée.';
+  }
+
+  @override
+  String get reportAgain => 'Ajouter un signalement';
+
+  @override
+  String get reportAsProblematic => 'Signaler ce membre comme problématique';
+
+  @override
+  String reportCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count signalements',
+      one: '$count signalement',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reportsSharedNote =>
+      'Le bureau et la personne signalée peuvent lire ce signalement. Après 7 jours et pendant un an, il compte aussi dans l’avertissement montré aux présidents qui veulent l’ajouter à une autre tontine, sans le motif. Restez aux faits, et retirez-le dès que le problème est réglé.';
+
+  @override
+  String contestedBy(Object name) {
+    return 'Contesté : $name';
+  }
+
+  @override
+  String get reportMaintained => 'Maintenu par le bureau';
+
+  @override
+  String get maintainReport => 'Maintenir le signalement';
+
+  @override
+  String memberReportedElsewhere(Object name) {
+    return 'Attention au profil de $name';
+  }
+
+  @override
+  String get warningNotVerified =>
+      'Ces informations viennent du bureau d’une ou plusieurs tontines. Thoua ne les a pas vérifiées : parlez-en avec la personne avant de décider.';
+
+  @override
+  String get addAnyway => 'Ajouter quand même';
+
+  @override
+  String get doNotAdd => 'Ne pas ajouter';
+
+  @override
+  String get reportsAboutYou => 'Signalements vous concernant';
+
+  @override
+  String get contestationPending =>
+      'Contesté : les autres tontines ne sont plus averties en attendant la réponse du bureau.';
+
+  @override
+  String reportSharedBetween(Object name, Object date) {
+    return 'Compte dans l’avertissement aux autres tontines du $name au $date, sans le motif.';
+  }
+
+  @override
+  String get contestReport => 'Contester';
+
+  @override
+  String get contestationNote =>
+      'Le bureau lira votre explication. Vous pouvez contester une seule fois.';
+
+  @override
+  String get sendContestation => 'Envoyer';
+
+  @override
+  String get excludedElsewhere => 'Exclusion d’une tontine';
+
+  @override
+  String get sanctionedElsewhere => 'Sanction dans une tontine';
 }

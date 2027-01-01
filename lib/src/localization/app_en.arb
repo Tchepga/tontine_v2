@@ -1321,5 +1321,82 @@
       "name": {}
     }
   },
-  "keep": "Keep"
+  "keep": "Keep",
+  "unpaidContribution": "Unpaid contribution",
+  "repeatedLateness": "Repeated lateness",
+  "repeatedAbsences": "Repeated absences",
+  "rulesNotFollowed": "Rules not followed",
+  "reportReason": "Reason",
+  "chooseAReason": "Choose a reason",
+  "reportExplanation": "Explanation",
+  "explainTheReason": "Explain the reason",
+  "reportsVisibleToCommitteeOnly": "Visible to this tontine’s committee only. Keep to the facts.",
+  "memberReportSaved": "Report saved",
+  "reportMember": "Report to committee",
+  "reportMemberNamed": "Report {name} to the committee",
+  "@reportMemberNamed": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "saveReport": "Save report",
+  "memberReports": "Reported members",
+  "noMemberReports": "No current reports.",
+  "reportedByOn": "Reported by {name}, {date}",
+  "@reportedByOn": {
+    "placeholders": {
+      "name": {},
+      "date": {}
+    }
+  },
+  "removedFromTheTontine": "Removed from the tontine",
+  "withdrawReport": "Withdraw report",
+  "withdrawReportQuestion": "Withdraw this report about {name}? A record is kept.",
+  "@withdrawReportQuestion": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "reportAgain": "Add a report",
+  "reportAsProblematic": "Report this member as problematic",
+  "reportCount": "{count, plural, one{{count} report} other{{count} reports}}",
+  "@reportCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reportsSharedNote": "The committee and the reported person can read this report. After 7 days and for one year, it also counts in the warning shown to presidents who want to add them to another tontine, without the reason. Keep to the facts, and withdraw it as soon as the problem is solved.",
+  "contestedBy": "Contested: {name}",
+  "@contestedBy": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "reportMaintained": "Upheld by the committee",
+  "maintainReport": "Uphold report",
+  "memberReportedElsewhere": "Check the profile of {name}",
+  "@memberReportedElsewhere": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "warningNotVerified": "This information comes from the committee of one or more tontines. Thoua has not verified it: talk to the person before deciding.",
+  "addAnyway": "Add anyway",
+  "doNotAdd": "Do not add",
+  "reportsAboutYou": "Reports about you",
+  "contestationPending": "Contested: other tontines are no longer warned until the committee replies.",
+  "reportSharedBetween": "Counts in the warning to other tontines from {name} to {date}, without the reason.",
+  "@reportSharedBetween": {
+    "placeholders": {
+      "name": {},
+      "date": {}
+    }
+  },
+  "contestReport": "Contest",
+  "contestationNote": "The committee will read your explanation. You can contest only once.",
+  "sendContestation": "Send",
+  "excludedElsewhere": "Removed from a tontine",
+  "sanctionedElsewhere": "Penalty in a tontine"
 }
