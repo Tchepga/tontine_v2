@@ -2839,12 +2839,6 @@ abstract class AppLocalizations {
   /// **'Unable to update the roles.'**
   String get unableToUpdateTheRoles2;
 
-  /// No description provided for @onlyThePresidentCanDeleteTheTontine.
-  ///
-  /// In en, this message translates to:
-  /// **'Only the president can delete the tontine'**
-  String get onlyThePresidentCanDeleteTheTontine;
-
   /// No description provided for @onlyThePresidentCanCloseTheTontine.
   ///
   /// In en, this message translates to:
@@ -3457,77 +3451,59 @@ abstract class AppLocalizations {
   /// **'Dangerous actions'**
   String get dangerousActions;
 
-  /// No description provided for @deleteTheTontine.
+  /// No description provided for @deactivateTheTontine.
   ///
   /// In en, this message translates to:
-  /// **'Delete the tontine'**
-  String get deleteTheTontine;
+  /// **'Deactivate the tontine'**
+  String get deactivateTheTontine;
 
-  /// No description provided for @thisActionCannotBeUndoneAllThe.
+  /// No description provided for @deactivationHidesTheTontine.
   ///
   /// In en, this message translates to:
-  /// **'This action cannot be undone. All the tontine data will be permanently deleted.'**
-  String get thisActionCannotBeUndoneAllThe;
+  /// **'The tontine will disappear from the app for all members. Nothing is erased: the payments, reports and history are kept.'**
+  String get deactivationHidesTheTontine;
 
-  /// No description provided for @areYouSureYouWantToDelete2.
+  /// No description provided for @deactivationConfirmation.
   ///
   /// In en, this message translates to:
-  /// **'Are you sure you want to delete the tontine \"{title}\"?'**
-  String areYouSureYouWantToDelete2(Object title);
+  /// **'Deactivate the tontine?'**
+  String get deactivationConfirmation;
 
-  /// No description provided for @thisActionWillPermanentlyDelete.
+  /// No description provided for @deactivationCannotBeUndoneInTheApp.
   ///
   /// In en, this message translates to:
-  /// **'⚠️ This action will permanently delete:'**
-  String get thisActionWillPermanentlyDelete;
+  /// **'No member will be able to open it, and you cannot reactivate it yourself in the app.'**
+  String get deactivationCannotBeUndoneInTheApp;
 
-  /// No description provided for @allMembersAndTheirData.
+  /// No description provided for @deactivate.
   ///
   /// In en, this message translates to:
-  /// **'• All members and their data'**
-  String get allMembersAndTheirData;
+  /// **'Deactivate'**
+  String get deactivate;
 
-  /// No description provided for @allLoansAndTransactions.
+  /// No description provided for @deactivating.
   ///
   /// In en, this message translates to:
-  /// **'• All loans and transactions'**
-  String get allLoansAndTransactions;
+  /// **'Deactivating...'**
+  String get deactivating;
 
-  /// No description provided for @allTransactions.
+  /// No description provided for @tontineDeactivated.
   ///
   /// In en, this message translates to:
-  /// **'• All transactions'**
-  String get allTransactions;
+  /// **'Tontine deactivated'**
+  String get tontineDeactivated;
 
-  /// No description provided for @allReportsAndPenalties.
+  /// No description provided for @unableToDeactivateTheTontine.
   ///
   /// In en, this message translates to:
-  /// **'• All reports and penalties'**
-  String get allReportsAndPenalties;
+  /// **'Unable to deactivate the tontine'**
+  String get unableToDeactivateTheTontine;
 
-  /// No description provided for @allSettings.
+  /// No description provided for @onlyThePresidentCanDeactivateTheTontine.
   ///
   /// In en, this message translates to:
-  /// **'• All settings'**
-  String get allSettings;
-
-  /// No description provided for @deletePermanently.
-  ///
-  /// In en, this message translates to:
-  /// **'Delete permanently'**
-  String get deletePermanently;
-
-  /// No description provided for @tontineDeleted.
-  ///
-  /// In en, this message translates to:
-  /// **'Tontine deleted'**
-  String get tontineDeleted;
-
-  /// No description provided for @unableToDeleteTheTontine.
-  ///
-  /// In en, this message translates to:
-  /// **'Unable to delete the tontine'**
-  String get unableToDeleteTheTontine;
+  /// **'Only the president can deactivate the tontine'**
+  String get onlyThePresidentCanDeactivateTheTontine;
 
   /// No description provided for @tontineSettings.
   ///

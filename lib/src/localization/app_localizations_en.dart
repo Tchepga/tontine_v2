@@ -1563,10 +1563,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get unableToUpdateTheRoles2 => 'Unable to update the roles.';
 
   @override
-  String get onlyThePresidentCanDeleteTheTontine =>
-      'Only the president can delete the tontine';
-
-  @override
   String get onlyThePresidentCanCloseTheTontine =>
       'Only the president can close the tontine.';
 
@@ -1916,44 +1912,34 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dangerousActions => 'Dangerous actions';
 
   @override
-  String get deleteTheTontine => 'Delete the tontine';
+  String get deactivateTheTontine => 'Deactivate the tontine';
 
   @override
-  String get thisActionCannotBeUndoneAllThe =>
-      'This action cannot be undone. All the tontine data will be permanently deleted.';
+  String get deactivationHidesTheTontine =>
+      'The tontine will disappear from the app for all members. Nothing is erased: the payments, reports and history are kept.';
 
   @override
-  String areYouSureYouWantToDelete2(Object title) {
-    return 'Are you sure you want to delete the tontine \"$title\"?';
-  }
+  String get deactivationConfirmation => 'Deactivate the tontine?';
 
   @override
-  String get thisActionWillPermanentlyDelete =>
-      '⚠️ This action will permanently delete:';
+  String get deactivationCannotBeUndoneInTheApp =>
+      'No member will be able to open it, and you cannot reactivate it yourself in the app.';
 
   @override
-  String get allMembersAndTheirData => '• All members and their data';
+  String get deactivate => 'Deactivate';
 
   @override
-  String get allLoansAndTransactions => '• All loans and transactions';
+  String get deactivating => 'Deactivating...';
 
   @override
-  String get allTransactions => '• All transactions';
+  String get tontineDeactivated => 'Tontine deactivated';
 
   @override
-  String get allReportsAndPenalties => '• All reports and penalties';
+  String get unableToDeactivateTheTontine => 'Unable to deactivate the tontine';
 
   @override
-  String get allSettings => '• All settings';
-
-  @override
-  String get deletePermanently => 'Delete permanently';
-
-  @override
-  String get tontineDeleted => 'Tontine deleted';
-
-  @override
-  String get unableToDeleteTheTontine => 'Unable to delete the tontine';
+  String get onlyThePresidentCanDeactivateTheTontine =>
+      'Only the president can deactivate the tontine';
 
   @override
   String get tontineSettings => 'Tontine settings';
