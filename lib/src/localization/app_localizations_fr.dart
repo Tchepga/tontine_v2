@@ -922,10 +922,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get editingIsNotAvailableYet =>
-      'Fonctionnalité de modification en cours de développement';
-
-  @override
   String get confirmDeletion => 'Confirmer la suppression';
 
   @override
@@ -2915,4 +2911,90 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get savingsChallengesExplanation =>
       'Le bureau lance un défi, chaque membre choisit d’y participer et coche ce qu’il a mis de côté. Le solde de la tontine ne change pas.';
+
+  @override
+  String get reportContent => 'Signaler ce contenu';
+
+  @override
+  String get whyReportThisContent => 'Pourquoi signaler ce contenu ?';
+
+  @override
+  String get reasonOffensive => 'Contenu offensant';
+
+  @override
+  String get reasonHarassment => 'Harcèlement';
+
+  @override
+  String get reasonFalse => 'Faux ou trompeur';
+
+  @override
+  String get reasonOther => 'Autre';
+
+  @override
+  String get reportMailSubject => 'Thoua : signaler un contenu';
+
+  @override
+  String reportMailBody(
+    Object type,
+    Object contentId,
+    Object tontineId,
+    Object reason,
+  ) {
+    return 'Type : $type\nContenu n° $contentId\nTontine n° $tontineId\nMotif : $reason\n\nPrécisions (facultatif) :\n';
+  }
+
+  @override
+  String get hideThisMembersContent => 'Masquer les contenus de ce membre';
+
+  @override
+  String hideContentOf(Object name) {
+    return 'Masquer les contenus de $name ?';
+  }
+
+  @override
+  String get hideContentDetails =>
+      'Vous ne verrez plus ses événements ni ses rapports sur cet appareil. Les versements et la caisse restent visibles.\n\nPour annuler : Compte, puis Membres masqués.';
+
+  @override
+  String get hide => 'Masquer';
+
+  @override
+  String contentHidden(Object name) {
+    return 'Contenus de $name masqués';
+  }
+
+  @override
+  String get hiddenMembers => 'Membres masqués';
+
+  @override
+  String get noHiddenMembers => 'Vous n\'avez masqué aucun membre.';
+
+  @override
+  String get closeWindow => 'Fermer';
+
+  @override
+  String get showAgain => 'Afficher';
+
+  @override
+  String get helpAndContact => 'Aide et contact';
+
+  @override
+  String get helpMailSubject => 'Thoua : aide';
+
+  @override
+  String get writeToUs => 'Nous écrire';
+
+  @override
+  String noMailAppWriteTo(Object address) {
+    return 'Aucune application de messagerie n\'a pu s\'ouvrir. Écrivez-nous à $address.';
+  }
+
+  @override
+  String get copyTheMessage => 'Copier le message';
+
+  @override
+  String get messageCopied => 'Message copié';
+
+  @override
+  String get meetingReport => 'Rapport de réunion';
 }

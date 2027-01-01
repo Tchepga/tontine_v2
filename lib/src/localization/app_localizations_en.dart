@@ -918,9 +918,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get editingIsNotAvailableYet => 'Editing is not available yet';
-
-  @override
   String get confirmDeletion => 'Confirm deletion';
 
   @override
@@ -2892,4 +2889,90 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get savingsChallengesExplanation =>
       'The committee starts a challenge, each member chooses whether to join and ticks what they have saved. The tontine balance does not change.';
+
+  @override
+  String get reportContent => 'Report this content';
+
+  @override
+  String get whyReportThisContent => 'Why are you reporting this?';
+
+  @override
+  String get reasonOffensive => 'Offensive content';
+
+  @override
+  String get reasonHarassment => 'Harassment';
+
+  @override
+  String get reasonFalse => 'False or misleading';
+
+  @override
+  String get reasonOther => 'Other';
+
+  @override
+  String get reportMailSubject => 'Thoua: report content';
+
+  @override
+  String reportMailBody(
+    Object type,
+    Object contentId,
+    Object tontineId,
+    Object reason,
+  ) {
+    return 'Type: $type\nContent no. $contentId\nTontine no. $tontineId\nReason: $reason\n\nDetails (optional):\n';
+  }
+
+  @override
+  String get hideThisMembersContent => 'Hide this member\'s content';
+
+  @override
+  String hideContentOf(Object name) {
+    return 'Hide content from $name?';
+  }
+
+  @override
+  String get hideContentDetails =>
+      'You will no longer see their events or reports on this device. Payments and the treasury stay visible.\n\nTo undo: Account, then Hidden members.';
+
+  @override
+  String get hide => 'Hide';
+
+  @override
+  String contentHidden(Object name) {
+    return 'Content from $name hidden';
+  }
+
+  @override
+  String get hiddenMembers => 'Hidden members';
+
+  @override
+  String get noHiddenMembers => 'You have not hidden any members.';
+
+  @override
+  String get closeWindow => 'Close';
+
+  @override
+  String get showAgain => 'Show';
+
+  @override
+  String get helpAndContact => 'Help and contact';
+
+  @override
+  String get helpMailSubject => 'Thoua: help';
+
+  @override
+  String get writeToUs => 'Write to us';
+
+  @override
+  String noMailAppWriteTo(Object address) {
+    return 'No mail app could be opened. Write to us at $address.';
+  }
+
+  @override
+  String get copyTheMessage => 'Copy the message';
+
+  @override
+  String get messageCopied => 'Message copied';
+
+  @override
+  String get meetingReport => 'Meeting report';
 }

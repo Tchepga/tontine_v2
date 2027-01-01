@@ -379,7 +379,6 @@
       "participants": {}
     }
   },
-  "editingIsNotAvailableYet": "Editing is not available yet",
   "confirmDeletion": "Confirm deletion",
   "doYouReallyWantToDeleteThe": "Do you really want to delete the event \"{title}\"?",
   "@doYouReallyWantToDeleteThe": {
@@ -1553,5 +1552,52 @@
   "pastChallenges": "Past challenges",
   "savingsChallenges": "Savings challenges",
   "enableSavingsChallenges": "Offer savings challenges",
-  "savingsChallengesExplanation": "The committee starts a challenge, each member chooses whether to join and ticks what they have saved. The tontine balance does not change."
+  "savingsChallengesExplanation": "The committee starts a challenge, each member chooses whether to join and ticks what they have saved. The tontine balance does not change.",
+  "reportContent": "Report this content",
+  "whyReportThisContent": "Why are you reporting this?",
+  "reasonOffensive": "Offensive content",
+  "reasonHarassment": "Harassment",
+  "reasonFalse": "False or misleading",
+  "reasonOther": "Other",
+  "reportMailSubject": "Thoua: report content",
+  "reportMailBody": "Type: {type}\nContent no. {contentId}\nTontine no. {tontineId}\nReason: {reason}\n\nDetails (optional):\n",
+  "@reportMailBody": {
+    "placeholders": {
+      "type": {},
+      "contentId": {},
+      "tontineId": {},
+      "reason": {}
+    }
+  },
+  "hideThisMembersContent": "Hide this member's content",
+  "hideContentOf": "Hide content from {name}?",
+  "@hideContentOf": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "hideContentDetails": "You will no longer see their events or reports on this device. Payments and the treasury stay visible.\n\nTo undo: Account, then Hidden members.",
+  "hide": "Hide",
+  "contentHidden": "Content from {name} hidden",
+  "@contentHidden": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "hiddenMembers": "Hidden members",
+  "noHiddenMembers": "You have not hidden any members.",
+  "closeWindow": "Close",
+  "showAgain": "Show",
+  "helpAndContact": "Help and contact",
+  "helpMailSubject": "Thoua: help",
+  "writeToUs": "Write to us",
+  "noMailAppWriteTo": "No mail app could be opened. Write to us at {address}.",
+  "@noMailAppWriteTo": {
+    "placeholders": {
+      "address": {}
+    }
+  },
+  "copyTheMessage": "Copy the message",
+  "messageCopied": "Message copied",
+  "meetingReport": "Meeting report"
 }
