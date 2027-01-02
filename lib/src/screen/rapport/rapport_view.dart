@@ -1,7 +1,6 @@
 import '../../localization/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:logging/logging.dart';
-import 'package:open_file/open_file.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_quill/flutter_quill.dart';
 import '../../providers/models/rapport_meeting.dart';
@@ -26,6 +25,7 @@ import '../../utils/dialog_utils.dart';
 import '../../widgets/tontine_closed_banner.dart';
 import '../../services/hidden_members.dart';
 import '../../widgets/content_actions.dart';
+import 'widgets/rapport_attachment.dart';
 
 class RapportView extends StatefulWidget {
   static const routeName = '/rapport';
@@ -834,7 +834,7 @@ class _RapportViewState extends State<RapportView>
                               color: AppColors.primary.withValues(alpha: 0.3)),
                         ),
                         child: InkWell(
-                          onTap: () => _downloadAttachment(rapport.id, context),
+                          onTap: () => showRapportAttachment(context, rapport.id),
                           child: Row(
                             children: [
                               const Icon(Icons.attachment,
@@ -929,7 +929,7 @@ class _RapportViewState extends State<RapportView>
               ),
               if (rapport.attachmentFilename != null)
                 IconButton(
-                  onPressed: () => _downloadAttachment(rapport.id, context),
+                  onPressed: () => showRapportAttachment(context, rapport.id),
                   icon: const Icon(Icons.download),
                   tooltip: l10n.download,
                 ),
@@ -1255,34 +1255,6 @@ class _RapportViewState extends State<RapportView>
       messenger.showSnackBar(
         SnackBar(
           content: Text(l10n.deletionFailed3(errorText(e))),
-          backgroundColor: AppColors.error,
-          behavior: SnackBarBehavior.fixed,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(8),
-          ),
-        ),
-      );
-    }
-  }
-
-  Future<void> _downloadAttachment(int rapportId, BuildContext context) async {
-    final tontineProvider =
-        Provider.of<TontineProvider>(context, listen: false);
-    try {
-      final file = await tontineProvider.downloadRapportAttachment(
-          tontineProvider.currentTontine!.id, rapportId);
-      if (!context.mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.downloadComplete)),
-      );
-      if (file != null) {
-        OpenFile.open(file.path);
-      }
-    } catch (e) {
-      if (!context.mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(l10n.downloadFailed),
           backgroundColor: AppColors.error,
           behavior: SnackBarBehavior.fixed,
           shape: RoundedRectangleBorder(

@@ -1487,6 +1487,26 @@ class AppLocalizationsEn extends AppLocalizations {
   String get downloadFailed => 'Download failed';
 
   @override
+  String get openTheFile => 'Open';
+
+  @override
+  String get saveOnThePhone => 'Save on the phone';
+
+  @override
+  String get shareTheFile => 'Share';
+
+  @override
+  String get fileSaved => 'File saved';
+
+  @override
+  String get noAppToOpenTheFile =>
+      'No app could open this file. Save it or share it.';
+
+  @override
+  String get downloadFailedTryAgain =>
+      'Download failed. Check your connection, then try again.';
+
+  @override
   String get chooseTheLanguage => 'Choose the language';
 
   @override

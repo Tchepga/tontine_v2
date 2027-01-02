@@ -1497,6 +1497,26 @@ class AppLocalizationsFr extends AppLocalizations {
   String get downloadFailed => 'Erreur lors du téléchargement';
 
   @override
+  String get openTheFile => 'Ouvrir';
+
+  @override
+  String get saveOnThePhone => 'Enregistrer sur le téléphone';
+
+  @override
+  String get shareTheFile => 'Partager';
+
+  @override
+  String get fileSaved => 'Fichier enregistré';
+
+  @override
+  String get noAppToOpenTheFile =>
+      'Aucune application n\'a pu ouvrir ce fichier. Enregistrez-le ou partagez-le.';
+
+  @override
+  String get downloadFailedTryAgain =>
+      'Téléchargement impossible. Vérifiez votre connexion, puis réessayez.';
+
+  @override
   String get chooseTheLanguage => 'Choisir la langue';
 
   @override

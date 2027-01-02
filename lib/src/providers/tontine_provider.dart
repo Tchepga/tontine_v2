@@ -701,15 +701,9 @@ class TontineProvider extends ChangeNotifier {
     }
   }
 
-  Future<File?> downloadRapportAttachment(int tontineId, int rapportId) async {
-    try {
-      return await _tontineService.downloadRapportAttachment(
-          tontineId, rapportId);
-    } catch (e) {
-      _logger.severe('Error downloading attachment: $e');
-      return null;
-    }
-  }
+  /// L'erreur remonte : l'écran doit la montrer et proposer de réessayer.
+  Future<File> downloadRapportAttachment(int tontineId, int rapportId) =>
+      _tontineService.downloadRapportAttachment(tontineId, rapportId);
 
   Future<void> removeMemberFromTontine(int tontineId, int memberId,
       {MemberReportDto? report}) async {

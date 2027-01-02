@@ -40,6 +40,18 @@ import '../../providers/models/closure_summary.dart';
 /// [shared] : le motif avertit aussi les autres tontines.
 typedef MemberReports = ({bool shared, List<MemberReport> items});
 
+/// Nom du fichier joint, sans l'horodatage ajouté par le serveur ni chemin.
+String attachmentName(String? disposition) {
+  final name = RegExp(r'filename="?([^";]+)"?')
+      .firstMatch(disposition ?? '')
+      ?.group(1)
+      ?.split(RegExp(r'[/\\]'))
+      .last
+      .replaceFirst(RegExp(r'^\d{13}-'), '')
+      .trim();
+  return name == null || name.isEmpty ? 'rapport' : name;
+}
+
 class PaginatedDeposits {
   final List<Deposit> items;
   final int total;
@@ -674,28 +686,10 @@ class TontineService {
       throw Exception(l10n.somethingWentWrongPleaseTryAgain);
     }
 
-    try {
-      // Récupérer le nom du fichier depuis les headers
-      final disposition = response.headers['content-disposition'];
-      final filename = disposition != null
-          ? disposition.split('filename=')[1].replaceAll('"', '')
-          : 'downloaded_file';
-
-      // Obtenir le répertoire de téléchargement
-      final dir = await getApplicationDocumentsDirectory();
-      final filePath = '${dir.path}/$filename';
-
-      // Écrire le fichier
-      final file = File(filePath);
-      await file.writeAsBytes(response.bodyBytes);
-      return file;
-
-      // Ouvrir le fichier
-      // await FileSaver.instance.saveFile(name: filename, bytes: response.bodyBytes);
-    } catch (e) {
-      _logger.severe('Error saving file: $e');
-      rethrow;
-    }
+    final dir = await getTemporaryDirectory();
+    final file = File(
+        '${dir.path}/${attachmentName(response.headers['content-disposition'])}');
+    return file.writeAsBytes(response.bodyBytes, flush: true);
   }
 
   Future<void> removeMemberFromTontine(int tontineId, int memberId) async {
