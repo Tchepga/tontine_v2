@@ -658,6 +658,12 @@
   },
   "downloadComplete": "Download complete",
   "downloadFailed": "Download failed",
+  "openTheFile": "Open",
+  "saveOnThePhone": "Save on the phone",
+  "shareTheFile": "Share",
+  "fileSaved": "File saved",
+  "noAppToOpenTheFile": "No app could open this file. Save it or share it.",
+  "downloadFailedTryAgain": "Download failed. Check your connection, then try again.",
   "chooseTheLanguage": "Choose the language",
   "selectYourPreferredLanguage": "Select your preferred language",
   "unableToCreateTheEventHttp": "Unable to create the event (HTTP {statusCode})",
@@ -1617,5 +1623,13 @@
   },
   "copyTheMessage": "Copy the message",
   "messageCopied": "Message copied",
-  "meetingReport": "Meeting report"
+  "meetingReport": "Meeting report",
+  "seriousReportsSharedNote": "Only serious facts count in the warning shown to presidents of other tontines: unpaid contribution, broken rules, suspension or removal. Withdraw the report as soon as the problem is solved.",
+  "anotherCommitteeMemberMustAnswer": "Another committee member must answer this contestation.",
+  "askThoua": "Ask Thoua to decide",
+  "appealNote": "Thoua will read your explanation and decide. Until then, other tontines are no longer warned. You can ask only once.",
+  "appealPending": "Thoua is reviewing your request: other tontines are not warned in the meantime.",
+  "appealRejected": "Upheld by Thoua",
+  "profileNotChecked": "Profile not checked",
+  "tooManyProfileChecks": "You have checked too many profiles in 24 hours. Try again tomorrow, or add this person without a check."
 }

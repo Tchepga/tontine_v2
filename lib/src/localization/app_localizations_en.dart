@@ -1487,6 +1487,26 @@ class AppLocalizationsEn extends AppLocalizations {
   String get downloadFailed => 'Download failed';
 
   @override
+  String get openTheFile => 'Open';
+
+  @override
+  String get saveOnThePhone => 'Save on the phone';
+
+  @override
+  String get shareTheFile => 'Share';
+
+  @override
+  String get fileSaved => 'File saved';
+
+  @override
+  String get noAppToOpenTheFile =>
+      'No app could open this file. Save it or share it.';
+
+  @override
+  String get downloadFailedTryAgain =>
+      'Download failed. Check your connection, then try again.';
+
+  @override
   String get chooseTheLanguage => 'Choose the language';
 
   @override
@@ -3018,4 +3038,33 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get meetingReport => 'Meeting report';
+
+  @override
+  String get seriousReportsSharedNote =>
+      'Only serious facts count in the warning shown to presidents of other tontines: unpaid contribution, broken rules, suspension or removal. Withdraw the report as soon as the problem is solved.';
+
+  @override
+  String get anotherCommitteeMemberMustAnswer =>
+      'Another committee member must answer this contestation.';
+
+  @override
+  String get askThoua => 'Ask Thoua to decide';
+
+  @override
+  String get appealNote =>
+      'Thoua will read your explanation and decide. Until then, other tontines are no longer warned. You can ask only once.';
+
+  @override
+  String get appealPending =>
+      'Thoua is reviewing your request: other tontines are not warned in the meantime.';
+
+  @override
+  String get appealRejected => 'Upheld by Thoua';
+
+  @override
+  String get profileNotChecked => 'Profile not checked';
+
+  @override
+  String get tooManyProfileChecks =>
+      'You have checked too many profiles in 24 hours. Try again tomorrow, or add this person without a check.';
 }

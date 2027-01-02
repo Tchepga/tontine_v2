@@ -29,19 +29,24 @@ class _MyReportsSectionState extends State<MyReportsSection> {
     if (mounted) setState(() => _reports = reports);
   }
 
-  Future<void> _contest(MyReport report) async {
+  Future<void> _write(MyReport report) async {
     final sent = await showDialog<bool>(
       context: context,
-      builder: (_) => _ContestDialog(report.id),
+      builder: (_) => _ContestDialog(report),
     );
     if (sent == true) await _load();
   }
 
   String _status(MyReport r) {
     if (r.contested && !r.maintained) return l10n.contestationPending;
+    if (r.appealed && !r.appealRejected) return l10n.appealPending;
     final shared = l10n.reportSharedBetween(
         formatDate(r.shareFrom), formatDate(r.shareUntil));
-    return r.maintained ? '${l10n.reportMaintained}\n$shared' : shared;
+    return [
+      if (r.maintained) l10n.reportMaintained,
+      if (r.appealRejected) l10n.appealRejected,
+      shared,
+    ].join('\n');
   }
 
   @override
@@ -64,12 +69,14 @@ class _MyReportsSectionState extends State<MyReportsSection> {
                   _status(r),
                 ].join('\n')),
               ),
-              if (!r.contested)
+              if (!r.contested || r.maintained && !r.appealed)
                 Align(
                   alignment: Alignment.centerLeft,
                   child: OutlinedButton(
-                    onPressed: () => _contest(r),
-                    child: Text(l10n.contestReport),
+                    onPressed: () => _write(r),
+                    child: Text(r.maintained
+                        ? l10n.askThoua
+                        : l10n.contestReport),
                   ),
                 ),
             ],
@@ -80,9 +87,10 @@ class _MyReportsSectionState extends State<MyReportsSection> {
   }
 }
 
+/// Contestation auprès du bureau ou, s'il maintient, recours auprès de Thoua.
 class _ContestDialog extends StatefulWidget {
-  final int reportId;
-  const _ContestDialog(this.reportId);
+  final MyReport report;
+  const _ContestDialog(this.report);
 
   @override
   State<_ContestDialog> createState() => _ContestDialogState();
@@ -110,9 +118,10 @@ class _ContestDialogState extends State<_ContestDialog> {
       _error = null;
     });
     try {
-      await context
-          .read<TontineProvider>()
-          .contestReport(widget.reportId, message);
+      final provider = context.read<TontineProvider>();
+      await (widget.report.maintained
+          ? provider.appealReport(widget.report.id, message)
+          : provider.contestReport(widget.report.id, message));
       if (mounted) Navigator.pop(context, true);
     } catch (e) {
       if (mounted) {
@@ -126,13 +135,16 @@ class _ContestDialogState extends State<_ContestDialog> {
 
   @override
   Widget build(BuildContext context) => AlertDialog(
-        title: Text(l10n.contestReport),
+        title: Text(
+            widget.report.maintained ? l10n.askThoua : l10n.contestReport),
         scrollable: true,
         content: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           spacing: 12,
           children: [
-            Text(l10n.contestationNote),
+            Text(widget.report.maintained
+                ? l10n.appealNote
+                : l10n.contestationNote),
             TextField(
               controller: _message,
               maxLength: 500,

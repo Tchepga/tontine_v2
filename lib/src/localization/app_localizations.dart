@@ -2719,6 +2719,42 @@ abstract class AppLocalizations {
   /// **'Download failed'**
   String get downloadFailed;
 
+  /// No description provided for @openTheFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get openTheFile;
+
+  /// No description provided for @saveOnThePhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Save on the phone'**
+  String get saveOnThePhone;
+
+  /// No description provided for @shareTheFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get shareTheFile;
+
+  /// No description provided for @fileSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'File saved'**
+  String get fileSaved;
+
+  /// No description provided for @noAppToOpenTheFile.
+  ///
+  /// In en, this message translates to:
+  /// **'No app could open this file. Save it or share it.'**
+  String get noAppToOpenTheFile;
+
+  /// No description provided for @downloadFailedTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Download failed. Check your connection, then try again.'**
+  String get downloadFailedTryAgain;
+
   /// No description provided for @chooseTheLanguage.
   ///
   /// In en, this message translates to:
@@ -5199,6 +5235,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Meeting report'**
   String get meetingReport;
+
+  /// No description provided for @seriousReportsSharedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Only serious facts count in the warning shown to presidents of other tontines: unpaid contribution, broken rules, suspension or removal. Withdraw the report as soon as the problem is solved.'**
+  String get seriousReportsSharedNote;
+
+  /// No description provided for @anotherCommitteeMemberMustAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Another committee member must answer this contestation.'**
+  String get anotherCommitteeMemberMustAnswer;
+
+  /// No description provided for @askThoua.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask Thoua to decide'**
+  String get askThoua;
+
+  /// No description provided for @appealNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Thoua will read your explanation and decide. Until then, other tontines are no longer warned. You can ask only once.'**
+  String get appealNote;
+
+  /// No description provided for @appealPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Thoua is reviewing your request: other tontines are not warned in the meantime.'**
+  String get appealPending;
+
+  /// No description provided for @appealRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Upheld by Thoua'**
+  String get appealRejected;
+
+  /// No description provided for @profileNotChecked.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile not checked'**
+  String get profileNotChecked;
+
+  /// No description provided for @tooManyProfileChecks.
+  ///
+  /// In en, this message translates to:
+  /// **'You have checked too many profiles in 24 hours. Try again tomorrow, or add this person without a check.'**
+  String get tooManyProfileChecks;
 }
 
 class _AppLocalizationsDelegate

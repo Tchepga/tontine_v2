@@ -20,6 +20,9 @@ enum ReportReason {
         ReportReason.SANCTION => l10n.penalty,
       };
 
+  /// Comme dans l'API : assez grave pour avertir d'autres tontines.
+  bool get isSerious => this == UNPAID || this == RULES || this == SANCTION;
+
   static ReportReason parse(Object? name) =>
       ReportReason.values.firstWhere((r) => r.name == name,
           orElse: () => ReportReason.OTHER);
@@ -34,10 +37,14 @@ class MemberWarning {
   final bool excluded;
   final bool sanctioned;
 
-  const MemberWarning(
-      {this.reports = 0, this.excluded = false, this.sanctioned = false});
+  /// Trop de vérifications aujourd'hui : le profil n'a pas été vérifié.
+  final bool limited;
 
-  bool get isEmpty => reports == 0 && !excluded && !sanctioned;
+  const MemberWarning(
+      {this.reports = 0, this.excluded = false, this.sanctioned = false,
+      this.limited = false});
+
+  bool get isEmpty => reports == 0 && !excluded && !sanctioned && !limited;
 
   factory MemberWarning.fromJson(Map<String, dynamic> json) => MemberWarning(
         reports: json['reports'] ?? 0,
@@ -56,6 +63,8 @@ class MyReport {
   final DateTime shareUntil;
   final bool contested;
   final bool maintained;
+  final bool appealed;
+  final bool appealRejected;
   final String tontineTitle;
 
   MyReport({
@@ -67,6 +76,8 @@ class MyReport {
     required this.shareUntil,
     this.contested = false,
     this.maintained = false,
+    this.appealed = false,
+    this.appealRejected = false,
     required this.tontineTitle,
   });
 
@@ -79,6 +90,8 @@ class MyReport {
         shareUntil: _date(json['shareUntil'])!,
         contested: json['contestedAt'] != null,
         maintained: json['maintainedAt'] != null,
+        appealed: json['appealedAt'] != null,
+        appealRejected: json['appealRejectedAt'] != null,
         tontineTitle: json['tontineTitle'] ?? '',
       );
 }
