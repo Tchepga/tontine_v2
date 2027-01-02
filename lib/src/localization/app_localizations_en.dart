@@ -2745,6 +2745,195 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sanctionedElsewhere => 'Penalty in a tontine';
 
   @override
+  String get savingsChallenge => 'Savings challenge';
+
+  @override
+  String get savingsChallengeIntro =>
+      'Choose an amount and a rhythm. Everyone saves on their own, ticks their steps and sees how the group is doing.';
+
+  @override
+  String get startAChallenge => 'Start a challenge';
+
+  @override
+  String get startTheChallenge => 'Start the challenge';
+
+  @override
+  String get challengeName => 'Challenge name';
+
+  @override
+  String get challengeNameNeeded => 'Give the challenge a name';
+
+  @override
+  String get everyWeek => 'Every week';
+
+  @override
+  String get everyMonth => 'Every month';
+
+  @override
+  String get firstWeekAmount => 'Amount for the first week';
+
+  @override
+  String get firstMonthAmount => 'Amount for the first month';
+
+  @override
+  String get addedEachWeek => 'Added each week';
+
+  @override
+  String get addedEachMonth => 'Added each month';
+
+  @override
+  String get zeroKeepsTheSameAmount => '0 to keep the same amount throughout';
+
+  @override
+  String get numberOfWeeks => 'Number of weeks';
+
+  @override
+  String get numberOfMonths => 'Number of months';
+
+  @override
+  String get between2And52 => 'Between 2 and 52';
+
+  @override
+  String challengePreview(Object last, Object goal) {
+    return 'Last amount: $last. Goal for each person: $goal.';
+  }
+
+  @override
+  String get savingsStayWithMembers =>
+      'Everyone keeps their own money. Nothing is added to the tontine balance.';
+
+  @override
+  String youSavedOf(Object saved, Object goal) {
+    return 'You have saved $saved of $goal';
+  }
+
+  @override
+  String savingsParticipants(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count participants',
+      one: '1 participant',
+      zero: 'No one has joined yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get challengeStopped => 'Stopped';
+
+  @override
+  String get challengeFinished => 'Finished';
+
+  @override
+  String startsOn(Object date) {
+    return 'Starts on $date';
+  }
+
+  @override
+  String weekOf(int step, int count) {
+    return 'Week $step of $count';
+  }
+
+  @override
+  String monthOf(int step, int count) {
+    return 'Month $step of $count';
+  }
+
+  @override
+  String weekNumber(int step) {
+    return 'Week $step';
+  }
+
+  @override
+  String monthNumber(int step) {
+    return 'Month $step';
+  }
+
+  @override
+  String fromDate(Object date) {
+    return 'from $date';
+  }
+
+  @override
+  String get noChallengeYet => 'No challenge yet.';
+
+  @override
+  String sameEachWeek(Object amount) {
+    return '$amount every week';
+  }
+
+  @override
+  String sameEachMonth(Object amount) {
+    return '$amount every month';
+  }
+
+  @override
+  String growsEachWeek(Object amount, Object more) {
+    return '$amount the first week, then $more more each week';
+  }
+
+  @override
+  String growsEachMonth(Object amount, Object more) {
+    return '$amount the first month, then $more more each month';
+  }
+
+  @override
+  String goalForEach(Object goal) {
+    return 'Goal for each person: $goal';
+  }
+
+  @override
+  String get joinTheChallenge => 'Join';
+
+  @override
+  String get joiningShowsYourProgress =>
+      'If you join, the tontine members will see the steps you tick and the matching total.';
+
+  @override
+  String get leaveTheChallenge => 'Leave the challenge';
+
+  @override
+  String get leaveChallengeQuestion =>
+      'Leave the challenge? Your ticked steps will be erased.';
+
+  @override
+  String get stopTheChallenge => 'Stop the challenge';
+
+  @override
+  String get stopChallengeQuestion =>
+      'Stop the challenge for the whole group? Progress stays visible, but no one can tick any more steps.';
+
+  @override
+  String get mySavings => 'My savings';
+
+  @override
+  String nextAmountOn(Object amount, Object date) {
+    return 'Next: $amount on $date';
+  }
+
+  @override
+  String get everyonesProgress => 'Everyone’s progress';
+
+  @override
+  String savedInSteps(Object amount, int done, int count) {
+    return '$amount (steps ticked: $done of $count)';
+  }
+
+  @override
+  String get pastChallenges => 'Past challenges';
+
+  @override
+  String get savingsChallenges => 'Savings challenges';
+
+  @override
+  String get enableSavingsChallenges => 'Offer savings challenges';
+
+  @override
+  String get savingsChallengesExplanation =>
+      'The committee starts a challenge, each member chooses whether to join and ticks what they have saved. The tontine balance does not change.';
+
+  @override
   String get reportContent => 'Report this content';
 
   @override

@@ -32,6 +32,7 @@ import 'casflow/open_deposit_form.dart';
 import 'casflow/widgets/pot_handover.dart';
 import 'event/event_view.dart';
 import 'rapport/rapport_view.dart';
+import 'savings/savings_challenge_card.dart';
 import 'tontine/select_tontine_view.dart';
 
 const _bodyStyle = TextStyle(fontSize: 15, color: AppColors.textSecondary);
@@ -70,6 +71,7 @@ class _DashboardViewState extends State<DashboardView>
     await Future.wait([
       provider.loadHomeDeposits(),
       provider.loadDistributions(),
+      provider.loadSavingsChallenges(),
       context.read<EventProvider>().loadEvents(tontine.id),
     ]);
   }
@@ -216,6 +218,8 @@ class _DashboardViewState extends State<DashboardView>
                     if (tontine.config.parts?.isNotEmpty ?? false)
                       _PayoutOrder(tontine, summary, memberId,
                           provider.distributions, canRecordPot),
+                    if (tontine.config.savingsChallengeEnabled ?? false)
+                      SavingsChallengeCard(tontine, memberId),
                     // Le prochain événement ne dépend pas des versements.
                     _Links(nextUpcomingEvent(events, DateTime.now())),
                   ],

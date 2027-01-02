@@ -39,6 +39,7 @@ class CreateConfigTontineDto {
   final bool? reminderMissingDepositsEnabled;
   final int? reminderDaysBefore;
   final bool? potDistributionEnabled;
+  final bool? savingsChallengeEnabled;
 
   /// `null` : réglages du fonds non envoyés, une ancienne API les refuserait.
   final bool? fundEnabled;
@@ -59,6 +60,7 @@ class CreateConfigTontineDto {
     this.reminderMissingDepositsEnabled,
     this.reminderDaysBefore,
     this.potDistributionEnabled,
+    this.savingsChallengeEnabled,
     this.fundEnabled,
     this.contributionPerShare,
     this.fundPerShare,
@@ -86,6 +88,7 @@ class CreateConfigTontineDto {
         'reminderDaysBefore': ?reminderDaysBefore,
       },
       'potDistributionEnabled': ?potDistributionEnabled,
+      'savingsChallengeEnabled': ?savingsChallengeEnabled,
       if (parts != null) 'parts': parts!.map((part) => part.toJson()).toList(),
     };
   }

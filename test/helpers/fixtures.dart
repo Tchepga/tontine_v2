@@ -58,6 +58,7 @@ Tontine makeTontine({
   bool? reminders,
   int reminderDaysBefore = 3,
   bool? potDistributionEnabled,
+  bool? savingsChallengeEnabled,
 }) {
   return Tontine(
     id: id,
@@ -73,6 +74,7 @@ Tontine makeTontine({
       reminderMissingDepositsEnabled: reminders,
       reminderDaysBefore: reminderDaysBefore,
       potDistributionEnabled: potDistributionEnabled,
+      savingsChallengeEnabled: savingsChallengeEnabled,
     ),
     cashFlow: CashFlow(
       id: 1,

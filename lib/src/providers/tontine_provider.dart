@@ -15,6 +15,7 @@ import 'models/auction.dart';
 import 'models/enum/role.dart';
 import 'models/member_report.dart';
 import 'models/pot_distribution.dart';
+import 'models/savings_challenge.dart';
 import 'models/member_contribution.dart';
 import 'models/closure_summary.dart';
 import 'models/enum/tontine_status.dart';
@@ -26,6 +27,7 @@ import '../screen/services/dto/tontine_dto.dart';
 import '../screen/services/dto/auction_dto.dart';
 import '../screen/services/dto/member_report_dto.dart';
 import '../screen/services/dto/pot_distribution_dto.dart';
+import '../screen/services/dto/savings_challenge_dto.dart';
 import '../screen/services/dto/closure_dto.dart';
 import '../screen/services/tontine_service.dart';
 import '../screen/services/member_service.dart';
@@ -79,6 +81,7 @@ class TontineProvider extends ChangeNotifier {
   static const _depositsPageSize = 100;
   List<Auction> _auctions = [];
   List<PotDistribution> _distributions = [];
+  List<SavingsChallenge>? _savingsChallenges;
   MemberReports? _memberReports;
   List<MemberContribution> _contributions = [];
   Tontine? _currentTontine;
@@ -111,6 +114,9 @@ class TontineProvider extends ChangeNotifier {
   bool get contributionsError => _contributionsError;
   List<Auction> get auctions => _auctions;
   List<PotDistribution> get distributions => _distributions;
+
+  /// Du plus récent au plus ancien. `null` s'ils ne sont pas chargés.
+  List<SavingsChallenge>? get savingsChallenges => _savingsChallenges;
 
   /// Signalements en cours. `null` hors du bureau ou avec une ancienne API.
   List<MemberReport>? get memberReports => _memberReports?.items;
@@ -389,6 +395,7 @@ class TontineProvider extends ChangeNotifier {
     try {
       if (_currentTontine?.id != tontine.id) {
         _distributions = [];
+        _savingsChallenges = null;
         _memberReports = null;
         _resetRelatedProviders(
           eventProvider: eventProvider,
@@ -439,6 +446,7 @@ class TontineProvider extends ChangeNotifier {
     _resetDepositsState();
     _auctions = [];
     _distributions = [];
+    _savingsChallenges = null;
     _memberReports = null;
     _contributions = [];
     _parts.clear();
@@ -896,6 +904,49 @@ class TontineProvider extends ChangeNotifier {
       int tontineId, CreatePotDistributionDto dto) async {
     await _tontineService.createDistribution(tontineId, dto);
     await _reloadAfterDistribution();
+  }
+
+  // ─────────────────────────────────────────────────────────────────────────────
+  // Défis d'épargne
+  // ─────────────────────────────────────────────────────────────────────────────
+
+  /// Ne demande rien si la tontine ne les a pas activés.
+  Future<void> loadSavingsChallenges() async {
+    final tontine = currentTontine;
+    if (!(tontine?.config.savingsChallengeEnabled ?? false)) return;
+    try {
+      await _applySavings(
+          tontine!.id, _tontineService.getSavingsChallenges(tontine.id));
+    } catch (e) {
+      _logger.severe('Error loading savings challenges: $e');
+    }
+  }
+
+  Future<void> createSavingsChallenge(
+          int tontineId, CreateSavingsChallengeDto dto) =>
+      _applySavings(
+          tontineId, _tontineService.createSavingsChallenge(tontineId, dto));
+
+  Future<void> stopSavingsChallenge(int tontineId, int id) => _applySavings(
+      tontineId, _tontineService.stopSavingsChallenge(tontineId, id));
+
+  Future<void> joinSavingsChallenge(int tontineId, int id) => _applySavings(
+      tontineId, _tontineService.joinSavingsChallenge(tontineId, id));
+
+  Future<void> leaveSavingsChallenge(int tontineId, int id) => _applySavings(
+      tontineId, _tontineService.leaveSavingsChallenge(tontineId, id));
+
+  Future<void> setSavingsStep(int tontineId, int id, int step, bool done) =>
+      _applySavings(tontineId,
+          _tontineService.setSavingsStep(tontineId, id, step, done));
+
+  /// La réponse est ignorée si une autre tontine a été choisie entre-temps.
+  Future<void> _applySavings(
+      int tontineId, Future<List<SavingsChallenge>> request) async {
+    final challenges = await request;
+    if (currentTontine?.id != tontineId) return;
+    _savingsChallenges = challenges;
+    notifyListeners();
   }
 
   // ─────────────────────────────────────────────────────────────────────────────
