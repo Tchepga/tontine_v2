@@ -1,8 +1,10 @@
 name: 🍎 iOS → TestFlight
 
-# Démarre sur un push vers master, après une publication Play réussie
-# (codemagic.yaml → android-deploy → « Lancer TestFlight sur GitHub »),
-# ou à la main : Actions → ce workflow → Run workflow.
+# En pause depuis le 2 janvier 2027 : aucun envoi automatique à Apple.
+# Seulement à la main : Actions → ce workflow → Run workflow.
+# Pour reprendre, remettre sous « on: » :
+#   push: { branches: [master] }
+#   repository_dispatch: { types: [android-deployed] }
 #
 # Secrets à créer sur l'autre ordinateur.
 # GitHub → Settings → Secrets and variables → Actions :
@@ -18,11 +20,6 @@ name: 🍎 iOS → TestFlight
 # La clé API Apple doit avoir le rôle Admin ou App Manager.
 # L'app fr.devcoorp.thoua (équipe 8242X8X39V) doit déjà exister dans App Store Connect.
 on:
-  push:
-    branches:
-      - master
-  repository_dispatch:
-    types: [android-deployed]
   workflow_dispatch:
 
 env:

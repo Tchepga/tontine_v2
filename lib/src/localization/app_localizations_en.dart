@@ -1861,7 +1861,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noChangesWillBePossibleTheHistory =>
-      '• No changes will be possible\n• The history stays available\n• You can restart a new tontine from the settings';
+      '• No changes will be possible\n• The history stays available\n• You can restart a new tontine from the settings\n• A closing report will be created in \"Reports\"';
 
   @override
   String get close => 'Close';
@@ -1871,6 +1871,49 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tontineClosedReadOnly => 'Tontine closed — read only';
+
+  @override
+  String get tontineClosedReportReady =>
+      'Tontine closed. The closing report is in \"Reports\".';
+
+  @override
+  String get beforeTheStart => 'Before the start';
+
+  @override
+  String get beforeTheStartExplanation =>
+      'Keep a record of the money returned before this tontine started, even to people who have left. It changes neither the balance nor the shares.';
+
+  @override
+  String get totalBeforeWithdrawals => 'Total before withdrawals';
+
+  @override
+  String withdrawalOf(Object name) {
+    return 'Withdrawal: $name';
+  }
+
+  @override
+  String get startingAmount => 'Starting amount';
+
+  @override
+  String get withdrawnBy => 'Withdrawn by';
+
+  @override
+  String get removeThisWithdrawal => 'Remove this withdrawal';
+
+  @override
+  String get addAWithdrawal => 'Add a withdrawal';
+
+  @override
+  String get withdrawalsExceedTotal => 'Withdrawals exceed the total.';
+
+  @override
+  String get eraseThisHistory => 'Erase this history';
+
+  @override
+  String get changesSaved => 'Changes saved';
+
+  @override
+  String get openTheReports => 'Open the reports';
 
   @override
   String get restartTheTontine => 'Restart the tontine';

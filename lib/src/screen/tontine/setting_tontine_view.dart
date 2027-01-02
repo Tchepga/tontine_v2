@@ -23,6 +23,7 @@ import '../../widgets/app_header.dart';
 import '../../widgets/tontine_closed_banner.dart';
 import '../../theme/app_theme.dart';
 import '../dashboard_view.dart';
+import '../casflow/widgets/opening_history.dart';
 import '../services/dto/closure_dto.dart';
 import '../services/dto/tontine_dto.dart';
 import 'closure_summary_section.dart';
@@ -1096,14 +1097,16 @@ class _SettingTontineViewState extends State<SettingTontineView> {
     );
   }
 
+  /// [dialogContext] disparaît avec le dialogue : la suite utilise l'écran,
+  /// sinon l'attente resterait affichée.
   Future<void> _handleCloseTontine(
-    BuildContext context,
+    BuildContext dialogContext,
     TontineProvider tontineProvider,
     Tontine currentTontine,
   ) async {
     final messenger = ScaffoldMessenger.of(context);
     try {
-      Navigator.of(context).pop();
+      Navigator.of(dialogContext).pop();
       showAppDialog(
         context: context,
         barrierDismissible: false,
@@ -1112,7 +1115,7 @@ class _SettingTontineViewState extends State<SettingTontineView> {
             children: [
               CircularProgressIndicator(),
               SizedBox(width: 16),
-              Text(l10n.closing),
+              Expanded(child: Text(l10n.closing)),
             ],
           ),
         ),
@@ -1121,7 +1124,7 @@ class _SettingTontineViewState extends State<SettingTontineView> {
       await tontineProvider.closeTontine(currentTontine.id);
       await tontineProvider.loadTontines();
 
-      if (!context.mounted) return;
+      if (!mounted) return;
       Navigator.of(context).pop();
       setState(() {
         final updated = tontineProvider.currentTontine;
@@ -1130,12 +1133,12 @@ class _SettingTontineViewState extends State<SettingTontineView> {
 
       messenger.showSnackBar(
         SnackBar(
-          content: Text(l10n.tontineClosedReadOnly),
+          content: Text(l10n.tontineClosedReportReady),
           backgroundColor: AppColors.success,
         ),
       );
     } catch (e) {
-      if (!context.mounted) return;
+      if (!mounted) return;
       if (Navigator.of(context).canPop()) {
         Navigator.of(context).pop();
       }
@@ -1260,7 +1263,7 @@ class _SettingTontineViewState extends State<SettingTontineView> {
   }
 
   Future<void> _handleRestart(
-    BuildContext context,
+    BuildContext dialogContext,
     TontineProvider tontineProvider,
     Tontine closedTontine,
     String name,
@@ -1284,7 +1287,7 @@ class _SettingTontineViewState extends State<SettingTontineView> {
     final loanProvider = context.read<LoanProvider>();
     final notificationProvider = context.read<NotificationProvider>();
     try {
-      Navigator.of(context).pop();
+      Navigator.of(dialogContext).pop();
       showAppDialog(
         context: context,
         barrierDismissible: false,
@@ -1293,7 +1296,7 @@ class _SettingTontineViewState extends State<SettingTontineView> {
             children: [
               CircularProgressIndicator(),
               SizedBox(width: 16),
-              Text(l10n.creationInProgress),
+              Expanded(child: Text(l10n.creationInProgress)),
             ],
           ),
         ),
@@ -1315,7 +1318,7 @@ class _SettingTontineViewState extends State<SettingTontineView> {
         notificationProvider: notificationProvider,
       );
 
-      if (!context.mounted) return;
+      if (!mounted) return;
       Navigator.of(context).pop();
       Navigator.of(context).pushNamedAndRemoveUntil(
         DashboardView.routeName,
@@ -1329,7 +1332,7 @@ class _SettingTontineViewState extends State<SettingTontineView> {
         ),
       );
     } catch (e) {
-      if (!context.mounted) return;
+      if (!mounted) return;
       if (Navigator.of(context).canPop()) {
         Navigator.of(context).pop();
       }
@@ -1551,11 +1554,11 @@ class _SettingTontineViewState extends State<SettingTontineView> {
     );
   }
 
-  Future<void> _handleDeactivateTontine(BuildContext context,
+  Future<void> _handleDeactivateTontine(BuildContext dialogContext,
       TontineProvider tontineProvider, Tontine currentTontine) async {
     final messenger = ScaffoldMessenger.of(context);
     try {
-      Navigator.of(context).pop(); // Fermer le dialog de confirmation
+      Navigator.of(dialogContext).pop(); // Fermer le dialog de confirmation
 
       // Afficher un indicateur de chargement
       showAppDialog(
@@ -1566,7 +1569,7 @@ class _SettingTontineViewState extends State<SettingTontineView> {
             children: [
               CircularProgressIndicator(),
               SizedBox(width: 16),
-              Text(l10n.deactivating),
+              Expanded(child: Text(l10n.deactivating)),
             ],
           ),
         ),
@@ -1574,11 +1577,11 @@ class _SettingTontineViewState extends State<SettingTontineView> {
 
       await tontineProvider.deactivateTontine(currentTontine.id);
 
-      if (!context.mounted) return;
+      if (!mounted) return;
       Navigator.of(context).pop(); // Fermer l'indicateur de chargement
 
       // Rediriger vers la sélection de tontine
-      if (!context.mounted) return;
+      if (!mounted) return;
       Navigator.of(context).pushNamedAndRemoveUntil(
         SelectTontineView.routeName,
         (route) => false,
@@ -1595,7 +1598,7 @@ class _SettingTontineViewState extends State<SettingTontineView> {
         ),
       );
     } catch (e) {
-      if (!context.mounted) return;
+      if (!mounted) return;
       Navigator.of(context).pop(); // Fermer l'indicateur de chargement
 
       messenger.showSnackBar(
@@ -1975,6 +1978,9 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                           tontineProvider, currentTontine),
                       const SizedBox(height: 16),
                       if (!isClosed && isPresident) ...[
+                        OpeningHistoryCard(
+                            tontine: currentTontine, canEdit: true),
+                        const SizedBox(height: 16),
                         _buildCloseTontineSection(
                             tontineProvider, currentTontine),
                         const SizedBox(height: 16),
