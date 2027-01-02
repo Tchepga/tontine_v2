@@ -32,6 +32,7 @@ import '../screen/services/dto/closure_dto.dart';
 import '../screen/services/tontine_service.dart';
 import '../screen/services/member_service.dart';
 import '../screen/services/auction_service.dart';
+import 'models/opening_history.dart';
 import 'models/rapport_meeting.dart';
 import 'package:get_storage/get_storage.dart';
 import 'models/part.dart';
@@ -497,6 +498,12 @@ class TontineProvider extends ChangeNotifier {
       _logger.severe('Error updating tontine: $e');
       rethrow;
     }
+  }
+
+  Future<void> saveOpeningHistory(
+      int tontineId, OpeningHistory? history) async {
+    await _tontineService.saveOpeningHistory(tontineId, history);
+    await getCurrentTontine();
   }
 
   Future<void> updateTontineConfig(

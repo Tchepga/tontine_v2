@@ -4,6 +4,7 @@ import 'enum/system_type.dart';
 import 'enum/currency.dart';
 import 'enum/tontine_status.dart';
 import 'member.dart';
+import 'opening_history.dart';
 import 'cashflow.dart';
 import 'event.dart';
 import 'rapport_meeting.dart';
@@ -234,6 +235,7 @@ class Tontine {
   final TontineStatus status;
   final int? parentTontineId;
   final DateTime? closedAt;
+  final OpeningHistory? openingHistory;
 
   Tontine({
     required this.id,
@@ -249,6 +251,7 @@ class Tontine {
     this.status = TontineStatus.ACTIVE,
     this.parentTontineId,
     this.closedAt,
+    this.openingHistory,
   });
 
   bool get isClosed => status == TontineStatus.CLOSED;
@@ -299,6 +302,7 @@ class Tontine {
       status: tontineStatusFromString(json['status']),
       parentTontineId: json['parentTontineId'] ?? json['parent_tontine_id'],
       closedAt: _parseDateTime(json['closedAt'] ?? json['closed_at']),
+      openingHistory: OpeningHistory.fromJson(json['openingHistory']),
     );
   }
 }

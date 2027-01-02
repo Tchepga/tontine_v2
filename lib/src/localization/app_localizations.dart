@@ -3364,7 +3364,7 @@ abstract class AppLocalizations {
   /// No description provided for @noChangesWillBePossibleTheHistory.
   ///
   /// In en, this message translates to:
-  /// **'• No changes will be possible\n• The history stays available\n• You can restart a new tontine from the settings'**
+  /// **'• No changes will be possible\n• The history stays available\n• You can restart a new tontine from the settings\n• A closing report will be created in \"Reports\"'**
   String get noChangesWillBePossibleTheHistory;
 
   /// No description provided for @close.
@@ -3384,6 +3384,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tontine closed — read only'**
   String get tontineClosedReadOnly;
+
+  /// No description provided for @tontineClosedReportReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Tontine closed. The closing report is in \"Reports\".'**
+  String get tontineClosedReportReady;
+
+  /// No description provided for @beforeTheStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Before the start'**
+  String get beforeTheStart;
+
+  /// No description provided for @beforeTheStartExplanation.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep a record of the money returned before this tontine started, even to people who have left. It changes neither the balance nor the shares.'**
+  String get beforeTheStartExplanation;
+
+  /// No description provided for @totalBeforeWithdrawals.
+  ///
+  /// In en, this message translates to:
+  /// **'Total before withdrawals'**
+  String get totalBeforeWithdrawals;
+
+  /// No description provided for @withdrawalOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdrawal: {name}'**
+  String withdrawalOf(Object name);
+
+  /// No description provided for @startingAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting amount'**
+  String get startingAmount;
+
+  /// No description provided for @withdrawnBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdrawn by'**
+  String get withdrawnBy;
+
+  /// No description provided for @removeThisWithdrawal.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this withdrawal'**
+  String get removeThisWithdrawal;
+
+  /// No description provided for @addAWithdrawal.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a withdrawal'**
+  String get addAWithdrawal;
+
+  /// No description provided for @withdrawalsExceedTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdrawals exceed the total.'**
+  String get withdrawalsExceedTotal;
+
+  /// No description provided for @eraseThisHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Erase this history'**
+  String get eraseThisHistory;
+
+  /// No description provided for @changesSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes saved'**
+  String get changesSaved;
+
+  /// No description provided for @openTheReports.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the reports'**
+  String get openTheReports;
 
   /// No description provided for @restartTheTontine.
   ///
