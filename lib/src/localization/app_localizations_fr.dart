@@ -3060,4 +3060,33 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get meetingReport => 'Rapport de réunion';
+
+  @override
+  String get seriousReportsSharedNote =>
+      'Seuls les faits graves comptent dans l’avertissement montré aux présidents d’autres tontines : impayé, non-respect des règles, suspension ou exclusion. Retirez le signalement dès que le problème est réglé.';
+
+  @override
+  String get anotherCommitteeMemberMustAnswer =>
+      'Un autre membre du bureau doit répondre à cette contestation.';
+
+  @override
+  String get askThoua => 'Demander à Thoua de trancher';
+
+  @override
+  String get appealNote =>
+      'Thoua lira votre explication et décidera. En attendant, les autres tontines ne sont plus averties. Vous pouvez le demander une seule fois.';
+
+  @override
+  String get appealPending =>
+      'Thoua examine votre demande : les autres tontines ne sont plus averties en attendant.';
+
+  @override
+  String get appealRejected => 'Maintenu par Thoua';
+
+  @override
+  String get profileNotChecked => 'Profil non vérifié';
+
+  @override
+  String get tooManyProfileChecks =>
+      'Vous avez vérifié trop de profils en 24 heures. Réessayez demain, ou ajoutez cette personne sans vérification.';
 }

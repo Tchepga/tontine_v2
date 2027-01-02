@@ -19,7 +19,9 @@ Future<bool> confirmReportedMember(BuildContext context, Member member) async {
     context: context,
     builder: (dialog) => AlertDialog(
       icon: const Icon(Icons.flag),
-      title: Text(l10n.memberReportedElsewhere(memberName(member))),
+      title: Text(warning.limited
+          ? l10n.profileNotChecked
+          : l10n.memberReportedElsewhere(memberName(member))),
       scrollable: true,
       content: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -29,8 +31,9 @@ Future<bool> confirmReportedMember(BuildContext context, Member member) async {
             if (warning.reports > 0) l10n.reportCount(warning.reports),
             if (warning.excluded) l10n.excludedElsewhere,
             if (warning.sanctioned) l10n.sanctionedElsewhere,
+            if (warning.limited) l10n.tooManyProfileChecks,
           ].join('\n')),
-          Text(l10n.warningNotVerified),
+          if (!warning.limited) Text(l10n.warningNotVerified),
         ],
       ),
       actions: [

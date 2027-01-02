@@ -732,6 +732,9 @@ class TontineService {
       final response = await client.get(Uri.parse(
           '$urlApi/tontine/$tontineId/member-warning/'
           '${Uri.encodeComponent(username)}'));
+      if (response.statusCode == 429) {
+        return const MemberWarning(limited: true);
+      }
       if (response.statusCode != 200) return const MemberWarning();
       return MemberWarning.fromJson(jsonDecode(response.body));
     } catch (e) {
@@ -760,6 +763,13 @@ class TontineService {
   Future<void> contestReport(int reportId, String message) async {
     _checkReport(await client.post(
       Uri.parse('$urlApi/my-report/$reportId/contest'),
+      body: jsonEncode({'message': message}),
+    ));
+  }
+
+  Future<void> appealReport(int reportId, String message) async {
+    _checkReport(await client.post(
+      Uri.parse('$urlApi/my-report/$reportId/appeal'),
       body: jsonEncode({'message': message}),
     ));
   }
