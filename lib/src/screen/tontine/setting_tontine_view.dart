@@ -23,6 +23,7 @@ import '../../widgets/app_header.dart';
 import '../../widgets/tontine_closed_banner.dart';
 import '../../theme/app_theme.dart';
 import '../dashboard_view.dart';
+import '../casflow/widgets/opening_history.dart';
 import '../services/dto/closure_dto.dart';
 import '../services/dto/tontine_dto.dart';
 import 'closure_summary_section.dart';
@@ -1977,6 +1978,9 @@ class _SettingTontineViewState extends State<SettingTontineView> {
                           tontineProvider, currentTontine),
                       const SizedBox(height: 16),
                       if (!isClosed && isPresident) ...[
+                        OpeningHistoryCard(
+                            tontine: currentTontine, canEdit: true),
+                        const SizedBox(height: 16),
                         _buildCloseTontineSection(
                             tontineProvider, currentTontine),
                         const SizedBox(height: 16),

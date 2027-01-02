@@ -12,6 +12,7 @@ import '../../providers/models/enum/status_deposit.dart';
 import '../../providers/models/tontine.dart';
 import '../../providers/models/event.dart';
 import '../../providers/models/sanction.dart';
+import '../../providers/models/opening_history.dart';
 import '../../providers/models/rapport_meeting.dart';
 import '../../providers/models/enum/role.dart';
 import '../../providers/models/pot_distribution.dart';
@@ -298,6 +299,20 @@ class TontineService {
       response.body,
       fallback: l10n.unableToUpdateTheTontine,
     ));
+  }
+
+  /// `null` efface l'historique.
+  Future<void> saveOpeningHistory(int id, OpeningHistory? history) async {
+    final response = await client.patch(
+      Uri.parse('$urlApi/tontine/$id'),
+      body: jsonEncode({'openingHistory': history?.toJson()}),
+    );
+    if (response.statusCode != 200) {
+      throw Exception(_extractApiErrorMessage(
+        response.body,
+        fallback: l10n.unableToUpdateTheTontine,
+      ));
+    }
   }
 
   // Rapports

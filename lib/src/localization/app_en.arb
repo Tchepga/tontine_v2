@@ -848,6 +848,22 @@
   "closing": "Closing...",
   "tontineClosedReadOnly": "Tontine closed — read only",
   "tontineClosedReportReady": "Tontine closed. The closing report is in \"Reports\".",
+  "beforeTheStart": "Before the start",
+  "beforeTheStartExplanation": "Keep a record of the money returned before this tontine started, even to people who have left. It changes neither the balance nor the shares.",
+  "totalBeforeWithdrawals": "Total before withdrawals",
+  "withdrawalOf": "Withdrawal: {name}",
+  "@withdrawalOf": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "startingAmount": "Starting amount",
+  "withdrawnBy": "Withdrawn by",
+  "removeThisWithdrawal": "Remove this withdrawal",
+  "addAWithdrawal": "Add a withdrawal",
+  "withdrawalsExceedTotal": "Withdrawals exceed the total.",
+  "eraseThisHistory": "Erase this history",
+  "changesSaved": "Changes saved",
   "openTheReports": "Open the reports",
   "restartTheTontine": "Restart the tontine",
   "createANewTontineFromThisOne": "Create a new tontine from this one, with the same members. You can also carry over the remaining balance.",

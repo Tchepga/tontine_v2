@@ -1897,6 +1897,42 @@ class AppLocalizationsFr extends AppLocalizations {
       'Tontine clôturée. Le rapport de clôture est dans « Rapports ».';
 
   @override
+  String get beforeTheStart => 'Avant le départ';
+
+  @override
+  String get beforeTheStartExplanation =>
+      'Gardez la trace de l’argent rendu avant le début de cette tontine, même à des personnes qui n’en font plus partie. Cela ne change ni le solde ni les parts.';
+
+  @override
+  String get totalBeforeWithdrawals => 'Total avant les retraits';
+
+  @override
+  String withdrawalOf(Object name) {
+    return 'Retrait : $name';
+  }
+
+  @override
+  String get startingAmount => 'Départ';
+
+  @override
+  String get withdrawnBy => 'Retrait de';
+
+  @override
+  String get removeThisWithdrawal => 'Enlever ce retrait';
+
+  @override
+  String get addAWithdrawal => 'Ajouter un retrait';
+
+  @override
+  String get withdrawalsExceedTotal => 'Les retraits dépassent le total.';
+
+  @override
+  String get eraseThisHistory => 'Effacer cet historique';
+
+  @override
+  String get changesSaved => 'Modifications enregistrées';
+
+  @override
   String get openTheReports => 'Ouvrir les rapports';
 
   @override

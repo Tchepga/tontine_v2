@@ -10,9 +10,11 @@ import 'package:tontine_v2/src/providers/models/enum/currency.dart';
 import 'package:tontine_v2/src/providers/models/enum/role.dart';
 import 'package:tontine_v2/src/providers/models/enum/tontine_status.dart';
 import 'package:tontine_v2/src/providers/models/member.dart';
+import 'package:tontine_v2/src/providers/models/opening_history.dart';
 import 'package:tontine_v2/src/providers/models/tontine.dart';
 import 'package:tontine_v2/src/providers/notification_provider.dart';
 import 'package:tontine_v2/src/providers/tontine_provider.dart';
+import 'package:tontine_v2/src/screen/casflow/widgets/opening_history.dart';
 import 'package:tontine_v2/src/screen/rapport/rapport_view.dart';
 import 'package:tontine_v2/src/screen/tontine/setting_tontine_view.dart';
 
@@ -56,6 +58,12 @@ class _Tontines extends TontineProvider {
     await Future<void>.delayed(const Duration(seconds: 2));
     throw Exception('refus');
   }
+
+  OpeningHistory? saved;
+  @override
+  Future<void> saveOpeningHistory(
+          int tontineId, OpeningHistory? history) async =>
+      saved = history;
 
   @override
   Future<ClosureSummary> getClosureSummary(int tontineId) async =>
@@ -131,5 +139,53 @@ void main() {
     await tester.tap(find.widgetWithText(ElevatedButton, 'Désactiver'));
     await wait(tester, 3);
     expect(find.byType(AlertDialog), findsNothing);
+  });
+
+  testWidgets('note les retraits d’avant le départ', (tester) async {
+    final tontines = await open(tester);
+    await tester.tap(find.widgetWithText(OutlinedButton, 'Ajouter'));
+    await tester.pumpAndSettle();
+    final sheet = find.byType(BottomSheet);
+    Finder field(int i) =>
+        find.descendant(of: sheet, matching: find.byType(TextFormField)).at(i);
+    await tester.enterText(field(0), '100,50');
+    await tester.enterText(field(1), 'Kat');
+    await tester.enterText(field(2), '120');
+    await tester.tap(find.widgetWithText(FilledButton, 'Sauvegarder').last);
+    await tester.pump();
+    expect(find.text('Les retraits dépassent le total.'), findsOneWidget);
+    expect(tontines.saved, isNull);
+
+    await tester.enterText(field(2), '20,25');
+    await tester.tap(find.text('Ajouter un retrait'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('80,25'), findsOneWidget);
+    await tester.tap(find.byTooltip('Enlever ce retrait').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(FilledButton, 'Sauvegarder').last);
+    await tester.pumpAndSettle();
+    expect(tontines.saved!.toJson(), {
+      'total': 100.5,
+      'withdrawals': [
+        {'name': 'Kat', 'amount': 20.25},
+      ],
+    });
+    expect(sheet, findsNothing);
+  });
+
+  testWidgets('tous les membres voient ces retraits', (tester) async {
+    final json = tontineJson()
+      ..['openingHistory'] = {
+        'total': 100,
+        'withdrawals': [
+          {'name': 'Kat', 'amount': 20.25},
+        ],
+      };
+    await tester.pumpWidget(MaterialApp(
+      home: Scaffold(body: OpeningHistoryCard(tontine: Tontine.fromJson(json))),
+    ));
+    expect(find.text('Retrait : Kat'), findsOneWidget);
+    expect(find.textContaining('79,75'), findsOneWidget);
+    expect(find.byType(OutlinedButton), findsNothing);
   });
 }

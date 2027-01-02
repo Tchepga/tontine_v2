@@ -21,6 +21,7 @@ import '../../widgets/tontine_closed_banner.dart';
 import 'open_deposit_form.dart';
 import 'widgets/deposit_list_item.dart';
 import 'widgets/member_contributions_section.dart';
+import 'widgets/opening_history.dart';
 import 'widgets/pending_deposits_sheet.dart';
 import 'widgets/pot_handover.dart';
 
@@ -171,6 +172,8 @@ class _CashflowViewState extends State<CashflowView> {
                       tontineId: tontine.id,
                       canCancel: canManage && canWrite,
                     ),
+                  if (tontine?.openingHistory != null)
+                    OpeningHistoryCard(tontine: tontine!),
                   _buildFilters(),
                 ],
               ]),
