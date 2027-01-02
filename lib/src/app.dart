@@ -26,6 +26,7 @@ import 'screen/tontine/setting_tontine_view.dart';
 import 'screen/auth/register_view.dart';
 import 'screen/event/event_view.dart';
 import 'screen/notification/notification_view.dart';
+import 'screen/savings/savings_challenge_view.dart';
 import 'package:tontine_v2/src/services/local_notification_service.dart';
 import 'screen/member/member_view.dart';
 import 'localization/app_localizations.dart';
@@ -171,6 +172,9 @@ class _MyAppState extends State<MyApp> {
                     break;
                   case EventView.routeName:
                     page = const EventView();
+                    break;
+                  case SavingsChallengeView.routeName:
+                    page = const SavingsChallengeView();
                     break;
                   case NotificationView.routeName:
                     page = const NotificationView();

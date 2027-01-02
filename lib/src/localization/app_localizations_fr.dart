@@ -2767,6 +2767,195 @@ class AppLocalizationsFr extends AppLocalizations {
   String get sanctionedElsewhere => 'Sanction dans une tontine';
 
   @override
+  String get savingsChallenge => 'Défi d’épargne';
+
+  @override
+  String get savingsChallengeIntro =>
+      'Choisissez un montant et un rythme. Chacun met de côté chez soi, coche ses étapes et voit l’avancée de tous.';
+
+  @override
+  String get startAChallenge => 'Lancer un défi';
+
+  @override
+  String get startTheChallenge => 'Lancer le défi';
+
+  @override
+  String get challengeName => 'Nom du défi';
+
+  @override
+  String get challengeNameNeeded => 'Donnez un nom au défi';
+
+  @override
+  String get everyWeek => 'Chaque semaine';
+
+  @override
+  String get everyMonth => 'Chaque mois';
+
+  @override
+  String get firstWeekAmount => 'Montant de la première semaine';
+
+  @override
+  String get firstMonthAmount => 'Montant du premier mois';
+
+  @override
+  String get addedEachWeek => 'À ajouter chaque semaine';
+
+  @override
+  String get addedEachMonth => 'À ajouter chaque mois';
+
+  @override
+  String get zeroKeepsTheSameAmount => '0 pour garder toujours le même montant';
+
+  @override
+  String get numberOfWeeks => 'Nombre de semaines';
+
+  @override
+  String get numberOfMonths => 'Nombre de mois';
+
+  @override
+  String get between2And52 => 'Entre 2 et 52';
+
+  @override
+  String challengePreview(Object last, Object goal) {
+    return 'Dernier montant : $last. Objectif de chacun : $goal.';
+  }
+
+  @override
+  String get savingsStayWithMembers =>
+      'L’argent reste chez chacun. Rien n’est ajouté au solde de la tontine.';
+
+  @override
+  String youSavedOf(Object saved, Object goal) {
+    return 'Vous avez mis de côté $saved sur $goal';
+  }
+
+  @override
+  String savingsParticipants(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count participants',
+      one: '1 participant',
+      zero: 'Aucun participant pour l’instant',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get challengeStopped => 'Arrêté';
+
+  @override
+  String get challengeFinished => 'Terminé';
+
+  @override
+  String startsOn(Object date) {
+    return 'Commence le $date';
+  }
+
+  @override
+  String weekOf(int step, int count) {
+    return 'Semaine $step sur $count';
+  }
+
+  @override
+  String monthOf(int step, int count) {
+    return 'Mois $step sur $count';
+  }
+
+  @override
+  String weekNumber(int step) {
+    return 'Semaine $step';
+  }
+
+  @override
+  String monthNumber(int step) {
+    return 'Mois $step';
+  }
+
+  @override
+  String fromDate(Object date) {
+    return 'à partir du $date';
+  }
+
+  @override
+  String get noChallengeYet => 'Aucun défi pour l’instant.';
+
+  @override
+  String sameEachWeek(Object amount) {
+    return '$amount chaque semaine';
+  }
+
+  @override
+  String sameEachMonth(Object amount) {
+    return '$amount chaque mois';
+  }
+
+  @override
+  String growsEachWeek(Object amount, Object more) {
+    return '$amount la première semaine, puis $more de plus chaque semaine';
+  }
+
+  @override
+  String growsEachMonth(Object amount, Object more) {
+    return '$amount le premier mois, puis $more de plus chaque mois';
+  }
+
+  @override
+  String goalForEach(Object goal) {
+    return 'Objectif de chacun : $goal';
+  }
+
+  @override
+  String get joinTheChallenge => 'Participer';
+
+  @override
+  String get joiningShowsYourProgress =>
+      'Si vous participez, les membres de la tontine verront les étapes que vous cochez et le total correspondant.';
+
+  @override
+  String get leaveTheChallenge => 'Quitter le défi';
+
+  @override
+  String get leaveChallengeQuestion =>
+      'Quitter le défi ? Vos étapes cochées seront effacées.';
+
+  @override
+  String get stopTheChallenge => 'Arrêter le défi';
+
+  @override
+  String get stopChallengeQuestion =>
+      'Arrêter le défi pour tout le groupe ? L’avancée restera visible, mais plus personne ne pourra cocher.';
+
+  @override
+  String get mySavings => 'Mon épargne';
+
+  @override
+  String nextAmountOn(Object amount, Object date) {
+    return 'Ensuite : $amount le $date';
+  }
+
+  @override
+  String get everyonesProgress => 'L’avancée de tous';
+
+  @override
+  String savedInSteps(Object amount, int done, int count) {
+    return '$amount (étapes cochées : $done sur $count)';
+  }
+
+  @override
+  String get pastChallenges => 'Défis passés';
+
+  @override
+  String get savingsChallenges => 'Défis d’épargne';
+
+  @override
+  String get enableSavingsChallenges => 'Proposer des défis d’épargne';
+
+  @override
+  String get savingsChallengesExplanation =>
+      'Le bureau lance un défi, chaque membre choisit d’y participer et coche ce qu’il a mis de côté. Le solde de la tontine ne change pas.';
+
+  @override
   String get reportContent => 'Signaler ce contenu';
 
   @override

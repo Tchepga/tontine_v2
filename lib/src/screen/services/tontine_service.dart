@@ -27,6 +27,8 @@ import 'dto/sanction_dto.dart';
 import 'dto/member_report_dto.dart';
 import '../../providers/models/member_report.dart';
 import 'dto/pot_distribution_dto.dart';
+import 'dto/savings_challenge_dto.dart';
+import '../../providers/models/savings_challenge.dart';
 import 'package:logging/logging.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'dto/event_dto.dart';
@@ -937,6 +939,63 @@ class TontineService {
       _logger.severe('Error getting distributions: $e');
       return [];
     }
+  }
+
+  // ─────────────────────────────────────────────────────────────────────────────
+  // Défis d'épargne
+  // ─────────────────────────────────────────────────────────────────────────────
+
+  /// L'API renvoie à chaque fois tous les défis, du plus récent au plus ancien.
+  Future<List<SavingsChallenge>> getSavingsChallenges(int tontineId) async =>
+      _readSavings(await client.get(_savingsUri(tontineId), headers: _json));
+
+  Future<List<SavingsChallenge>> createSavingsChallenge(
+          int tontineId, CreateSavingsChallengeDto dto) async =>
+      _readSavings(await client.post(_savingsUri(tontineId),
+          headers: _json, body: jsonEncode(dto.toJson())));
+
+  Future<List<SavingsChallenge>> stopSavingsChallenge(
+          int tontineId, int id) async =>
+      _readSavings(await client.patch(_savingsUri(tontineId, '/$id/stop'),
+          headers: _json, body: '{}'));
+
+  Future<List<SavingsChallenge>> joinSavingsChallenge(
+          int tontineId, int id) async =>
+      _readSavings(await client.post(
+          _savingsUri(tontineId, '/$id/participation'),
+          headers: _json,
+          body: '{}'));
+
+  Future<List<SavingsChallenge>> leaveSavingsChallenge(
+          int tontineId, int id) async =>
+      _readSavings(await client.delete(
+          _savingsUri(tontineId, '/$id/participation'),
+          headers: {'Authorization': 'Bearer ${TokenStorage.instance.token}'}));
+
+  Future<List<SavingsChallenge>> setSavingsStep(
+          int tontineId, int id, int step, bool done) async =>
+      _readSavings(await client.patch(
+          _savingsUri(tontineId, '/$id/step/$step'),
+          headers: _json,
+          body: jsonEncode({'done': done})));
+
+  Uri _savingsUri(int tontineId, [String path = '']) =>
+      Uri.parse('$urlApi/tontine/$tontineId/savings-challenge$path');
+
+  Map<String, String> get _json => {
+        'Authorization': 'Bearer ${TokenStorage.instance.token}',
+        'Content-Type': 'application/json',
+      };
+
+  List<SavingsChallenge> _readSavings(http.Response response) {
+    final body = jsonDecode(response.body);
+    if (response.statusCode == 200 || response.statusCode == 201) {
+      return [for (final json in body as List) SavingsChallenge.fromJson(json)];
+    }
+    final message = body['message'];
+    throw Exception(message is List
+        ? message.join(', ')
+        : message ?? l10n.somethingWentWrongPleaseTryAgain);
   }
 
   // ─────────────────────────────────────────────────────────────────────────────

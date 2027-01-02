@@ -1416,6 +1416,161 @@
   "sendContestation": "Send",
   "excludedElsewhere": "Removed from a tontine",
   "sanctionedElsewhere": "Penalty in a tontine",
+  "savingsChallenge": "Savings challenge",
+  "savingsChallengeIntro": "Choose an amount and a rhythm. Everyone saves on their own, ticks their steps and sees how the group is doing.",
+  "startAChallenge": "Start a challenge",
+  "startTheChallenge": "Start the challenge",
+  "challengeName": "Challenge name",
+  "challengeNameNeeded": "Give the challenge a name",
+  "everyWeek": "Every week",
+  "everyMonth": "Every month",
+  "firstWeekAmount": "Amount for the first week",
+  "firstMonthAmount": "Amount for the first month",
+  "addedEachWeek": "Added each week",
+  "addedEachMonth": "Added each month",
+  "zeroKeepsTheSameAmount": "0 to keep the same amount throughout",
+  "numberOfWeeks": "Number of weeks",
+  "numberOfMonths": "Number of months",
+  "between2And52": "Between 2 and 52",
+  "challengePreview": "Last amount: {last}. Goal for each person: {goal}.",
+  "@challengePreview": {
+    "placeholders": {
+      "last": {},
+      "goal": {}
+    }
+  },
+  "savingsStayWithMembers": "Everyone keeps their own money. Nothing is added to the tontine balance.",
+  "youSavedOf": "You have saved {saved} of {goal}",
+  "@youSavedOf": {
+    "placeholders": {
+      "saved": {},
+      "goal": {}
+    }
+  },
+  "savingsParticipants": "{count, plural, =0{No one has joined yet} =1{1 participant} other{{count} participants}}",
+  "@savingsParticipants": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "challengeStopped": "Stopped",
+  "challengeFinished": "Finished",
+  "startsOn": "Starts on {date}",
+  "@startsOn": {
+    "placeholders": {
+      "date": {}
+    }
+  },
+  "weekOf": "Week {step} of {count}",
+  "@weekOf": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "monthOf": "Month {step} of {count}",
+  "@monthOf": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "weekNumber": "Week {step}",
+  "@weekNumber": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      }
+    }
+  },
+  "monthNumber": "Month {step}",
+  "@monthNumber": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      }
+    }
+  },
+  "fromDate": "from {date}",
+  "@fromDate": {
+    "placeholders": {
+      "date": {}
+    }
+  },
+  "noChallengeYet": "No challenge yet.",
+  "sameEachWeek": "{amount} every week",
+  "@sameEachWeek": {
+    "placeholders": {
+      "amount": {}
+    }
+  },
+  "sameEachMonth": "{amount} every month",
+  "@sameEachMonth": {
+    "placeholders": {
+      "amount": {}
+    }
+  },
+  "growsEachWeek": "{amount} the first week, then {more} more each week",
+  "@growsEachWeek": {
+    "placeholders": {
+      "amount": {},
+      "more": {}
+    }
+  },
+  "growsEachMonth": "{amount} the first month, then {more} more each month",
+  "@growsEachMonth": {
+    "placeholders": {
+      "amount": {},
+      "more": {}
+    }
+  },
+  "goalForEach": "Goal for each person: {goal}",
+  "@goalForEach": {
+    "placeholders": {
+      "goal": {}
+    }
+  },
+  "joinTheChallenge": "Join",
+  "joiningShowsYourProgress": "If you join, the tontine members will see the steps you tick and the matching total.",
+  "leaveTheChallenge": "Leave the challenge",
+  "leaveChallengeQuestion": "Leave the challenge? Your ticked steps will be erased.",
+  "stopTheChallenge": "Stop the challenge",
+  "stopChallengeQuestion": "Stop the challenge for the whole group? Progress stays visible, but no one can tick any more steps.",
+  "mySavings": "My savings",
+  "nextAmountOn": "Next: {amount} on {date}",
+  "@nextAmountOn": {
+    "placeholders": {
+      "amount": {},
+      "date": {}
+    }
+  },
+  "everyonesProgress": "Everyone’s progress",
+  "savedInSteps": "{amount} (steps ticked: {done} of {count})",
+  "@savedInSteps": {
+    "placeholders": {
+      "amount": {},
+      "done": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pastChallenges": "Past challenges",
+  "savingsChallenges": "Savings challenges",
+  "enableSavingsChallenges": "Offer savings challenges",
+  "savingsChallengesExplanation": "The committee starts a challenge, each member chooses whether to join and ticks what they have saved. The tontine balance does not change.",
   "reportContent": "Report this content",
   "whyReportThisContent": "Why are you reporting this?",
   "reasonOffensive": "Offensive content",

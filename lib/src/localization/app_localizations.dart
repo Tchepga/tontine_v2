@@ -4763,6 +4763,294 @@ abstract class AppLocalizations {
   /// **'Penalty in a tontine'**
   String get sanctionedElsewhere;
 
+  /// No description provided for @savingsChallenge.
+  ///
+  /// In en, this message translates to:
+  /// **'Savings challenge'**
+  String get savingsChallenge;
+
+  /// No description provided for @savingsChallengeIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an amount and a rhythm. Everyone saves on their own, ticks their steps and sees how the group is doing.'**
+  String get savingsChallengeIntro;
+
+  /// No description provided for @startAChallenge.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a challenge'**
+  String get startAChallenge;
+
+  /// No description provided for @startTheChallenge.
+  ///
+  /// In en, this message translates to:
+  /// **'Start the challenge'**
+  String get startTheChallenge;
+
+  /// No description provided for @challengeName.
+  ///
+  /// In en, this message translates to:
+  /// **'Challenge name'**
+  String get challengeName;
+
+  /// No description provided for @challengeNameNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Give the challenge a name'**
+  String get challengeNameNeeded;
+
+  /// No description provided for @everyWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Every week'**
+  String get everyWeek;
+
+  /// No description provided for @everyMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Every month'**
+  String get everyMonth;
+
+  /// No description provided for @firstWeekAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount for the first week'**
+  String get firstWeekAmount;
+
+  /// No description provided for @firstMonthAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount for the first month'**
+  String get firstMonthAmount;
+
+  /// No description provided for @addedEachWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Added each week'**
+  String get addedEachWeek;
+
+  /// No description provided for @addedEachMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Added each month'**
+  String get addedEachMonth;
+
+  /// No description provided for @zeroKeepsTheSameAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'0 to keep the same amount throughout'**
+  String get zeroKeepsTheSameAmount;
+
+  /// No description provided for @numberOfWeeks.
+  ///
+  /// In en, this message translates to:
+  /// **'Number of weeks'**
+  String get numberOfWeeks;
+
+  /// No description provided for @numberOfMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'Number of months'**
+  String get numberOfMonths;
+
+  /// No description provided for @between2And52.
+  ///
+  /// In en, this message translates to:
+  /// **'Between 2 and 52'**
+  String get between2And52;
+
+  /// No description provided for @challengePreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Last amount: {last}. Goal for each person: {goal}.'**
+  String challengePreview(Object last, Object goal);
+
+  /// No description provided for @savingsStayWithMembers.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone keeps their own money. Nothing is added to the tontine balance.'**
+  String get savingsStayWithMembers;
+
+  /// No description provided for @youSavedOf.
+  ///
+  /// In en, this message translates to:
+  /// **'You have saved {saved} of {goal}'**
+  String youSavedOf(Object saved, Object goal);
+
+  /// No description provided for @savingsParticipants.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No one has joined yet} =1{1 participant} other{{count} participants}}'**
+  String savingsParticipants(int count);
+
+  /// No description provided for @challengeStopped.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopped'**
+  String get challengeStopped;
+
+  /// No description provided for @challengeFinished.
+  ///
+  /// In en, this message translates to:
+  /// **'Finished'**
+  String get challengeFinished;
+
+  /// No description provided for @startsOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts on {date}'**
+  String startsOn(Object date);
+
+  /// No description provided for @weekOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Week {step} of {count}'**
+  String weekOf(int step, int count);
+
+  /// No description provided for @monthOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Month {step} of {count}'**
+  String monthOf(int step, int count);
+
+  /// No description provided for @weekNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Week {step}'**
+  String weekNumber(int step);
+
+  /// No description provided for @monthNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Month {step}'**
+  String monthNumber(int step);
+
+  /// No description provided for @fromDate.
+  ///
+  /// In en, this message translates to:
+  /// **'from {date}'**
+  String fromDate(Object date);
+
+  /// No description provided for @noChallengeYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No challenge yet.'**
+  String get noChallengeYet;
+
+  /// No description provided for @sameEachWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} every week'**
+  String sameEachWeek(Object amount);
+
+  /// No description provided for @sameEachMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} every month'**
+  String sameEachMonth(Object amount);
+
+  /// No description provided for @growsEachWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} the first week, then {more} more each week'**
+  String growsEachWeek(Object amount, Object more);
+
+  /// No description provided for @growsEachMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} the first month, then {more} more each month'**
+  String growsEachMonth(Object amount, Object more);
+
+  /// No description provided for @goalForEach.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal for each person: {goal}'**
+  String goalForEach(Object goal);
+
+  /// No description provided for @joinTheChallenge.
+  ///
+  /// In en, this message translates to:
+  /// **'Join'**
+  String get joinTheChallenge;
+
+  /// No description provided for @joiningShowsYourProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'If you join, the tontine members will see the steps you tick and the matching total.'**
+  String get joiningShowsYourProgress;
+
+  /// No description provided for @leaveTheChallenge.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave the challenge'**
+  String get leaveTheChallenge;
+
+  /// No description provided for @leaveChallengeQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave the challenge? Your ticked steps will be erased.'**
+  String get leaveChallengeQuestion;
+
+  /// No description provided for @stopTheChallenge.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop the challenge'**
+  String get stopTheChallenge;
+
+  /// No description provided for @stopChallengeQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop the challenge for the whole group? Progress stays visible, but no one can tick any more steps.'**
+  String get stopChallengeQuestion;
+
+  /// No description provided for @mySavings.
+  ///
+  /// In en, this message translates to:
+  /// **'My savings'**
+  String get mySavings;
+
+  /// No description provided for @nextAmountOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Next: {amount} on {date}'**
+  String nextAmountOn(Object amount, Object date);
+
+  /// No description provided for @everyonesProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone’s progress'**
+  String get everyonesProgress;
+
+  /// No description provided for @savedInSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} (steps ticked: {done} of {count})'**
+  String savedInSteps(Object amount, int done, int count);
+
+  /// No description provided for @pastChallenges.
+  ///
+  /// In en, this message translates to:
+  /// **'Past challenges'**
+  String get pastChallenges;
+
+  /// No description provided for @savingsChallenges.
+  ///
+  /// In en, this message translates to:
+  /// **'Savings challenges'**
+  String get savingsChallenges;
+
+  /// No description provided for @enableSavingsChallenges.
+  ///
+  /// In en, this message translates to:
+  /// **'Offer savings challenges'**
+  String get enableSavingsChallenges;
+
+  /// No description provided for @savingsChallengesExplanation.
+  ///
+  /// In en, this message translates to:
+  /// **'The committee starts a challenge, each member chooses whether to join and ticks what they have saved. The tontine balance does not change.'**
+  String get savingsChallengesExplanation;
+
   /// No description provided for @reportContent.
   ///
   /// In en, this message translates to:
