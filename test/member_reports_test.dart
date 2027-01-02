@@ -35,7 +35,10 @@ MemberReport _report(Member member,
       author: _awa,
     );
 
-MyReport _mine({bool contested = false}) => MyReport(
+MyReport _mine(
+        {bool contested = false,
+        bool maintained = false,
+        bool appealed = false}) => MyReport(
       id: 7,
       reason: ReportReason.LATE,
       description: 'Trois mois',
@@ -43,6 +46,8 @@ MyReport _mine({bool contested = false}) => MyReport(
       shareFrom: DateTime(2027, 1, 8),
       shareUntil: DateTime(2028, 1, 1),
       contested: contested,
+      maintained: maintained,
+      appealed: appealed,
       tontineTitle: 'Amicales',
     );
 
@@ -80,6 +85,12 @@ class _Service extends TontineService {
   Future<void> contestReport(int id, String message) async {
     calls.add(['contester', id, message]);
     mine = [_mine(contested: true)];
+  }
+
+  @override
+  Future<void> appealReport(int id, String message) async {
+    calls.add(['recours', id, message]);
+    mine = [_mine(contested: true, maintained: true, appealed: true)];
   }
 
   @override
@@ -316,6 +327,23 @@ void main() {
     }
   });
 
+  testWidgets('dit quand le profil n’a pas pu être vérifié', (tester) async {
+    final service = _Service()..warning = const MemberWarning(limited: true);
+    await tester.pumpWidget(host(
+      service,
+      Builder(
+        builder: (context) => TextButton(
+          onPressed: () => confirmReportedMember(context, _sam),
+          child: const Text('ajouter'),
+        ),
+      ),
+    ));
+    await tester.tap(find.text('ajouter'));
+    await tester.pumpAndSettle();
+    expect(find.text('Profil non vérifié'), findsOneWidget);
+    expect(find.textContaining('Attention au profil'), findsNothing);
+  });
+
   testWidgets('la personne signalée lit et conteste', (tester) async {
     final service = _Service();
     await tester.pumpWidget(host(service, const MyReportsSection()));
@@ -349,10 +377,49 @@ void main() {
     await tester.tap(find.text('1 signalement'));
     await tester.pumpAndSettle();
     expect(find.textContaining('Contesté : Payé'), findsOneWidget);
-    expect(find.textContaining('avertissement montré aux présidents'), findsOneWidget);
+    expect(find.textContaining('Seuls les faits graves'), findsOneWidget);
     await tester.tap(find.text('Maintenir le signalement'));
     await tester.pumpAndSettle();
     expect(service.calls, contains(equals(['maintenir', 7])));
+
+    // Awa a écrit ce signalement.
+    await open(tester, _awa,
+        reports: [_report(_sam, contestation: 'Payé')], shared: true);
+    await tester.tap(find.text('1 signalement'));
+    await tester.pumpAndSettle();
+    expect(find.text('Maintenir le signalement'), findsNothing);
+    expect(find.textContaining('Un autre membre du bureau'), findsOneWidget);
+    expect(find.byTooltip('Retirer le signalement'), findsOneWidget);
+  });
+
+  testWidgets('annonce le partage pour un fait grave seulement',
+      (tester) async {
+    await open(tester, _ben, shared: true);
+    await tester.tap(find.text('Signaler au bureau').last);
+    await tester.pumpAndSettle();
+    final shared = find.textContaining('avertissement montré aux présidents');
+    await choose(tester, 'Retards répétés');
+    expect(shared, findsNothing);
+    await choose(tester, 'Cotisation impayée');
+    expect(shared, findsOneWidget);
+  });
+
+  testWidgets('un signalement maintenu peut aller devant Thoua',
+      (tester) async {
+    final service = _Service()
+      ..mine = [_mine(contested: true, maintained: true)];
+    await tester.pumpWidget(host(service, const MyReportsSection()));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Demander à Thoua de trancher'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'Payé');
+    await tester.tap(find.text('Envoyer'));
+    await tester.pumpAndSettle();
+    expect(service.calls, [
+      ['recours', 7, 'Payé']
+    ]);
+    expect(find.text('Demander à Thoua de trancher'), findsNothing);
+    expect(find.textContaining('Thoua examine'), findsOneWidget);
   });
 
   test('lit la réponse de l’API', () {

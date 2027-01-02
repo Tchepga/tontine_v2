@@ -796,5 +796,13 @@
   "noMailAppWriteTo": "Aucune application de messagerie n'a pu s'ouvrir. Écrivez-nous à {address}.",
   "copyTheMessage": "Copier le message",
   "messageCopied": "Message copié",
-  "meetingReport": "Rapport de réunion"
+  "meetingReport": "Rapport de réunion",
+  "seriousReportsSharedNote": "Seuls les faits graves comptent dans l’avertissement montré aux présidents d’autres tontines : impayé, non-respect des règles, suspension ou exclusion. Retirez le signalement dès que le problème est réglé.",
+  "anotherCommitteeMemberMustAnswer": "Un autre membre du bureau doit répondre à cette contestation.",
+  "askThoua": "Demander à Thoua de trancher",
+  "appealNote": "Thoua lira votre explication et décidera. En attendant, les autres tontines ne sont plus averties. Vous pouvez le demander une seule fois.",
+  "appealPending": "Thoua examine votre demande : les autres tontines ne sont plus averties en attendant.",
+  "appealRejected": "Maintenu par Thoua",
+  "profileNotChecked": "Profil non vérifié",
+  "tooManyProfileChecks": "Vous avez vérifié trop de profils en 24 heures. Réessayez demain, ou ajoutez cette personne sans vérification."
 }

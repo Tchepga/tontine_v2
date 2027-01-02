@@ -851,6 +851,9 @@ class TontineProvider extends ChangeNotifier {
   Future<void> contestReport(int reportId, String message) =>
       _tontineService.contestReport(reportId, message);
 
+  Future<void> appealReport(int reportId, String message) =>
+      _tontineService.appealReport(reportId, message);
+
   Future<void> maintainMemberReport(int reportId) async {
     await _tontineService.maintainMemberReport(currentTontine!.id, reportId);
     await loadMemberReports();

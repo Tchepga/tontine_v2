@@ -13,9 +13,11 @@ import '../../services/dto/member_report_dto.dart';
 
 const _noteStyle = TextStyle(fontSize: 14, color: AppColors.textSecondary);
 
-/// Qui lira le signalement : dit avant d'écrire.
-String _note(BuildContext context) =>
-    context.read<TontineProvider>().memberReportsShared
+/// Qui lira le signalement : dit avant d'écrire. Une exclusion est toujours
+/// grave.
+String _note(BuildContext context, ReportReason? reason, bool excluded) =>
+    context.read<TontineProvider>().memberReportsShared &&
+            (excluded || reason == null || reason.isSerious)
         ? l10n.reportsSharedNote
         : l10n.reportsVisibleToCommitteeOnly;
 
@@ -44,7 +46,9 @@ class _ReasonFields extends StatelessWidget {
   final ReportReason? reason;
   final TextEditingController description;
   final ValueChanged<ReportReason?> onReason;
-  const _ReasonFields(this.reason, this.description, this.onReason);
+  final bool excluded;
+  const _ReasonFields(this.reason, this.description, this.onReason,
+      {this.excluded = false});
 
   @override
   Widget build(BuildContext context) => Column(
@@ -74,7 +78,7 @@ class _ReasonFields extends StatelessWidget {
                 ? l10n.explainTheReason
                 : null,
           ),
-          Text(_note(context), style: _noteStyle),
+          Text(_note(context, reason, excluded), style: _noteStyle),
         ],
       );
 }
@@ -208,7 +212,11 @@ class _ReportListState extends State<_ReportList> {
       children: [
         CardTitle(member == null ? l10n.memberReports : memberName(member)),
         const SizedBox(height: 4),
-        Text(_note(context), style: _noteStyle),
+        Text(
+            provider.memberReportsShared
+                ? l10n.seriousReportsSharedNote
+                : l10n.reportsVisibleToCommitteeOnly,
+            style: _noteStyle),
         const SizedBox(height: 8),
         if (reports.isEmpty)
           Padding(
@@ -238,6 +246,9 @@ class _ReportListState extends State<_ReportList> {
                 : null,
           ),
           if (r.contestation != null && !r.maintained && r.member.id != me)
+            if (r.author.id == me)
+              Text(l10n.anotherCommitteeMemberMustAnswer, style: _noteStyle)
+            else
             Align(
               alignment: Alignment.centerLeft,
               child: OutlinedButton(
@@ -375,7 +386,8 @@ class _RemoveMemberDialogState extends State<RemoveMemberDialog> {
               ),
             if (_report)
               _ReasonFields(_reason, _description,
-                  (value) => setState(() => _reason = value)),
+                  (value) => setState(() => _reason = value),
+                  excluded: true),
             if (_error != null)
               Text(_error!, style: const TextStyle(color: AppColors.error)),
           ],
